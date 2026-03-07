@@ -4,45 +4,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Project Overview](#project-overview)
-2. [Core Capabilities](#core-capabilities)
-   - [Web Dashboard](#web-dashboard)
-   - [WhatsApp Bot](#whatsapp-bot)
-   - [Voice Helpline](#voice-helpline)
-3. [Key Features](#key-features)
-   - [RAG-Powered Question Answering](#rag-powered-question-answering)
-   - [Personalised Scheme Recommender](#personalised-scheme-recommender)
-   - [Fraud / Scam Detector](#fraud--scam-detector)
-   - [Dynamic Knowledge Base from PDFs & Images](#dynamic-knowledge-base-from-pdfs--images)
-4. [Architecture](#architecture)
-   - [High-Level Diagram](#high-level-diagram)
-   - [Backend (FastAPI)](#backend-fastapi)
-   - [RAG Engine](#rag-engine)
-   - [Scheme Recommender Logic](#scheme-recommender-logic)
-   - [Scam Detector Pipeline](#scam-detector-pipeline)
-   - [Frontend (React + Vite + Tailwind)](#frontend-react--vite--tailwind)
-5. [Tech Stack](#tech-stack)
-6. [Repository Structure](#repository-structure)
-7. [Setup & Installation](#setup--installation)
-   - [Prerequisites](#prerequisites)
-   - [Backend Setup](#backend-setup)
-   - [Frontend Setup](#frontend-setup)
-   - [Running Everything Together](#running-everything-together)
-8. [Configuration & Environment Variables](#configuration--environment-variables)
-9. [Using the System](#using-the-system)
-   - [Using the Web Dashboard](#using-the-web-dashboard)
-   - [Configuring the WhatsApp Bot (Twilio)](#configuring-the-whatsapp-bot-twilio)
-   - [Configuring the Voice Helpline (Twilio Voice)](#configuring-the-voice-helpline-twilio-voice)
-10. [Backend API Reference](#backend-api-reference)
-11. [Data & RAG Corpus](#data--rag-corpus)
-12. [Development Notes](#development-notes)
-13. [Limitations & Future Improvements](#limitations--future-improvements)
-14. [Credits](#credits)
-
----
-
 ## Project Overview
 
 Many citizens in India struggle to access and understand official government information due to:
@@ -838,3 +799,7 @@ For a detailed, file-by-file change log, see `updates/UPDATES.md`.
 - Built as a submission for the **LinguaVerse: Multilingual Generative AI Hackathon**.
 - Designed to democratize access to government information, schemes, and scam protection for citizens across India.
 
+
+Made By 
+Arnav Shrivastava
+Kunal Krishna
