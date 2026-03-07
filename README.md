@@ -801,5 +801,4 @@ For a detailed, file-by-file change log, see `updates/UPDATES.md`.
 
 
 Made By 
-Arnav Shrivastava
-Kunal Krishna
+Arnav Shrivastava & Kunal Krishna
