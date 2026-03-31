@@ -56,7 +56,7 @@ const steps = [
     },
 ]
 
-export default function LandingPage({ onStart }) {
+export default function LandingPage({ onStart, aiModel }) {
     return (
         <div className="min-h-screen bg-white text-foreground font-sans">
             {/* Navigation */}
@@ -95,7 +95,7 @@ export default function LandingPage({ onStart }) {
                 <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-24 sm:py-32 text-center">
                     <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-white px-3 py-1 text-xs text-muted-foreground shadow-sm animate-fade-in">
                         <Zap className="h-3 w-3 text-amber-500" />
-                        Powered by GPT-4o + RAG · 10+ Indian Languages
+                        Powered by {aiModel || 'Local AI'} + RAG · 10+ Indian Languages
                     </div>
 
                     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-4 animate-fade-in">
@@ -397,7 +397,7 @@ export default function LandingPage({ onStart }) {
                         <span className="font-semibold text-xs text-muted-foreground">Saarthi</span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                        Multilingual AI assistant for Indian citizens · Built with OpenAI GPT-4o + RAG
+                        Multilingual AI assistant for Indian citizens · Built with {aiModel || 'Local AI'} + RAG
                     </p>
                     <div className="flex flex-col items-center sm:items-end gap-1">
                         <div className="flex items-center gap-1">

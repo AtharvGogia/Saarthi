@@ -1,5 +1,6 @@
 import os
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.chat_models import ChatOllama
 from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import PyPDFLoader, TextLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -15,8 +16,8 @@ class RagEngine:
         else:
             self.data_path = data_path
         self.vector_db = None
-        self.embeddings = OpenAIEmbeddings()
-        self.llm = ChatOpenAI(model_name="gpt-4o", temperature=0)
+        self.embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+        self.llm = ChatOllama(model="phi3", temperature=0)
         
     def load_documents(self):
         if not os.path.exists(self.data_path):
@@ -86,8 +87,8 @@ Answer (in {language}):"""
         return any(indicator.lower() in response.lower() for indicator in fallback_indicators)
 
     def _general_knowledge_answer(self, question: str, language: str, chat_history: str = "") -> dict:
-        """Answer using GPT-4o general knowledge when RAG has no relevant docs."""
-        print(f"--- RAG fallback: using GPT-4o general knowledge with history ---")
+        """Answer using strict prompt general knowledge when RAG has no relevant docs."""
+        print(f"--- RAG fallback: using Phi-3 general knowledge with history ---")
         from langchain_core.prompts import PromptTemplate
         from langchain_core.output_parsers import StrOutputParser
 
@@ -97,14 +98,14 @@ Answer (in {language}):"""
         return {
             "answer": response,
             "sources": [{
-                "filename": "General Knowledge (GPT-4o)",
+                "filename": "General Knowledge (Phi-3)",
                 "page": None,
-                "snippet": "This answer is based on GPT-4o's general knowledge and diagnostic logic.",
+                "snippet": "This answer is based on local LLM general knowledge.",
             }]
         }
 
     def _detect_language(self, text: str) -> str:
-        """Detect the language of the input text using GPT-4o."""
+        """Detect the language of the input text using local LLM."""
         print(f"--- Detecting language for: '{text[:50]}...' ---")
         prompt = f"Detect the language of the following text. Respond ONLY with the name of the language in English (e.g., 'Hindi', 'Tamil', 'English', etc.):\n\n{text}"
         response = self.llm.invoke(prompt)
@@ -127,7 +128,7 @@ Answer (in {language}):"""
 
         # If no documents loaded, go straight to general knowledge
         if not self.vector_db:
-            print("No RAG documents — using GPT-4o general knowledge.")
+            print("No RAG documents — using Phi-3 general knowledge.")
             return self._general_knowledge_answer(question, language, history_str)
 
         prompt_template = """You are Saarthi — a kind, patient, and knowledgeable friend who helps rural citizens of India understand government schemes and their rights.
@@ -193,7 +194,7 @@ Answer (in {language}):"""
             
             response = chain.invoke(question)
 
-            # If RAG couldn't answer from docs, fall back to GPT-4o general knowledge
+            # If RAG couldn't answer from docs, fall back to Phi-3 general knowledge
             if response.strip().upper() == "FALLBACK" or self._is_rag_fallback_response(response):
                 return self._general_knowledge_answer(question, language, history_str)
 

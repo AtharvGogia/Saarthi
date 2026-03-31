@@ -19,3 +19,5 @@ twilio
 requests
 scikit-learn
 langchain-classic
+sentence-transformers
+huggingface-hub
