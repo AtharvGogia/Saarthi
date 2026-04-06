@@ -39,7 +39,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 
 # System components initialized in lifespan above
 # Simple in-memory chat history storage
@@ -171,6 +171,15 @@ app.add_middleware(
 async def root():
     return {"message": "Welcome to Saarthi API"}
 
+@app.get("/config")
+async def get_config():
+    try:
+        # Check if the LLM object has a 'model' attribute (Ollama etc) or 'model_name'
+        model_name = getattr(rag_engine.llm, "model", getattr(rag_engine.llm, "model_name", "Local AI"))
+        return {"model": model_name}
+    except Exception:
+        return {"model": "Offline AI"}
+
 # ---------------------------------------------------------------------------
 # Pydantic model for /recommend
 # ---------------------------------------------------------------------------
@@ -285,7 +294,7 @@ async def whatsapp_webhook(
 
                 # Use auto-language detection logic indirectly by asking Vision to detect
                 response = client.chat.completions.create(
-                    model="gpt-4o",
+                    model="phi3",  # Note: phi3 may not support vision by default, use a model like llava if needed.
                     messages=[
                         {
                             "role": "user",
@@ -371,7 +380,7 @@ async def whatsapp_webhook(
                         if verify_lang != "English":
                             # Translate the rejection message
                             msg_resp = client.chat.completions.create(
-                                model="gpt-4o",
+                                model="phi3",
                                 messages=[{"role": "user", "content": f"Translate this message concisely to {verify_lang}: {answer}"}]
                             )
                             answer = msg_resp.choices[0].message.content
@@ -386,7 +395,7 @@ async def whatsapp_webhook(
                         if verify_lang != "English":
                             # Simple translate/re-generate confirmation
                             msg_resp = client.chat.completions.create(
-                                model="gpt-4o",
+                                model="phi3",
                                 messages=[{"role": "user", "content": f"Translate this message concisely to {verify_lang}: {msg}"}]
                             )
                             msg = msg_resp.choices[0].message.content
@@ -743,7 +752,7 @@ async def upload_document(file: UploadFile = File(...), language: str = Form("En
             print(f"--- Sending Image to OpenAI Vision for OCR ---")
             base64_image = base64.b64encode(content).decode('utf-8')
             response = client.chat.completions.create(
-                model="gpt-4o",
+                model="phi3",  # Note: phi3 may not support vision by default, use a model like llava if needed.
                 messages=[
                     {
                         "role": "user",

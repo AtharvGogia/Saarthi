@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import './index.css'
 import LanguageSelect from './components/LanguageSelect'
 import ChatInterface from './components/ChatInterface'
@@ -12,6 +12,14 @@ function App() {
   const [view, setView] = useState('landing') // landing, language, chat, recommend
   const [language, setLanguage] = useState(null)
   const [preFillMessage, setPreFillMessage] = useState(null)
+  const [aiModel, setAiModel] = useState('Loading Model...')
+
+  useEffect(() => {
+    fetch('http://localhost:8000/config')
+      .then(res => res.json())
+      .then(data => setAiModel(data.model.toUpperCase()))
+      .catch(() => setAiModel('LOCAL AI'))
+  }, [])
 
   const handleStart = () => setView('language')
 
@@ -51,7 +59,7 @@ function App() {
       {view === 'landing' ? (
         // Landing page: full width, scrollable
         <div className="flex-1 overflow-y-auto">
-          <LandingPage onStart={handleStart} />
+          <LandingPage onStart={handleStart} aiModel={aiModel} />
         </div>
       ) : (
         <>
@@ -121,7 +129,7 @@ function App() {
                   <p className="text-xs text-muted-foreground">{language}</p>
                 </div>
               )}
-              <p className="text-[10px] text-muted-foreground px-1">v1.0.0 · GPT-4o</p>
+              <p className="text-[10px] text-muted-foreground px-1">v1.0.0 · {aiModel}</p>
             </div>
           </aside>
 
@@ -135,6 +143,7 @@ function App() {
                 onFindSchemes={handleFindSchemes}
                 preFillMessage={preFillMessage}
                 onPreFillConsumed={() => setPreFillMessage(null)}
+                aiModel={aiModel}
               />
             )}
             {view === 'recommend' && (

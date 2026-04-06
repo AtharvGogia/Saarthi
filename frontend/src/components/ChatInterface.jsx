@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 const API_BASE_URL = 'http://localhost:8000'
 
-function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreFillConsumed }) {
+function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreFillConsumed, aiModel }) {
   const [messages, setMessages] = useState([])
   const [inputText, setInputText] = useState('')
   const [isTyping, setIsTyping] = useState(false)
@@ -149,7 +149,7 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
             </div>
             <div>
               <p className="text-sm font-semibold leading-none">{language} Assistant</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Powered by GPT-4o + RAG</p>
+              <p className="text-[10px] text-muted-foreground mt-0.5">Powered by {aiModel || 'Local AI'} + RAG</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
