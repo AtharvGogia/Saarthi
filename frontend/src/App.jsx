@@ -43,15 +43,21 @@ function App() {
     setView('chat')
   }
 
+  if (view === 'landing') {
+    return (
+      <div className="min-h-screen w-full overflow-x-clip bg-background text-foreground font-sans">
+        <LandingPage
+          onStart={handleStart}
+          onFindSchemes={handleFindSchemes}
+          onSelectLanguage={handleLanguageSelect}
+        />
+      </div>
+    )
+  }
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-background text-foreground font-sans">
-      {view === 'landing' ? (
-        // Landing page: full width, scrollable
-        <div className="flex-1 overflow-y-auto">
-          <LandingPage onStart={handleStart} />
-        </div>
-      ) : (
-        <>
+      <>
           {/* Sidebar — only shown in language/chat views */}
           <aside className="hidden md:flex w-[220px] flex-shrink-0 flex-col border-r border-border/60 bg-muted/20 p-4">
             {/* Logo */}
@@ -142,7 +148,6 @@ function App() {
             )}
           </main>
         </>
-      )}
     </div>
   )
 }
