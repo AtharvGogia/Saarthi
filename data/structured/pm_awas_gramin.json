@@ -1,0 +1,140 @@
+{
+  "id": "pm_awas_gramin",
+  "name": "PM Awas Yojana – Gramin",
+  "full_name": "Pradhan Mantri Awas Yojana – Gramin",
+  "category": "Housing",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "PMAY-G helps eligible rural households construct pucca homes with basic amenities.",
+      "quote": "The scheme provides financial assistance to eligible rural households, including houseless \nfamilies and those living in zero, one, or two-room kutcha houses, to construct pucca homes \nwith basic amenities .",
+      "doc": "pmay-g-pib-backgrounder-2025.pdf",
+      "page": 2
+    },
+    "benefit": {
+      "value": "Housing construction assistance of ₹1.20 lakh in plain areas and ₹1.30 lakh in hilly areas identified in the source. The backgrounder also lists 90 or 95 person-days of unskilled wage employment for house construction (about ₹27,000 at the rates cited) and ₹12,000 for toilet construction through linked programmes.",
+      "quote": "Unit Assistance: ₹1.20 lakh in plain areas and ₹1.30 lakh in hilly states (including North \nEastern states, J&K, Ladakh, Himachal Pradesh, and Uttarakhand).",
+      "doc": "pmay-g-pib-backgrounder-2025.pdf",
+      "page": 5,
+      "extra_quotes": [
+        {
+          "quote": "Under Pradhan Mantri Awaas Yojana–Gramin (PMAY-G), it is mandatory to provide 90/95 person-days of unskilled wage employment at current rates (approximately Rs 27,000) to each beneficiary for the construction of their house, through convergence with MGNREGS.",
+          "doc": "pmay-g-pib-backgrounder-2025.pdf",
+          "page": 5
+        },
+        {
+          "quote": "The beneficiaries receive Rs 12,000 for toilet construction through convergence with Swachh Bharat Mission –Gramin (SBM -G) or MGNREGS, ensuring better sanitation facilities in rural homes.",
+          "doc": "pmay-g-pib-backgrounder-2025.pdf",
+          "page": 5
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "The framework requires at least three construction instalments. States and UTs decide the number and amounts.",
+      "quote": "in the beginning of the financial year, decide \nthe total number of instalments and the amount in each instalment to be \npaid to the beneficiary for house construction. There shall be a minimum \nof 3 instalments.",
+      "doc": "pmay-g-framework-for-implementation.pdf",
+      "page": 35
+    },
+    "who_is_eligible": {
+      "value": "Selection uses SECC housing deprivation and exclusion criteria, with Awaas+ surveys to identify eligible families omitted from the original list. Priority goes to houseless households and households in dwellings with zero, one, or two kutcha walls and a kutcha roof.",
+      "quote": "The identification of beneficiaries under PMAY-G is carried out on the basis of housing deprivation parameters and exclusion criteria prescribed under the Socio-Economic Caste Census (SECC) 2011. Priority is given to houseless households and those living in dwellings with 0, 1, or 2 kutcha walls and a kutcha roof.",
+      "doc": "pmay-g-pib-backgrounder-2025.pdf",
+      "page": 4,
+      "extra_quotes": [
+        {
+          "quote": "To include eligible families who might have been left out of the SECC 2011 list, an \"Awaas+\" survey was conducted from January 2018 to March 2019.",
+          "doc": "pmay-g-pib-backgrounder-2025.pdf",
+          "page": 4
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Eligible households can complete a self-survey in the Awaas+ 2024 app. Gram Sabhas verify beneficiary lists generated from SECC data, followed by an appeals process.",
+      "quote": "“Self-Survey” facility is available for eligible households in Awaas+ 2024 app",
+      "doc": "pmay-g-pib-backgrounder-2025.pdf",
+      "page": 7,
+      "extra_quotes": [
+        {
+          "quote": "The lists generated from SECC data are verified by the respective Gram Sabhas, followed by an appellate process to ensure fairness.",
+          "doc": "pmay-g-pib-backgrounder-2025.pdf",
+          "page": 4
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar for e-KYC face authentication in the Awaas+ self-survey.",
+        "quote": "Aadhar based e-KYC Face authentication",
+        "doc": "pmay-g-pib-backgrounder-2025.pdf",
+        "page": 7
+      },
+      {
+        "value": "Geo-tagged and time-stamped photographs of the existing house and proposed building site for the Awaas+ survey.",
+        "quote": "time stamped, and geo \ntagged photo capture of existing house and proposed site of construction",
+        "doc": "pmay-g-pib-backgrounder-2025.pdf",
+        "page": 7
+      },
+      {
+        "value": "Aadhaar-linked bank account for direct benefit transfer.",
+        "quote": "The Aadhaar Based Payment System (ABPS) under PMAY -G enables Direct Benefit Transfer \n(DBT) directly into the beneficiary’s bank account linked with their Aadhaar number, ensuring \nsafe, transparent, and authentic transactions.",
+        "doc": "pmay-g-pib-backgrounder-2025.pdf",
+        "page": 7
+      }
+    ],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "PMAY-G grievance redressal through the CPGRAMS portal and district-level appellate committees.",
+      "quote": "A multi -level grievance redressal mechanism is available, including the Centralized Public \nGrievance Redress and Monitoring System (CPGRAMS)  portal and District -level Appellate \nCommittees.",
+      "doc": "pmay-g-pib-backgrounder-2025.pdf",
+      "page": 7
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": true,
+    "no_restriction": [
+      "requires_land"
+    ],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "min_age",
+      "max_age",
+      "genders",
+      "states"
+    ],
+    "evidence": {
+      "requires_land": {
+        "quote": "The scheme prioritizes landless beneficiaries and mandates that a minimum of 60% of targets are earmarked for SC/ST households at National level.",
+        "doc": "pmay-g-pib-backgrounder-2025.pdf",
+        "page": 4
+      },
+      "bpl_or_secc_required": {
+        "quote": "The identification of beneficiaries under PMAY-G is carried out on the basis of housing deprivation parameters and exclusion criteria prescribed under the Socio-Economic Caste Census (SECC) 2011. Priority is given to houseless households and those living in dwellings with 0, 1, or 2 kutcha walls and a kutcha roof.",
+        "doc": "pmay-g-pib-backgrounder-2025.pdf",
+        "page": 4
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "exclusions"
+  ],
+  "notes": "The deprivation-list rule covers SECC and Awaas+ identification. The 2025 backgrounder reports modified exclusions in Awaas+ 2024 without setting out the revised thresholds. The employment estimate uses the 2025 backgrounder’s rates and programme terminology."
+}

@@ -1,0 +1,198 @@
+{
+  "id": "pmfby",
+  "name": "PMFBY",
+  "full_name": "Pradhan Mantri Fasal Bima Yojana",
+  "category": "Agriculture",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "PMFBY is optional crop insurance for farmers, including those with eligible seasonal crop loans.",
+      "quote": "The scheme is optional for all farmers including farmers who have been sanctioned \nshort-term Seasonal Agricultural Operations (SAO) loans though Kisan Credit Card \n(KCC) for the notiﬁed crops from deﬁned Financial Institutions (hereinafter referred \nto as Loanee farmers).",
+      "doc": "pmfby-operational-guidelines-2023.pdf",
+      "page": 14
+    },
+    "benefit": {
+      "value": "Basic insurance covers yield loss to standing crops from sowing to harvest. States and UTs can select add-ons such as prevented sowing, mid-season adversity, post-harvest losses, and localised calamities. The farmer premium is the lower of the actuarial rate and 2% of the sum insured for Kharif food grains and oilseeds, 1.5% for Rabi food grains and oilseeds, or 5% for annual commercial and horticultural crops, and for perennial commercial and horticultural crops covered on a pilot basis.",
+      "quote": "The basic cover under the scheme covers the risk of yield loss to \nstanding crops (sowing to harvesting). This comprehensive risk insurance is \nprovided to cover yield losses on an area-based approach basis, against non-\npreventable risks like drought, dry spells, ﬂood, inundation, wide-spread pest and \ndisease attack",
+      "doc": "pmfby-operational-guidelines-2023.pdf",
+      "page": 17,
+      "extra_quotes": [
+        {
+          "quote": "Apart from the mandatory basic cover, the State Governments/UT Administrations, in consultation with the State Level Coordination Committee on Crop Insurance (SLCCCI) may choose any or all of the following add- on covers, based on the need of the speciﬁc crop/area in their State/UT to cover the following stages of the crop and risks leading to crop loss.",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 17
+        },
+        {
+          "quote": "5.2.1 Prevented Sowing/Planting/Germination Risk: Insured area is prevented from sowing/planting/germination due to deﬁcit rainfall or adverse seasonal/climatic conditions. 5.2.2 Mid-Season Adversity: Loss in case of adverse seasonal conditions during the crop season viz. ﬂoods, prolonged dry spells and severe drought etc., wherein expected yield during the season is likely to be less than 50% of the normal yield. This add-on feature facilitates the provision for immediate relief (On- Account payment) to insured farmers in case of occurrence of such risks.",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 17
+        },
+        {
+          "quote": "5.2.3 Post-Harvest Losses: Coverage is available only up to a maximum period of two weeks from harvesting, for those crops which are required to be dried in cut and spread / small, bundled condition depending on requirement of the crops in that area and left in the ﬁeld after harvesting, against speciﬁc perils of hailstorm, cyclone, cyclonic rains and unseasonal rains.",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 17
+        },
+        {
+          "quote": "Kharif All Food grain and Oilseeds crops (all Cereals, Millets, Pulses and Oilseeds crops) 2.0% of SI or Actuarial rate, whichever is less Rabi All Food grain and Oilseeds crops (all Cereals, Millets, Pulses and Oilseeds crops) 1.5% of SI or Actuarial rate, whichever is less Kharif and Rabi Annual Commercial/ Annual Horticultural crops 5% of SI or Actuarial rate, whichever is less Perennial horticultural / commercial 5% of SI or Actuarial rate,",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 47
+        },
+        {
+          "quote": "5.2.4 Localized Calamities: Loss/damage to notiﬁed insured crops resulting from occurrence of identiﬁed localized risks of hailstorm, landslide, inundation, cloud burst and natural ﬁre due to lightening affecting isolated farms in the notiﬁed area.",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 17
+        },
+        {
+          "quote": "crops (pilot basis) whichever is less",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 48
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Farmers, including tenants and sharecroppers, growing notified crops in notified areas with an insurable interest in the crops and land.",
+      "quote": "All farmers including sharecroppers and tenant farmers growing the notiﬁed crops in \nthe notiﬁed areas are eligible for coverage. However, farmers should have insurable \ninterest on the insured crops and lands.",
+      "doc": "pmfby-operational-guidelines-2023.pdf",
+      "page": 14
+    },
+    "how_to_apply": {
+      "value": "Use one enrolment channel per land parcel for notified crops. Options include a bank, Common Service Centre, insurance intermediary, insurer, or direct web or mobile application.",
+      "quote": "a specific parcel of land will be allowed to enroll themselves from one \nchannel of enrolment only (Banks, CSC, Insurance Intermediaries, Insurance \nCompany or directly by the Farmers using Web-portal or Mobile Application etc.) for \nthe notiﬁed crops.",
+      "doc": "pmfby-operational-guidelines-2023.pdf",
+      "page": 60
+    },
+    "documents_required": [
+      {
+        "value": "State-accepted land records or tenancy, sharecropping or other documents specified in the local notification.",
+        "quote": "Such farmers are required to submit \nnecessary documentary evidence of land records prevailing in the State (Records \nof Right (RoR), Land Possession Certiﬁcate (LPC) etc.) and/or applicable contract/ \nagreement details/ other documents notiﬁed/ permitted by concerned State \nGovernments/UT Administrations pertaining to sharecroppers/tenant farmers and \nthe same should be deﬁned by the respective States/UTs in the notiﬁcation itself.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 14
+      },
+      {
+        "value": "Aadhaar number or proof of applying for Aadhaar when no Aadhaar has been issued.",
+        "quote": "Aadhaar has been made mandatory for availing Crop insurance from Kharif \n2017 season onwards. Therefore, all enrolment agencies are advised to \nmandatorily obtain Aadhaar Number of their farmers. \n6.4.2 Farmers not having Aadhaar Identity (ID) may also enroll under PMFBY subject to \ntheir enrolment for Aadhaar and submission of proof of such enrolment",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 28
+      },
+      {
+        "value": "Bank passbook or bank account details, as required by the state or UT and enrolment channel.",
+        "quote": "Uploading copies of the requisite documents e.g. Land Possession/Ownership \nCertificate, Copy of Bank Passbook/Bank Account details & Crop Sowing certificate \nas per the requirements of the State Governments/UT Administrations, by all \nchannels except for the enrolments done through banks for loanee farmers.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 28
+      },
+      {
+        "value": "Declaration of the crop sown or intended for sowing.",
+        "quote": "All such farmers are also required to \nessentially submit Aadhaar Number and declaration about the crop sown/ crops \nintended to be sown.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 14
+      },
+      {
+        "value": "Crop sowing certificate where required by the state or UT and enrolment channel.",
+        "quote": "Uploading copies of the requisite documents e.g. Land Possession/Ownership \nCertificate, Copy of Bank Passbook/Bank Account details & Crop Sowing certificate \nas per the requirements of the State Governments/UT Administrations, by all \nchannels except for the enrolments done through banks for loanee farmers.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 28
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Loss due to war.",
+        "quote": "Losses arising out of war and nuclear risks, malicious damage \nand other preventable risks shall be excluded.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 18
+      },
+      {
+        "value": "Loss due to nuclear risks.",
+        "quote": "Losses arising out of war and nuclear risks, malicious damage \nand other preventable risks shall be excluded.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 18
+      },
+      {
+        "value": "Malicious damage.",
+        "quote": "Losses arising out of war and nuclear risks, malicious damage \nand other preventable risks shall be excluded.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 18
+      },
+      {
+        "value": "Other preventable losses.",
+        "quote": "Losses arising out of war and nuclear risks, malicious damage \nand other preventable risks shall be excluded.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 18
+      },
+      {
+        "value": "Borrowers without an insurable interest in the insured land and notified crop are ineligible.",
+        "quote": "without having insurable interest \nof the farmer on the insurable land and notiﬁed crops shall not be eligible for \ncoverage under the Scheme.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 15
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "PMFBY portal at www.pmfby.gov.in. Use the Krishi Rakshak Portal and Helpline at 14447 to report crop losses.",
+      "quote": "www.pmfby.gov.in",
+      "doc": "pmfby-operational-guidelines-2023.pdf",
+      "page": 14,
+      "extra_quotes": [
+        {
+          "quote": "centralized toll-free number of Krishi Rakshak Portal & Helpline (14447).",
+          "doc": "pmfby-operational-guidelines-2023.pdf",
+          "page": 103
+        }
+      ]
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "requires_land"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "All farmers including sharecroppers and tenant farmers growing the notiﬁed crops in \nthe notiﬁed areas are eligible for coverage. However, farmers should have insurable \ninterest on the insured crops and lands.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 14
+      },
+      "requires_land": {
+        "quote": "All farmers including sharecroppers and tenant farmers growing the notiﬁed crops in the notiﬁed areas are eligible for coverage.",
+        "doc": "pmfby-operational-guidelines-2023.pdf",
+        "page": 14
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule"
+  ],
+  "notes": "The 2023 guidelines come from the insurer mirror. The manifest flags later Kharif 2026 modalities without supplying them. Tenant and sharecropper coverage supports the farmer category and provides no minimum acreage. Claim amounts depend on the insured crop, area and loss."
+}

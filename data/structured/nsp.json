@@ -1,0 +1,106 @@
+{
+  "id": "nsp",
+  "name": "National Scholarship",
+  "full_name": "National Scholarship Portal (NSP)",
+  "category": "Education",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "National Scholarship Portal lets students use one registration across their academic career.",
+      "quote": "One Time Registration (OTR) is a unique number allotted to the student\nand is applicable for entire academic career on National Scholarship Portal.",
+      "doc": "nsp-portal-home.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "Students may apply for one merit-based scholarship and one or more welfare scholarships from academic year 2026–27, subject to scheme rules.",
+      "quote": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+      "doc": "nsp-portal-home.txt",
+      "page": null
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Students can apply for scholarships they qualify for under each scholarship’s rules.",
+      "quote": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+      "doc": "nsp-portal-home.txt",
+      "page": null
+    },
+    "how_to_apply": {
+      "value": "Generate a One Time Registration (OTR) using Aadhaar or an Aadhaar enrolment number before applying. Students can also get help registering and filing a scholarship application at a Common Service Centre. The portal lists a total CSC charge of ₹30 per candidate for the stated services.",
+      "quote": "OTR is required to apply for the scholarships on National Scholarship Portal from AY 2024-25.\nOTR can be generated using Aadhaar/Aadhaar Enrollment number(EID)",
+      "doc": "nsp-portal-home.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "NSP services are now available at Common Service Centres (CSCs). Students can avail the scholarship related services by visiting the nearby CSCs. The total charges for the entire activity per candidate (including generation of Reference number, biometric -authentication, generation of One-Time Registration (OTR) number, and filing of complete application form of the candidate) is fixed at Rs 30.00 (inclusive of all applicable taxes, etc.)",
+          "doc": "nsp-portal-home.txt",
+          "page": null
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar or Aadhaar Enrolment ID (EID) for One Time Registration.",
+        "quote": "One Time Registration (OTR) is a unique 14-digit number issued\nbased on the Aadhaar/Aadhaar Enrolment ID (EID) and is applicable for the entire academic career of the student.",
+        "doc": "nsp-portal-home.txt",
+        "page": null
+      }
+    ],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "National Scholarship Portal at scholarships.gov.in.",
+      "quote": "https://scholarships.gov.in/",
+      "doc": "nsp-portal-home.txt",
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "student"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Students may apply for one merit-based scholarship scheme and one or more welfare-based scholarship schemes from AY 2026–27, as per scheme eligibility criteria.",
+        "doc": "nsp-portal-home.txt",
+        "page": null
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "exclusions"
+  ],
+  "notes": "NSP is a portal for multiple scholarships. Individual award rules govern income, age, location, and other eligibility. The source announces scheme-specific and state-specific intake dates."
+}

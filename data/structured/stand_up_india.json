@@ -1,0 +1,168 @@
+{
+  "id": "stand_up_india",
+  "name": "Stand-Up India",
+  "full_name": "Stand-Up India Scheme",
+  "category": "Business",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Stand-Up India supports women and SC/ST entrepreneurs starting new businesses. Cabinet approved continuation through 31 March 2031.",
+      "quote": "Eligible borrowers\n: Women, SC and ST entrepreneurs for setting up new/green field enterprises",
+      "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "The Union Cabinet, chaired by the Prime Minister Shri Narendra Modi, has approved the\ncontinuation of Stand-Up India Scheme for a period of 5 years upto 31.03.2031.",
+          "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit": {
+      "value": "Term loan or combined term and working-capital loan above ₹10 lakh and up to ₹1 crore, covering up to 85% of the project cost.",
+      "quote": "The loan can be in the form of either Composite (Working Capital and Term Loan) or Term loan for amounts above Rs.10.00 lakh and upto Rs.1.00 crore (upto 85% of the project cost).",
+      "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+      "page": null
+    },
+    "benefit_amount_inr": {
+      "value": 10000000,
+      "quote": "The loan can be in the form of either Composite (Working Capital and Term Loan) or Term loan for amounts above Rs.10.00 lakh and upto Rs.1.00 crore (upto 85% of the project cost).",
+      "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Women and SC/ST entrepreneurs starting a new business in manufacturing, services, trading or agri-allied activities. The scheme portal lists age above 18.",
+      "quote": "Eligible borrowers\n: Women, SC and ST entrepreneurs for setting up new/green field enterprises",
+      "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Eligible Sectors\n: Manufacturing, Services, Trading and Agri allied activities.",
+          "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+          "page": null
+        },
+        {
+          "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+          "doc": "stand-up-india-scheme-page.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "The cited scheme offered applications through a bank branch, Stand-Up India portal or Lead District Manager.",
+      "quote": "can be accessed \nin three potential ways: \n• Directly at the branch \n• Through Stand-Up India Portal (www.standupmitra.in) \n• Through the Lead District Manager (LDM)",
+      "doc": "stand-up-india-pib-factsheet-2023.pdf",
+      "page": 2
+    },
+    "documents_required": [],
+    "exclusions": [
+      {
+        "value": "Borrowers in default to a bank or financial institution.",
+        "quote": "Borrower should not be in default to any bank/financial institution.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      },
+      {
+        "value": "Projects that are not a first venture in a listed sector.",
+        "quote": "Loans under the scheme is available for only green field project. Green field signifies, in this context, the first time venture of the beneficiary in the manufacturing, services, agri-allied activities or the trading sector.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      },
+      {
+        "value": "Non-individual enterprises failing the 51% shareholding and control requirement for SC/ST or women entrepreneurs.",
+        "quote": "In case of non-individual enterprises, 51% of the shareholding and controlling stake should be held by either SC/ST and/or Women Entrepreneur.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Stand-Up India portal at www.standupmitra.in.",
+      "quote": "Through Stand-Up India Portal (www.standupmitra.in)",
+      "doc": "stand-up-india-pib-factsheet-2023.pdf",
+      "page": 2
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "msme",
+      "allied"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "states"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "min_age": {
+        "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      },
+      "states": {
+        "quote": "STAND-UP INDIA SCHEME WOULD BE OPERATED BY ALL THE BRANCHES OF SCHEDULED COMMERCIAL BANKS IN INDIA.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      },
+      "occupations": {
+        "extra_quotes": [
+          {
+            "quote": "Eligible Sectors\n: Manufacturing, Services, Trading and Agri allied activities.",
+            "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+            "page": null
+          }
+        ],
+        "quote": "Eligible borrowers\n: Women, SC and ST entrepreneurs for setting up new/green field enterprises",
+        "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+        "page": null
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Only for SC/ST and/or women entrepreneurs above 18 years of age.",
+        "quote": "SC/ST and/or woman entrepreneurs, above 18 years of age.",
+        "doc": "stand-up-india-scheme-page.txt",
+        "page": null
+      },
+      {
+        "value": "Confirm that the business is a new venture in an eligible sector.",
+        "quote": "Eligible borrowers\n: Women, SC and ST entrepreneurs for setting up new/green field enterprises",
+        "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "Eligible Sectors\n: Manufacturing, Services, Trading and Agri allied activities.",
+            "doc": "stand-up-india-pib-cabinet-extension-2026.txt",
+            "page": null
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "payment_schedule",
+    "documents_required"
+  ],
+  "notes": "The Cabinet approved continuation through 31 March 2031. Its release confirms the loan range and separately states credit-guarantee coverage of 85% of the loan and a standard guarantee fee of 0.50%. Portal-based operational criteria come from the previous scheme material. Confirm current application and repayment terms with the bank."
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "saarthi-refresh",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": {
+    // Sunday 20:30 UTC = Monday 02:00 IST
+    "crons": ["30 20 * * SUN"]
+  },
+  "vars": {
+    "PROJECT": "saarthi-gov-schemes",
+    "REGION": "asia-south1",
+    "JOB": "saarthi-refresh"
+  }
+}

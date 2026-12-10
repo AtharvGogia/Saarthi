@@ -1,0 +1,191 @@
+{
+  "id": "pm_vishwakarma",
+  "name": "PM Vishwakarma",
+  "full_name": "PM Vishwakarma",
+  "category": "Skill Development",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Support for self-employed artisans in listed traditional hand-and-tool trades.",
+      "quote": "An artisan or craftsperson working with hands and tools \nand engaged in one of the family-based traditional trades \nspecified in Para 2.3, in the unorganized or informal \nsector, on self-employment basis, shall be eligible for \nregistration under PM Vishwakarma.",
+      "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+      "page": 27
+    },
+    "benefit": {
+      "value": "Training pays ₹500 per day. The toolkit incentive is up to ₹15,000. Collateral-free business loans are up to ₹1 lakh and ₹2 lakh in successive tranches at 5% interest.",
+      "quote": "Each beneficiary will be eligible to receive a training \nstipend of Rs. 500 per day while undergoing the Basic \nand Advanced Training programmes.",
+      "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+      "page": 21,
+      "extra_quotes": [
+        {
+          "quote": "A toolkit incentive of upto Rs. 15,000 will be \nprovided to the beneficiary after Skill Assessment at \nthe start of Basic Training.",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 21
+        },
+        {
+          "quote": "Under PM Vishwakarma, financial support will be \nprovided to the targeted beneficiaries in the form of \ncollateral free ‘Enterprise Development Loans’ .",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 21
+        },
+        {
+          "quote": "first loan tranche upto Rs. 1,00,000/- and second \nloan tranche upto Rs 2,00,000/-.",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 22
+        },
+        {
+          "quote": "Concessional rate of interest chargeable to \nbeneficiaries for loan will be fixed at 5%.",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 22
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Self-employed artisans aged 18 or older who work with hand tools in a listed family-based trade in the informal sector.",
+      "quote": "An artisan or craftsperson working with hands and tools \nand engaged in one of the family-based traditional trades \nspecified in Para 2.3, in the unorganized or informal \nsector, on self-employment basis, shall be eligible for \nregistration under PM Vishwakarma.",
+      "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+      "page": 27,
+      "extra_quotes": [
+        {
+          "quote": "The minimum age of the beneficiary should be 18 years \non the date of registration.",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 27
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Visit a Common Service Centre (CSC) to enrol free through the PM Vishwakarma portal.",
+      "quote": "The enrolment of beneficiaries shall be done by \nseeking applications through CSCs under MeitY at the \nGram Panchayat and Urban Local Body level or by \nonline application through the portal.",
+      "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+      "page": 29,
+      "extra_quotes": [
+        {
+          "quote": "There shall be no fee or charge for enrolment under \nPM Vishwakarma.",
+          "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+          "page": 30
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar, mobile number and bank details.",
+        "quote": "The beneficiary needs \nto produce documents like Aadhaar, mobile \nnumber, bank details, ration card for the \nregistration.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 29
+      },
+      {
+        "value": "Ration card, or Aadhaar numbers of all family members if you have no ration card.",
+        "quote": "The beneficiary needs \nto produce documents like Aadhaar, mobile \nnumber, bank details, ration card for the \nregistration.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 29,
+        "extra_quotes": [
+          {
+            "quote": "In case of a beneficiary not having a ration card, \nhe/ she is required to produce Aadhaar numbers \nof all family members.",
+            "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+            "page": 30
+          }
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Government employees and their family members.",
+        "quote": "A person in government service and his/her family \nmembers shall not be eligible under the Scheme.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      },
+      {
+        "value": "Similar government business loans taken within the past 5 years. Fully repaid MUDRA and PM SVANidhi loans are exceptions.",
+        "quote": "The beneficiary should be engaged in the trades \nconcerned on the date of registration and should not have \navailed loans under similar credit-based schemes of \nCentral Government or State Government for \nself-employment/ business development, e.g. PMEGP , \nPM SV ANidhi, MUDRA, in the past 5 years. However, \nthe beneficiaries of MUDRA and SV ANidhi who have \nfully repaid their loan, will be eligible under PM \nVishwakarma.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "PM Vishwakarma portal and Common Service Centres (CSCs).",
+      "quote": "The enrolment of beneficiaries shall be done by \nseeking applications through CSCs under MeitY at the \nGram Panchayat and Urban Local Body level or by \nonline application through the portal.",
+      "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+      "page": 29
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "msme"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "An artisan or craftsperson working with hands and tools \nand engaged in one of the family-based traditional trades \nspecified in Para 2.3, in the unorganized or informal \nsector, on self-employment basis, shall be eligible for \nregistration under PM Vishwakarma.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      },
+      "min_age": {
+        "quote": "The minimum age of the beneficiary should be 18 years \non the date of registration.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Check that your current trade is on the PM Vishwakarma list.",
+        "quote": "An artisan or craftsperson working with hands and tools \nand engaged in one of the family-based traditional trades \nspecified in Para 2.3, in the unorganized or informal \nsector, on self-employment basis, shall be eligible for \nregistration under PM Vishwakarma.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      },
+      {
+        "value": "Only one member per family can enrol. Government employees and their families are excluded.",
+        "quote": "The registration and benefits under the Scheme shall be \nrestricted to one member of the family.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27,
+        "extra_quotes": [
+          {
+            "quote": "A person in government service and his/her family \nmembers shall not be eligible under the Scheme.",
+            "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+            "page": 27
+          }
+        ]
+      },
+      {
+        "value": "Check the 5-year rule on similar government loans. Fully repaid MUDRA and PM SVANidhi loans are exceptions.",
+        "quote": "The beneficiary should be engaged in the trades \nconcerned on the date of registration and should not have \navailed loans under similar credit-based schemes of \nCentral Government or State Government for \nself-employment/ business development, e.g. PMEGP , \nPM SV ANidhi, MUDRA, in the past 5 years. However, \nthe beneficiaries of MUDRA and SV ANidhi who have \nfully repaid their loan, will be eligible under PM \nVishwakarma.",
+        "doc": "pm-vishwakarma-implementation-guidelines.pdf",
+        "page": 27
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule"
+  ],
+  "notes": "The msme occupation is the form’s self-employment proxy. It includes businesses outside the notified trades, so the trade must be checked. Benefits include training, toolkit and credit with separate amounts."
+}

@@ -1,7 +1,8 @@
 import React from 'react'
 import { Volume2, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { CATEGORY_COLORS, getT } from '@/lib/translations'
+import { getT } from '@/lib/translations'
+import SchemeCategory from './SchemeCategory'
 
 const langMap = {
     English: 'en-US', Hindi: 'hi-IN', Tamil: 'ta-IN', Telugu: 'te-IN',
@@ -11,7 +12,6 @@ const langMap = {
 
 function SchemeCard({ scheme, language, onLearnMore }) {
     const t = getT(language)
-    const colors = CATEGORY_COLORS[scheme.category] || CATEGORY_COLORS['Social Security']
 
     const handleListen = () => {
         if (!('speechSynthesis' in window)) return
@@ -49,17 +49,7 @@ function SchemeCard({ scheme, language, onLearnMore }) {
             'hover:shadow-md hover:-translate-y-0.5 transition-all duration-200',
             'border-border/60 hover:border-primary/20'
         )}>
-            {/* Category badge */}
-            <div className="flex items-center justify-between mb-3">
-                <span className={cn(
-                    'inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-1 rounded-full border',
-                    colors.bg, colors.text, colors.border
-                )}>
-                    <span className={cn('h-1.5 w-1.5 rounded-full', colors.dot)} />
-                    {scheme.category}
-                </span>
-                <span className="text-xl" role="img" aria-label={scheme.name}>{scheme.icon}</span>
-            </div>
+            <SchemeCategory category={scheme.category} labels={t.categories} />
 
             {/* Scheme name */}
             <h3 className="font-semibold text-sm text-foreground leading-snug mb-1">
@@ -84,7 +74,6 @@ function SchemeCard({ scheme, language, onLearnMore }) {
                 <button
                     onClick={handleListen}
                     className="flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground hover:text-foreground border border-border/60 rounded-lg px-2.5 py-1.5 hover:bg-muted/40 transition-all"
-                    title="Listen to scheme details"
                 >
                     <Volume2 className="h-3 w-3" />
                     {t.listen}

@@ -2,6 +2,20 @@
   "name": "frontend",
   "private": true,
   "version": "0.0.0",
+  "contributors": [
+    {
+      "name": "Atharv Gogia",
+      "url": "https://github.com/AtharvGogia"
+    },
+    {
+      "name": "Kunal Krishna",
+      "url": "https://github.com/kunal12krishna"
+    },
+    {
+      "name": "Arnav Shrivastava",
+      "url": "https://github.com/Arnav-Shrivastava"
+    }
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +31,8 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "framer-motion": "^15.0.2",
+    "gsap": "^3.15.1",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

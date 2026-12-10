@@ -1,0 +1,145 @@
+{
+  "id": "widow_pension",
+  "name": "Widow Pension",
+  "full_name": "Indira Gandhi National Widow Pension Scheme",
+  "category": "Social Security",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Central pension support for widows in households identified as below the poverty line.",
+      "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "benefit": {
+      "value": "The 2025 PIB backgrounder lists central assistance of ₹300 per month at ages 40–79 and ₹500 per month at age 80 or older. As of the November 2025 backgrounder, state and UT pension top-ups range from ₹50 to ₹5,700 per month.",
+      "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India. Each eligible beneficiary in this age group receives Rs.300 per month as central assistance. For widows who are 80 years and above, the amount of central assistance is Rs.500 per month, providing essential financial support to help meet their basic needs.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "Presently, States/UTs are adding top-ups ranging from Rs. 50 to Rs. 5700 per month per beneficiary under the pension schemes of NSAP .",
+          "doc": "nsap-pib-backgrounder-2025-11.pdf",
+          "page": 4
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "Pension is paid monthly.",
+      "quote": "Each eligible beneficiary in this age group receives Rs.300 per month as central assistance. For widows who are 80 years and above, the amount of central assistance is Rs.500 per month, providing essential financial support to help meet their basic needs.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "who_is_eligible": {
+      "value": "Widows from below-poverty-line households are covered starting at age 40. The 2025 backgrounder also lists support for those 80 or older.",
+      "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India. Each eligible beneficiary in this age group receives Rs.300 per month as central assistance. For widows who are 80 years and above, the amount of central assistance is Rs.500 per month, providing essential financial support to help meet their basic needs.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "how_to_apply": {
+      "value": "Use the NSAP model application form for your pension. Gram Panchayats and municipalities help identify eligible beneficiaries.",
+      "quote": "MODEL APPLICATION FORM FOR NATIONAL SOCIAL ASSISTANCE\nPROGRAMME (NSAP)\nPension Scheme: IGNOAPS IGNWPS IGNDPS",
+      "doc": "nsap-guidelines.txt",
+      "page": 45,
+      "extra_quotes": [
+        {
+          "quote": "Gram Panchayats and Municipalities play an active role in identifying eligible beneficiaries under the different NSAP schemes.",
+          "doc": "nsap-pib-backgrounder-2025-11.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Date of birth or proof of birth, as requested on the model form.",
+        "quote": "Date of Birth                                        _________/_________/___________\nor\n(Proof of Birth)",
+        "doc": "nsap-guidelines.txt",
+        "page": 45
+      },
+      {
+        "value": "Below-poverty-line household details, including family and member IDs, as requested on the model form.",
+        "quote": "BPL Detail:  Year:__________   Location:________________  Family ID no.:____________\nMember ID no.:",
+        "doc": "nsap-guidelines.txt",
+        "page": 46
+      },
+      {
+        "value": "Bank or post office account details if available, as requested on the model form.",
+        "quote": "Details of Bank/ Post Office Account of Pensioner: _________________________________\n(if available)",
+        "doc": "nsap-guidelines.txt",
+        "page": 46
+      },
+      {
+        "value": "The model form asks for an Aadhaar number, ration card number, Electoral Photo Identity Card (EPIC) number, and a photograph.",
+        "quote": "Aadhar no.: _____________________________ Ration Card no.:______________ Electoral Photo Identity Card (EPIC) no.__________________________________ Photo",
+        "doc": "nsap-guidelines.txt",
+        "page": 45
+      }
+    ],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 40,
+    "max_age": null,
+    "genders": [
+      "female"
+    ],
+    "states": null,
+    "bpl_or_secc_required": true,
+    "no_restriction": [
+      "max_age"
+    ],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "states"
+    ],
+    "evidence": {
+      "min_age": {
+        "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      },
+      "max_age": {
+        "quote": "For widows who are 80 years and above, the amount of central assistance is Rs.500 per month, providing essential financial support to help meet their basic needs.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      },
+      "genders": {
+        "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      },
+      "bpl_or_secc_required": {
+        "quote": "Under this scheme, financial assistance is extended to widows aged between 40 and 79years who belong to families living below the poverty line, as identified by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "exclusions",
+    "helpline_or_portal"
+  ],
+  "notes": "The November 2025 PIB backgrounder lists ₹300 at ages 40–79 and ₹500 for widows aged 80 or older. The machine age floor is 40, with no upper limit across those bands. The BPL targeting rule is separate from annual income. The supplied portal citation is a retired address, per the manifest."
+}

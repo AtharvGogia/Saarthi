@@ -1,0 +1,162 @@
+{
+  "id": "post_matric",
+  "name": "Post-Matric Scholarship (SC)",
+  "full_name": "Post-Matric Scholarship for Scheduled Caste Students",
+  "category": "Education",
+  "status": "current_status_unverified",
+  "fields": {
+    "summary": {
+      "value": "Post-matric scholarships for Scheduled Caste students.",
+      "quote": "The scholarships are open to Nationa ls of India only . \n5.2 Only those candidates who belong to Schedu led Castes so specified in relation to \nthe State/Union Territory to which the applicant actually belongs /domiciled as determined \nby the State/UT and who have passed the Matriculation or Higher Secondary or any higher \nexamination of a recognized University or Board of Secondary Education will be eligible .",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 5
+    },
+    "benefit": {
+      "value": "Covers compulsory non-refundable fees, including approved tuition, and an academic allowance for eligible courses.",
+      "quote": "The scholarship includes the following components for the complete duration of the \ncourse :-\ni. Compulsory non-refundable fees including tuition fee, as fixed by the Fee \nFixation/Rationalizat ion Committee of the State Government \nii. Academic allowance",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 8
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "The 2021 guidelines specify one instalment per fresh or renewal application, with timing based on when the application is received.",
+      "quote": "Disburs·al df scholars hips for all applications (fresh/renewals) shall be made in one \ninstalment as per the following schedule:",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 12
+    },
+    "who_is_eligible": {
+      "value": "Indian students from a Scheduled Caste recognised in their home state or UT who passed matriculation or a higher qualifying exam. Parent or guardian income from all sources must have been ₹2.5 lakh or less in the last financial year.",
+      "quote": "The scholarships are open to Nationa ls of India only . \n5.2 Only those candidates who belong to Schedu led Castes so specified in relation to \nthe State/Union Territory to which the applicant actually belongs /domiciled as determined \nby the State/UT and who have passed the Matriculation or Higher Secondary or any higher \nexamination of a recognized University or Board of Secondary Education will be eligible . \n5.3 Scholarsf:1ips w ill be pa id to the students whose parents '/guardians' income from all \n.:. \\ \nsources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during the \nlast Financial Year.",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 5
+    },
+    "how_to_apply": {
+      "value": "Register on your scholarship portal for a Freeship Card before admission. Apply for the scholarship on the day you are admitted to the course listed on the card.",
+      "quote": "The student shall. well before the expected date of admission, register on the online\non scholarship portal for issue of a Freeship Card as detailed in Para 8.2 of these\nGuidelines\n17.2 On admission to the institution to a course mentioned in the Freeship Card, the\nstudent shall apply. on the day of the admission itself, for scholarship, giving details of the\nFreeship card and the course and institution admitted to",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 16
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar ID or Aadhaar enrolment ID and alternative ID as specified for Freeship Card registration.",
+        "quote": "At the time of registration for Freeship Card, every student should provide an \nAadhaar 10/Aadhaa r EID and other alternat ive fqrm of 10 as per this Ministry 's \nnotification no. 428 dated 16.02 .2017 wh ich will enable elimination of duplication \nand false claims.",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 13
+      },
+      {
+        "value": "Income certificate from the authority designated by the state government.",
+        "quote": "Income certificate is required to be taken once only i.e. at the time of \nadmission only to courses which are continuing for more than one year. The income \ncertificate shall be issued by the Authority as decided by the State Government.",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 5
+      },
+      {
+        "value": "Passport-sized photograph where documents need to be uploaded.",
+        "quote": "the documents may be \nscanned and uploaded which include: passport size photograph",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 9
+      },
+      {
+        "value": "Copies of certificates for examinations passed, where uploads are required.",
+        "quote": "the documents may be \nscanned and uploaded which include: passport size photograph, copy of each of the \ncertificates for diplqma , degree etc. in respect of all examinations passed",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 9
+      },
+      {
+        "value": "Caste certificate signed by the authorised officer, where uploads are required.",
+        "quote": "the documents may be \nscanned and uploaded which include: passport size photograph, copy of each of the \ncertificates for diplqma , degree etc. in respect of all examinations passed, Caste certificate \nduly signed by the authorized officer",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 9
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Repeating the same educational stage in a different subject after passing it.",
+        "quote": "Candidates who, after passing one stage of education are studying in the same \nstage of education in a different subject e.g. Intermediate Science after Intermediate Arts \nor B.COI'fl after B.A. or M.A in one subject after M.A in other subjects will not be eligible .",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 5
+      },
+      {
+        "value": "Receiving another scholarship or stipend at the same time.",
+        "quote": "A scholarship holder under this scheme will not hold any other scholarship/stipend.",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 5
+      },
+      {
+        "value": "Management quota seats filled without a transparent, merit-based process.",
+        "quote": "All seats filled through arbitrary and n on-transparen t processes (including \nmanagement quota, NRI quota . spot admissions etc.) without following the merit criteria as \ndecided by the State Government are not eligible for these scholarships .",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 6
+      },
+      {
+        "value": "NRI quota seats filled without a transparent, merit-based process.",
+        "quote": "All seats filled through arbitrary and n on-transparen t processes (including \nmanagement quota, NRI quota . spot admissions etc.) without following the merit criteria as \ndecided by the State Government are not eligible for these scholarships .",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 6
+      },
+      {
+        "value": "Spot admissions made without a transparent, merit-based process.",
+        "quote": "All seats filled through arbitrary and n on-transparen t processes (including \nmanagement quota, NRI quota . spot admissions etc.) without following the merit criteria as \ndecided by the State Government are not eligible for these scholarships .",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 6
+      },
+      {
+        "value": "Correspondence or online students are ineligible for the academic allowance.",
+        "quote": "Students studying through correspondence/online \ncourses shall not be eligible for academic allowance.",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 8
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Use the National Scholarship Portal or the relevant state scholarship portal under the 2021 guidelines.",
+      "quote": "The National Scho larship _Portal (NSP) would be suitably \nmodified for this purpose . \n13.2. If any State is already a running online portal that fulfils all the laid down \nparameters , they can continue with it, but share the data on real-time basis to the National \nScholarship Portal or any other portal as specified by the Department of Social Justice & \nEmpowerment in due. course through instructions for enabling constant mon itoring .",
+      "doc": "pms-sc-guidelines-2021.pdf",
+      "page": 13
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "student"
+    ],
+    "max_income": 250000,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "The scholarships are open to Nationa ls of India only . \n5.2 Only those candidates who belong to Schedu led Castes so specified in relation to \nthe State/Union Territory to which the applicant actually belongs /domiciled as determined \nby the State/UT and who have passed the Matriculation or Higher Secondary or any higher \nexamination of a recognized University or Board of Secondary Education will be eligible .",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 5
+      },
+      "max_income": {
+        "quote": "Scholarsf:1ips w ill be pa id to the students whose parents '/guardians' income from all \n.:. \\ \nsources does not exceed Rs. 2,50,000/- (Rupees Two lakh Fifty thousand only) during the \nlast Financial Year.",
+        "doc": "pms-sc-guidelines-2021.pdf",
+        "page": 5
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr"
+  ],
+  "notes": "The supplied guidelines cover PMS-SC from 2020–21 to 2025–26. Later intake is unverified. The ₹2.5 lakh ceiling applies to prior-year parent or guardian income from all sources. Institutions set admission age limits. Scheduled Caste recognition is based on the applicant’s domicile state or UT."
+}

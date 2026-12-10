@@ -1,0 +1,166 @@
+{
+  "id": "pm_kusum",
+  "name": "PM-KUSUM",
+  "full_name": "PM Kisan Urja Suraksha evam Utthan Mahabhiyan",
+  "category": "Agriculture",
+  "status": "project_completion_extended",
+  "fields": {
+    "summary": {
+      "value": "PM-KUSUM supports renewable power plants, standalone solar farm pumps and solarising grid-connected farm pumps. Eligible Component A and C projects have until 31 December 2026 for financial closure. Eligible projects with a power purchase agreement or notice to proceed by 31 December 2025 have until 31 March 2027 to finish.",
+      "quote": "The PM KUSUM Scheme has the following components: \ni. Component-A: Setting up of 10,000 MW of Decentralized Ground/ Stilt Mounted Grid \nConnected Solar or other Renewable Energy based Power Plants by the farmers on their \nland \nii. Component-B: Installation of 14 Lakh Stand-alone Solar Agriculture Pumps \niii. Component-C: Solarisation of 35 Lakh Grid Connected Agriculture Pumps including \nFeeder Level Solarization",
+      "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "In order to facilitate implementation of eligible projects it has been\ndecided to extend the last date for achieving financial closure under Component A and\nComponent C till 31.12.2026.",
+          "doc": "pm-kusum-financial-closure-memo-2026-11-transcription.txt",
+          "page": 2
+        },
+        {
+          "quote": "However, the timeline for completion of PM-KUSUM projects\nwill be 31.03.2027 in cases where the PPA has been signed/NTP has been issued on or before\n31.12.2025.",
+          "doc": "pm-kusum-financial-closure-memo-2026-11-transcription.txt",
+          "page": 2
+        }
+      ]
+    },
+    "benefit": {
+      "value": "Component A supports 500 kW to 2 MW plants and a 25-year power purchase agreement. Component B offers 30% central support for standalone farm pumps, or 50% in specified regions. Component C offers up to 30% central support for solarising individual grid-connected pumps, or up to 50% in specified regions.",
+      "quote": "Solar or other Renewable Energy based Power Plants (REPP) of capacity of 500 kW to \n2 MW will be setup by Renewable Power Generator (RPG).",
+      "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "The duration of PPA will be 25 years from Commercial Operation Date (COD) of the \nproject.",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 4
+        },
+        {
+          "quote": "CFA of 30% of the benchmark cost or tender cost, whichever is lower, of a particular \ncategory/type of the stand -alone solar Agriculture pump will be provided.",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 10
+        },
+        {
+          "quote": "However, in North Eastern States, Sikkim, Jammu & Kashmir, Himachal Pradesh and \nUttarakhand, Lakshadweep and A&N Islands, CFA of 50% of the benchmark or tender \ncost whichever is lower, of a particular category/type of the stand-alone solar Agriculture \npump will be provided.",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 10
+        },
+        {
+          "quote": "CFA up to 30%  (upto 50% of NER/Hilly/Islands) of the cost of solarisation will be \nprovided for solar PV component",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 17
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Component A is for farmers developing plants on their land, individually, through eligible groups or through a developer. Sites within 5 km of a substation are preferred. Component B is for standalone or replacement pumps in off-grid areas. Component C covers grid-connected pump or feeder solarisation.",
+      "quote": "The REPP under the scheme would be installed by the farmers on his own land  either \ndirectly by himself or in partnership with group of farmers/ cooperatives/ panchayats/ \nFarmer Producer Organisations  (FPO)/Water User associations (WUA) , or through a  \ndeveloper.",
+      "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "The REPP will be preferably installed within five km radius of the sub-stations",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 3
+        },
+        {
+          "quote": "individual farmers will be supported to install standalone Solar \nAgriculture pumps or replacement of existing diesel Agriculture pumps / irrigation \nsystems in off-grid areas, where grid supply is not available.",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 8
+        },
+        {
+          "quote": "This Component aims at solarization of grid connected agriculture pumps including \nFeeder Level Solarization",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 14
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "For Component A, check invitations from your electricity distribution company (DISCOM) and apply to the DISCOM or state implementing agency. For farm pumps, check your state implementing agency’s notices.",
+      "quote": "DISCOM may invite applications for Expression of Interest (EOI) from prospective \nRPGs, through their online portal.  \nii. The RPGs shall submit their application for setting up REPP to DISCOM/SIA, as per \nprescribed format.",
+      "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+      "page": 4,
+      "extra_quotes": [
+        {
+          "quote": "DISCOMs/ Agricultural Department/ Minor Irrigation Department/ any other \nDepartment designated by State Government will be the implementing agencies for this \ncomponent.",
+          "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+          "page": 8
+        }
+      ]
+    },
+    "documents_required": [],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "MNRE PM-KUSUM information portal at pmkusum.mnre.gov.in.",
+      "quote": "https://pmkusum.mnre.gov.in/landing-faq.html",
+      "doc": "pm-kusum-pib-factsheet-2022.pdf",
+      "page": 3
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "The REPP under the scheme would be installed by the farmers on his own land  either \ndirectly by himself or in partnership with group of farmers/ cooperatives/ panchayats/ \nFarmer Producer Organisations  (FPO)/Water User associations (WUA) , or through a  \ndeveloper.",
+        "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+        "page": 3
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Ask the state implementing agency or DISCOM which component is available and whether applications are open.",
+        "quote": "In order to facilitate implementation of eligible projects it has been\ndecided to extend the last date for achieving financial closure under Component A and\nComponent C till 31.12.2026.",
+        "doc": "pm-kusum-financial-closure-memo-2026-11-transcription.txt",
+        "page": 2,
+        "extra_quotes": [
+          {
+            "quote": "DISCOM shall invite applications from interested beneficiaries for setting up the \nrenewable energy plants.",
+            "doc": "pm-kusum-comprehensive-guidelines-2024.pdf",
+            "page": 3
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "documents_required",
+    "exclusions"
+  ],
+  "notes": "The January 2024 guidelines extended the scheme through March 2026 and replaced the 2019 edition. The 25 November 2026 memo sets financial closure and completion deadlines for specified projects. It gives no general reopening date for new applications. The 5 km location is preferred for Component A."
+}

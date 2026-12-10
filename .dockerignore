@@ -1,0 +1,11 @@
+# Allow-list: only what the image needs. Never the .env file.
+*
+!backend/*.py
+!backend/requirements-runtime.txt
+!backend/requirements-lock.txt
+!sources/manifest.yaml
+!sources/manifest.lock.json
+!data/structured/**
+!data/index/openrouter-baai_bge-m3/**
+backend/.env
+**/__pycache__

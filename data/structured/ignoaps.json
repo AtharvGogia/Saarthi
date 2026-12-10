@@ -1,0 +1,138 @@
+{
+  "id": "ignoaps",
+  "name": "Old Age Pension",
+  "full_name": "Indira Gandhi National Old Age Pension Scheme",
+  "category": "Social Security",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Older people aged 60 or above from households identified as below the poverty line.",
+      "quote": "The Indira Gandhi National Old Age Pension Scheme extends financial assistance to elderly citizens aged 60 years and above who belong to families living below the poverty line by the Government of India.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "benefit": {
+      "value": "Central pension of ₹200 per month from ages 60 to 79 and ₹500 per month from age 80. As of the November 2025 backgrounder, state and UT pension top-ups range from ₹50 to ₹5,700 per month.",
+      "quote": "Under this scheme, individuals between 60 and 79 years of age receive Rs.200 per month from the Central Government, while those aged 80 years and above are provided Rs.500 per month.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "Presently, States/UTs are adding top-ups ranging from Rs. 50 to Rs. 5700 per month per beneficiary under the pension schemes of NSAP .",
+          "doc": "nsap-pib-backgrounder-2025-11.pdf",
+          "page": 4
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "Pension is paid monthly.",
+      "quote": "Under this scheme, individuals between 60 and 79 years of age receive Rs.200 per month from the Central Government, while those aged 80 years and above are provided Rs.500 per month.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "who_is_eligible": {
+      "value": "Older people aged 60 or above from households identified as below the poverty line.",
+      "quote": "The Indira Gandhi National Old Age Pension Scheme extends financial assistance to elderly citizens aged 60 years and above who belong to families living below the poverty line by the Government of India.",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 3
+    },
+    "how_to_apply": {
+      "value": "Use the NSAP model application form for your pension. Gram Panchayats and municipalities help identify eligible beneficiaries.",
+      "quote": "MODEL APPLICATION FORM FOR NATIONAL SOCIAL ASSISTANCE\nPROGRAMME (NSAP)\nPension Scheme: IGNOAPS IGNWPS IGNDPS",
+      "doc": "nsap-guidelines.txt",
+      "page": 45,
+      "extra_quotes": [
+        {
+          "quote": "Gram Panchayats and Municipalities play an active role in identifying eligible beneficiaries under the different NSAP schemes.",
+          "doc": "nsap-pib-backgrounder-2025-11.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Date of birth or proof of birth, as requested on the model form.",
+        "quote": "Date of Birth                                        _________/_________/___________\nor\n(Proof of Birth)",
+        "doc": "nsap-guidelines.txt",
+        "page": 45
+      },
+      {
+        "value": "Below-poverty-line household details, including family and member IDs, as requested on the model form.",
+        "quote": "BPL Detail:  Year:__________   Location:________________  Family ID no.:____________\nMember ID no.:",
+        "doc": "nsap-guidelines.txt",
+        "page": 46
+      },
+      {
+        "value": "Bank or post office account details if available, as requested on the model form.",
+        "quote": "Details of Bank/ Post Office Account of Pensioner: _________________________________\n(if available)",
+        "doc": "nsap-guidelines.txt",
+        "page": 46
+      },
+      {
+        "value": "The model form asks for an Aadhaar number, ration card number, Electoral Photo Identity Card (EPIC) number, and a photograph.",
+        "quote": "Aadhar no.: _____________________________ Ration Card no.:______________ Electoral Photo Identity Card (EPIC) no.__________________________________ Photo",
+        "doc": "nsap-guidelines.txt",
+        "page": 45
+      }
+    ],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "MyScheme’s IGNOAPS information page at myscheme.gov.in/schemes/nsap-ignoaps.",
+      "quote": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+      "doc": "nsap-pib-backgrounder-2025-11.pdf",
+      "page": 6
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 60,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": true,
+    "no_restriction": [
+      "max_age"
+    ],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "genders",
+      "states"
+    ],
+    "evidence": {
+      "min_age": {
+        "quote": "The Indira Gandhi National Old Age Pension Scheme extends financial assistance to elderly citizens aged 60 years and above who belong to families living below the poverty line by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      },
+      "max_age": {
+        "quote": "The Indira Gandhi National Old Age Pension Scheme extends financial assistance to elderly citizens aged 60 years and above who belong to families living below the poverty line by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      },
+      "bpl_or_secc_required": {
+        "quote": "The Indira Gandhi National Old Age Pension Scheme extends financial assistance to elderly citizens aged 60 years and above who belong to families living below the poverty line by the Government of India.",
+        "doc": "nsap-pib-backgrounder-2025-11.pdf",
+        "page": 3
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "exclusions"
+  ],
+  "notes": "The November 2025 PIB backgrounder gives the current source amounts by age. State and UT top-ups vary. The BPL household criterion does not establish ₹2 lakh as an income cap."
+}

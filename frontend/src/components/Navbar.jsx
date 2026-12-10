@@ -1,0 +1,55 @@
+import React from 'react'
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { Button } from '@/components/ui/button'
+import BrandMark from './BrandMark'
+import { ArrowRight, Target } from 'lucide-react'
+
+export default function Navbar({ onStart, onFindSchemes }) {
+  const [scrolled, setScrolled] = React.useState(false)
+  const { scrollY } = useScroll()
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 60)
+  })
+
+  return (
+    <motion.nav
+      className="fixed top-0 left-0 right-0 z-50 border-b border-border/60"
+      style={{
+        backgroundColor: 'rgba(250, 250, 247, 0.85)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+      }}
+      animate={{
+        height: scrolled ? 56 : 72,
+      }}
+      transition={{ duration: 0.2 }}
+    >
+      <div className="max-w-7xl mx-auto flex h-full items-center justify-between gap-2 px-4 sm:px-6">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <BrandMark />
+          <span className="font-bold text-lg tracking-tight truncate">
+            Saarthi
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          {onFindSchemes && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onFindSchemes}
+              className="hidden sm:inline-flex gap-1.5 text-muted-foreground hover:text-foreground"
+            >
+              <Target className="h-3.5 w-3.5" />
+              Find My Schemes
+            </Button>
+          )}
+          <Button size="sm" onClick={onStart}>
+            Ask Saarthi <ArrowRight className="h-3.5 w-3.5" />
+          </Button>
+        </div>
+      </div>
+    </motion.nav>
+  )
+}

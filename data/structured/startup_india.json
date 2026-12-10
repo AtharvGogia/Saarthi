@@ -1,0 +1,136 @@
+{
+  "id": "startup_india",
+  "name": "Startup India Seed Fund",
+  "full_name": "Startup India Seed Fund Scheme",
+  "category": "Business",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Eligible incubators distribute seed funding to eligible startups across India.",
+      "quote": "The Seed Fund will be disbursed to eligible startups through eligible incu bators \nacross India.",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 1
+    },
+    "benefit": {
+      "value": "Up to ₹20 lakh in grant funding for proof of concept, prototypes or trials. Up to ₹50 lakh via debt or convertible instruments for market entry, commercialisation or scaling.",
+      "quote": "Up to Rs. 20 Lakhs as grant for validation of Proof of Concept, or prototype development, or product trials.",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 11,
+      "extra_quotes": [
+        {
+          "quote": "Up to Rs. 50 Lakhs of investment for market entry, commercialization, or scaling up through convertible debentures or debt or debt-linked instruments",
+          "doc": "sisfs-guidelines.pdf",
+          "page": 11
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "The proof-of-concept grant is paid in milestone-based instalments.",
+      "quote": "Up to Rs. 20 Lakhs as grant for validation of Proof of Concept, or prototype \ndevelopment, or product trials. The grant shall be disbursed in milestone -\nbased installments.",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 11
+    },
+    "who_is_eligible": {
+      "value": "DPIIT-recognised startups incorporated no more than two years before applying, with a market-fit business idea, commercial potential and room to scale. The startup should use technology in its core offering, business or distribution model, or the approach it uses to solve the problem.",
+      "quote": "A startup, recognized by DPIIT, incorporated not more than 2 years ago at \nthe time of application \n2. Startup must have a business idea to develop a product or a service with \nmarket fit, viable commercialization, and scope of scaling",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Startup should be using technology in its core product or service, or business model, or distribution model, or methodology to solve the problem being targeted",
+          "doc": "sisfs-guidelines.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Apply on the Startup India portal and select up to three participating incubators in order of preference.",
+      "quote": "An online call for applications shall be hosted on an ongoing basis on the \nStartup India portal \nii. Applicants can apply for seed fund to any three incubators selected as \ndisbursing partners for this scheme in order of their preference",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 9
+    },
+    "documents_required": [
+      {
+        "value": "Applicants may be asked for team and product details, market and business information, requested funding and planned use of funds.",
+        "quote": "The applicant may be asked to submit details on team profile, problem \nstatement, product/service overview, business model, customer profile, \nmarket size, quantum of funds needed, projected utilization plan for funds, \netc.",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 9
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Startups with more than ₹10 lakh in prior monetary support from another government scheme. Certain awards and in-kind support are excluded from that amount.",
+        "quote": "Startup should not have received more than Rs 10 lakh of monetary \nsupport under any other Central or State Government scheme. This does \nnot include prize money from competitions and grand challenges, \nsubsidized working space, founder monthly allowance, access to labs, or \naccess to prototyping facility",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 2
+      },
+      {
+        "value": "Startups with less than 51% Indian promoter shareholding at application.",
+        "quote": "Shareholding by Indian promoters in the startup should be at least 51% at \nthe time of application to incubator for the scheme, as per Companies Act, \n2013 and SEBI (ICDR) Regulations, 2018",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 2
+      },
+      {
+        "value": "Startups incorporated more than two years before the application date.",
+        "quote": "A startup, recognized by DPIIT, incorporated not more than 2 years ago at \nthe time of application",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 2
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Startup India portal for the online seed-fund application.",
+      "quote": "An online call for applications shall be hosted on an ongoing basis on the \nStartup India portal",
+      "doc": "sisfs-guidelines.pdf",
+      "page": 9
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "msme"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "states"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "states": {
+        "quote": "The Seed Fund will be disbursed to eligible startups through eligible incu bators across India.",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 1
+      },
+      "occupations": {
+        "quote": "A startup, recognized by DPIIT, incorporated not more than 2 years ago at \nthe time of application \n2. Startup must have a business idea to develop a product or a service with \nmarket fit, viable commercialization, and scope of scaling",
+        "doc": "sisfs-guidelines.pdf",
+        "page": 2
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr"
+  ],
+  "notes": "The applicant is a DPIIT-recognised startup. The two-year limit applies to the entity’s time since incorporation. The guidelines specify Indian promoter ownership but no personal age or occupation requirement. The grant and investment have separate ceilings. Occupation mapped to msme: applicants are DPIIT-recognised startups (business owners)."
+}

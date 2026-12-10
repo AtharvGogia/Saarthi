@@ -1,0 +1,176 @@
+{
+  "id": "kcc",
+  "name": "Kisan Credit Card",
+  "full_name": "Kisan Credit Card (KCC)",
+  "category": "Agriculture",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "KCC provides bank credit for working capital and investment needs in farming and allied activities.",
+      "quote": "These Directions are issued with a view to laying down the framework for adequate and timely credit support from the banking system to be provided under the KCC Scheme to meet the working capital and investment credit needs of borrowers engaged in agriculture and allied activities, through a composite facility, requiring simple and standard procedure.",
+      "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "Under MISS, eligible short-term KCC loans carry 7% annual interest. The government pays the lender 1.5% interest subvention. Prompt repayment can earn up to a 3% incentive, bringing the farmer’s effective rate to 4%. The incoming rules provide a six-year composite credit facility. Banks must waive secondary collateral and margin requirements for agricultural and allied loans up to ₹2 lakh per borrower. For KCC loans backed by hypothecated crops or stock with a recovery tie-up, banks may waive collateral up to ₹3 lakh. Marginal farmers can qualify for ₹10,000 to ₹50,000 through Flexi KCC, subject to bank assessment.",
+      "quote": "Under the scheme, farmers receive short-term loans at a\nsubsidised interest of 7%\n, with\n1.5% subvention provided to lending institutions\n. Farmers repaying loans promptly are eligible for an additional incentive of up to 3%, reducing the interest rate to 4",
+      "doc": "kcc-miss-pib-rural-credit-2026.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Financial Year\nLending rate to farmers\nRate of Interest Subvention to Lending Institutions\n2025-26\n7%\n1.50%",
+          "doc": "kcc-rbi-miss-circular-fy-2025-26.txt",
+          "page": null
+        },
+        {
+          "quote": "An additional interest subvention of 3% per annum will be provided to such of those farmers repaying in time",
+          "doc": "kcc-rbi-miss-circular-fy-2025-26.txt",
+          "page": null
+        },
+        {
+          "quote": "Under the KCC Scheme, banks shall extend credit to eligible borrowers for their farming and other needs as indicated below in the form of a composite facility with a tenure of six years:",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        },
+        {
+          "quote": "Banks shall waive collateral security and margin requirements for agricultural loans including loans for allied activities up to ₹2 lakh per borrower.",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        },
+        {
+          "quote": "RBI guidelines on collateral free limit pertain only to secondary collateral and not primary security or assets financed by the loan.",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        },
+        {
+          "quote": "In case of KCC loans against hypothecation of crops / stock and involving tie-up arrangements for recovery, banks may waive collateral security for loans up to a limit of ₹3 lakh.",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        },
+        {
+          "quote": "Marginal farmers shall also be eligible for a flexible credit limit of ₹10,000 to ₹50,000 (as Flexi KCC) as per assessment of the bank without relating it to the value of the land.",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Under the incoming commercial-bank rules, eligible crop borrowers include owner-cultivators, tenant farmers, oral lessees, sharecroppers, and their self-help or joint liability groups. Allied working-capital borrowers also include animal husbandry farmers, fishers, fish farmers, and farmers carrying out eligible allied activities, individually, jointly, or through their eligible groups.",
+      "quote": "The following shall be eligible to avail credit for working capital requirements for cultivation of crops:\n(1) Farmers (individual / joint borrowers), who are owner cultivators;\n(2) Tenant farmers, oral lessees, and sharecroppers; and\n(3) Self-Help Groups (SHGs) and Joint Liability Groups (JLGs) of farmers / cultivators including tenant farmers, oral lessees, and sharecroppers.",
+      "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Animal husbandry farmers, fishers, fish farmers and farmers (including tenant farmers and sharecroppers), undertaking allied activities as per para 8(2) as individual / joint borrowers; and (2) SHGs / JLGs of individuals as above.",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "documents_required": [
+      {
+        "value": "For new loans under the incoming commercial-bank rules, provide land records, tenancy certification or an equivalent certificate as required by bank policy.",
+        "quote": "Banks shall obtain a one-time documentation including land record / tenancy certificate / equivalent certificate as per their credit policy at the time of application for fresh loan.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      },
+      {
+        "value": "For sharecroppers and oral lessees, local administration or panchayat certificates can establish cultivation under the incoming rules.",
+        "quote": "In case of loans to sharecroppers and oral lessees, banks shall accept certificates provided by local administration / panchayati raj institutions regarding the cultivation of crops by such borrowers.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      },
+      {
+        "value": "For loans up to ₹50,000, banks must accept an affidavit from sharecroppers or oral lessees stating the land tilled or crops grown when identity and occupational-status certification is difficult to obtain.",
+        "quote": "Where there are difficulties in getting certification regarding identity and occupational status of sharecroppers and oral lessees, banks shall accept an affidavit submitted by such borrowers giving their occupational status (i.e., details of land tilled / crops grown), for loans up to ₹50,000.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Loans for crops outside the state’s Scale of Finance fall outside KCC.",
+        "quote": "In respect of crops not covered in the SoF finalised by the SLTC / DLTC of the respective State, loans extended shall be outside the KCC framework.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      },
+      {
+        "value": "Loans for allied activities outside the state’s Scale of Finance fall outside KCC.",
+        "quote": "In respect of allied activities not covered in the SoF finalised by the SLTC / DLTC of the respective State, loans extended shall be outside the KCC framework.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Reserve Bank of India’s published KCC commercial-bank directions.",
+      "quote": "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13522",
+      "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer",
+      "fisher",
+      "allied"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "requires_land"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Animal husbandry farmers, fishers, fish farmers and farmers (including tenant farmers and sharecroppers), undertaking allied activities as per para 8(2) as individual / joint borrowers; and (2) SHGs / JLGs of individuals as above.",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      },
+      "requires_land": {
+        "quote": "shall be eligible to avail credit for working capital requirements for cultivation of crops: (1) Farmers (individual / joint borrowers), who are owner cultivators; (2) Tenant farmers, oral lessees, and sharecroppers;",
+        "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+        "page": null
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "how_to_apply"
+  ],
+  "notes": "The direction applies to commercial-bank loans sanctioned from 1 January 2027. Earlier loans remain under existing rules until maturity or renewal. Tenants and sharecroppers are eligible for crop credit. The Scale of Finance varies by state and activity. RBI's FY 2025-26 MISS circular gives the ₹3 lakh overall interest-benefit cap and ₹2 lakh allied-only sublimit. A July 2026 PIB backgrounder reports the budget measure raising the loan limit to ₹5 lakh. The reported limits differ, so the subsidy-rate wording leaves the applicable cap for the bank to confirm."
+}

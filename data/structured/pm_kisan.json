@@ -1,0 +1,215 @@
+{
+  "id": "pm_kisan",
+  "name": "PM-KISAN",
+  "full_name": "Pradhan Mantri Kisan Samman Nidhi",
+  "category": "Agriculture",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Central income support for landholding farmer families with cultivable land.",
+      "quote": "With a view to provide income support to all landholding farmers’ families in the country, \nhaving cultivable land, the Central Government has implemented a Central Sector \nScheme, namely, “Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)”.",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 2
+    },
+    "benefit": {
+      "value": "Eligible farmer families receive ₹6,000 a year directly in their bank accounts, subject to exclusions.",
+      "quote": "Under \nthe Scheme an amount of Rs.6000/- per year is released by the Central Government \nonline directly into the bank accounts of the eligible farmers under Direct Benefit \nTransfer mode, subject to certain exclusions.",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 2
+    },
+    "benefit_amount_inr": {
+      "value": 6000,
+      "quote": "Under \nthe Scheme an amount of Rs.6000/- per year is released by the Central Government \nonline directly into the bank accounts of the eligible farmers under Direct Benefit \nTransfer mode, subject to certain exclusions.",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 2
+    },
+    "payment_schedule": {
+      "value": "Three ₹2,000 instalments a year, one in each four-month period (April–July, August–November, December–March).",
+      "quote": "10.1 The financial benefit of Rs.6000/- per year is to be released to the eligible \nfarmers in three installments of Rs.2000/- each every 4-month / trimester, i.e. April-July, \nAugust-November and December-March.",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 10
+    },
+    "who_is_eligible": {
+      "value": "Landholding farmer families with cultivable land in their state or union territory’s land records.",
+      "quote": "A landholder farmer’s family is defined as “a family comprising of husband, wife \nand minor children who owns cultivable land as per land records of the concerned \nState/UT”.",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 2
+    },
+    "how_to_apply": {
+      "value": "Use the farmer registration form on the PM-KISAN portal and complete the eligibility declaration. The form is sent to the state nodal officer for verification. Farmers may also submit their details in person to a village Patwari, revenue official, or other designated officer or agency.",
+      "quote": "Through this link, the farmers can submit\ntheir details online. The online Form has certain mandatory fields as well\nself-declaration regarding the eligibility. Once the Form is filled in and\nsubmitted successfully by the farmer, the same is forwarded by an\nautomated process to the State Nodal Officer (SNO) for verification.",
+      "doc": "pm-kisan-faq.pdf",
+      "page": 5,
+      "extra_quotes": [
+        {
+          "quote": "The eligible farmers may apply with the village Patwaris, revenue officials or other designated officers / agencies and submit their required details to them.",
+          "doc": "pm-kisan-faq.pdf",
+          "page": 7
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar number.",
+        "quote": "Aadhaar \nNumber, Bank Account Number and the Mobile Number of the beneficiaries.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 6
+      },
+      {
+        "value": "Bank account number and IFSC.",
+        "quote": "IFSC Code, Bank \nAccount Number.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 8
+      },
+      {
+        "value": "Eligibility self-declaration.",
+        "quote": "For the purpose of exclusion States have to take a self-declaration from the \nbeneficiaries as detailed in par 4.2 above.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 6
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Institutional landholders.",
+        "quote": "All Institutional Land holders;",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      },
+      {
+        "value": "Families with a former or current constitutional officeholder.",
+        "quote": "Former and present holders of constitutional posts",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      },
+      {
+        "value": "Families with a former or current minister, legislator, municipal corporation mayor, or district panchayat chairperson.",
+        "quote": "Former and present Ministers / State Ministers and former / present  Members of \nLok Sabha / Rajya Sabha / State Legislative Assemblies / State Legislative \nCouncils, former and present Mayors of Municipal Corporations, former and \npresent Chairpersons of District Panchayats.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      },
+      {
+        "value": "Families with a serving or retired government, public-sector, or regular local-body employee, with exceptions for Multi Tasking Staff, Class IV, and Group D.",
+        "quote": "All serving or retired officers and employees of Central / State Government Ministries / Offices / Departments and their field units, Central or State PSEs and Attached offices / Autonomous Institutions under Government as well as regular",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2,
+        "extra_quotes": [
+          {
+            "quote": "employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)",
+            "doc": "pm-kisan-operational-guidelines-2020.pdf",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "value": "Families with a retired pensioner receiving ₹10,000 or more per month, with exceptions for Multi Tasking Staff, Class IV, and Group D.",
+        "quote": "All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or \nmore (Excluding Multi Tasking Staff / Class IV / Group D employees)",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 3
+      },
+      {
+        "value": "Families with someone who paid income tax in the last assessment year.",
+        "quote": "All Persons who paid Income Tax in last assessment year.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 3
+      },
+      {
+        "value": "Families with registered, practising professionals such as doctors, engineers, lawyers, chartered accountants, or architects.",
+        "quote": "Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and \nArchitects registered with Professional bodies and carrying out profession by \nundertaking practices.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 3
+      },
+      {
+        "value": "Newly uploaded beneficiaries who are non-resident Indian landholding farmer families.",
+        "quote": "In case of new beneficiaries being uploaded on the PM-KISAN Portal, all land \nholding farmers’ families who are Non-resident Indians (NRIs) in terms of the provisions \nof the Income Tax Act, 1961 shall be excluded from any benefit under the Scheme.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 3
+      },
+      {
+        "value": "Cultivators whose land is held only in their father’s or forebears’ names, unless ownership passes to them through succession and they otherwise qualify.",
+        "quote": "No. The land must be in his / her own name. lf the land ownership has been\ntransferred in his / her name on account of succession then he / she will be eligible.",
+        "doc": "pm-kisan-faq.pdf",
+        "page": 4
+      },
+      {
+        "value": "Tenant farmers and other cultivators who do not hold the land in their own name.",
+        "quote": "ls any person / farmer who is cultivating a land but is not having the land holding in his / her own name, for example tenant farmers, is eligible to get benefit under the Scheme?",
+        "doc": "pm-kisan-faq.pdf",
+        "page": 4,
+        "extra_quotes": [
+          {
+            "quote": "No. Land holding is the sole criteria to avail the benefit under the Scheme",
+            "doc": "pm-kisan-faq.pdf",
+            "page": 4
+          }
+        ]
+      },
+      {
+        "value": "Agricultural land used for non-agricultural purposes.",
+        "quote": "No. Agricultural land being used for non-agricultural purposes will not be covered for benefit under the scheme.",
+        "doc": "pm-kisan-faq.pdf",
+        "page": 7
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "PM-KISAN portal at pmkisan.gov.in.",
+      "quote": "a platform named PM-Kisan Portal available at \nURL (http://pmkisan.gov.in)",
+      "doc": "pm-kisan-operational-guidelines-2020.pdf",
+      "page": 8
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": true,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "min_land_acres",
+      "max_land_acres",
+      "states"
+    ],
+    "unknown": [
+      "max_income",
+      "min_age",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "A landholder farmer’s family is defined as “a family comprising of husband, wife \nand minor children who owns cultivable land as per land records of the concerned \nState/UT”.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      },
+      "min_land_acres": {
+        "quote": "The Scheme was later on revised w.e.f. 1 .6.2019 and extended to all farmer families irrespective of the srze of their landholdings",
+        "doc": "pm-kisan-faq.pdf",
+        "page": 1
+      },
+      "max_land_acres": {
+        "quote": "The Scheme was later on revised w.e.f. 1 .6.2019 and extended to all farmer families irrespective of the srze of their landholdings",
+        "doc": "pm-kisan-faq.pdf",
+        "page": 1
+      },
+      "requires_land": {
+        "quote": "A landholder farmer’s family is defined as “a family comprising of husband, wife and minor children who owns cultivable land as per land records of the concerned State/UT”.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      },
+      "states": {
+        "quote": "With a view to provide income support to all landholding farmers’ families in the country, \nhaving cultivable land, the Central Government has implemented a Central Sector \nScheme, namely, “Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)”.",
+        "doc": "pm-kisan-operational-guidelines-2020.pdf",
+        "page": 2
+      }
+    }
+  },
+  "not_found": [],
+  "notes": "The FAQ extends eligibility to landholdings of any size if cultivable. Eligibility is assessed at the landholding-family level. The operational guidelines describe alternative community land records in parts of the Northeast and a historical land-transfer cutoff."
+}

@@ -1,21 +1,40 @@
-import React, { useState } from 'react'
-import { ArrowLeft, ArrowRight, Sparkles, RefreshCw, Target } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+    ArrowLeft, ArrowRight, Beef, BriefcaseBusiness, CircleAlert, CircleEllipsis,
+    Fish, GraduationCap, HardHat, RefreshCw, Search, Sparkles, Target, UserRound, Wheat,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getT, INDIAN_STATES } from '@/lib/translations'
-import SchemeCard from './SchemeCard'
+import { speak } from '@/lib/speech'
+import SchemeRecommendationCard from './SchemeRecommendationCard'
+import { API_BASE_URL } from '@/lib/api'
 
-const API_BASE_URL = 'http://localhost:8000'
-
-// Combined occupation data — explicit emoji, label, and card colour
+// Occupation tiles share an icon size and keep their original palette.
 const OCCUPATION_META = [
-    { key: 'farmer', emoji: '🌾', bg: 'bg-green-50 border-green-200 hover:bg-green-100' },
-    { key: 'student', emoji: '📚', bg: 'bg-blue-50 border-blue-200 hover:bg-blue-100' },
-    { key: 'msme', emoji: '💼', bg: 'bg-amber-50 border-amber-200 hover:bg-amber-100' },
-    { key: 'labour', emoji: '👷', bg: 'bg-orange-50 border-orange-200 hover:bg-orange-100' },
-    { key: 'senior_citizen', emoji: '👴', bg: 'bg-purple-50 border-purple-200 hover:bg-purple-100' },
-    { key: 'other', emoji: '🔘', bg: 'bg-muted/40 border-border/60 hover:bg-muted/70' },
+    { key: 'farmer', icon: Wheat, bg: 'bg-green-50 border-green-200 hover:bg-green-100' },
+    { key: 'fisher', icon: Fish, bg: 'bg-cyan-50 border-cyan-200 hover:bg-cyan-100' },
+    { key: 'allied', icon: Beef, bg: 'bg-teal-50 border-teal-200 hover:bg-teal-100' },
+    { key: 'student', icon: GraduationCap, bg: 'bg-blue-50 border-blue-200 hover:bg-blue-100' },
+    { key: 'msme', icon: BriefcaseBusiness, bg: 'bg-amber-50 border-amber-200 hover:bg-amber-100' },
+    { key: 'labour', icon: HardHat, bg: 'bg-orange-50 border-orange-200 hover:bg-orange-100' },
+    { key: 'senior_citizen', icon: UserRound, bg: 'bg-purple-50 border-purple-200 hover:bg-purple-100' },
+    { key: 'other', icon: CircleEllipsis, bg: 'bg-muted/40 border-border/60 hover:bg-muted/70' },
 ]
+
+const INITIAL_PROFILE = {
+    occupation: '',
+    state: 'All India',
+    income: 0,
+    age: '',
+    land_size: '',
+    gender: null,
+    bpl: null,
+}
+
+const STEP_KEYS = ['occupation', 'state', 'income', 'details']
+const GENDERS = ['female', 'male', 'other']
+const FIELD_CLASS = 'w-full rounded-xl border border-border/60 bg-background px-4 py-3 text-base md:text-sm placeholder:text-muted-foreground'
 
 function ProgressBar({ step, total }) {
     return (
@@ -28,21 +47,38 @@ function ProgressBar({ step, total }) {
     )
 }
 
-function SchemeRecommender({ language, onLearnMore }) {
+function SchemeRecommender({ active, language, onLearnMore }) {
     const t = getT(language)
     const [step, setStep] = useState(1) // 1=occupation, 2=state, 3=income, 4=details
-    const [profile, setProfile] = useState({
-        occupation: '',
-        state: 'All India',
-        income: 0,
-        age: '',
-        land_size: '',
-    })
+    const [profile, setProfile] = useState(INITIAL_PROFILE)
     const [schemes, setSchemes] = useState(null)
     const [loading, setLoading] = useState(false)
-    const [error, setError] = useState(null)
+    const [error, setError] = useState(false)
+    const scroller = useRef(null)
 
-    const TOTAL_STEPS = 4
+    const TOTAL_STEPS = STEP_KEYS.length
+
+    useEffect(() => {
+        if (scroller.current) scroller.current.scrollTop = 0
+    }, [step])
+
+    useEffect(() => {
+        if (!active || loading) return
+
+        const announcement = new AbortController()
+        const message = schemes === null
+            ? t.steps[STEP_KEYS[step - 1]].title
+            : `${t.resultsTitle}. ${schemes.length} ${t.schemesFound}`
+
+        const timer = setTimeout(() => {
+            speak(message, language, { signal: announcement.signal, interrupt: false }).catch(() => {})
+        }, 150)
+
+        return () => {
+            clearTimeout(timer)
+            announcement.abort()
+        }
+    }, [active, step, schemes, loading, language, t])
 
     const handleOccupation = (occ) => {
         setProfile(p => ({ ...p, occupation: occ }))
@@ -61,26 +97,28 @@ function SchemeRecommender({ language, onLearnMore }) {
 
     const handleSubmit = async () => {
         setLoading(true)
-        setError(null)
+        setError(false)
         try {
             const res = await fetch(`${API_BASE_URL}/recommend`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    occupation: profile.occupation || 'other',
+                    occupation: profile.occupation === 'senior_citizen' ? 'other' : profile.occupation,
                     income: Number(profile.income) || 0,
                     state: profile.state || 'All India',
                     // Coerce empty strings to 0 to avoid 422 from FastAPI
                     land_size: profile.land_size === '' ? 0 : Number(profile.land_size) || 0,
                     age: profile.age === '' ? 25 : Number(profile.age) || 25,
+                    gender: profile.gender,
+                    bpl: profile.bpl,
                     language: language || 'English',
                 }),
             })
             if (!res.ok) throw new Error('Server error')
             const data = await res.json()
             setSchemes(data.schemes || [])
-        } catch (e) {
-            setError(e.message)
+        } catch {
+            setError(true)
         } finally {
             setLoading(false)
         }
@@ -88,39 +126,39 @@ function SchemeRecommender({ language, onLearnMore }) {
 
     const handleReset = () => {
         setStep(1)
-        setProfile({ occupation: '', state: 'All India', income: 0, age: '', land_size: '' })
+        setProfile(INITIAL_PROFILE)
         setSchemes(null)
-        setError(null)
+        setError(false)
     }
 
     // ── Results view ──────────────────────────────────────────────────────────
     if (schemes !== null && !loading) {
         return (
             <div className="flex-1 overflow-y-auto">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
+                <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
                     {/* Results header */}
-                    <div className="flex items-center justify-between mb-6">
+                    <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary">
                                     <Target className="h-3.5 w-3.5 text-white" />
                                 </div>
-                                <h2 className="text-lg font-bold text-foreground">{t.resultsTitle}</h2>
+                                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t.resultsTitle}</h1>
                                 {schemes.length > 0 && (
                                     <span className="flex items-center justify-center h-5 min-w-5 px-1.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold">
                                         {schemes.length}
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-muted-foreground capitalize">
-                                {profile.occupation} · {profile.state} · Age {profile.age || '—'}
+                            <p className="text-xs text-muted-foreground">
+                                {t.occupations[profile.occupation]} · {profile.state === INITIAL_PROFILE.state ? t.allIndia : profile.state} · {t.steps.details.ageLabel} {profile.age}
                             </p>
                         </div>
                         <Button
                             variant="outline"
                             size="sm"
                             onClick={handleReset}
-                            className="gap-1.5 text-xs"
+                            className="min-h-11 gap-1.5 rounded-lg text-xs"
                         >
                             <RefreshCw className="h-3.5 w-3.5" />
                             {t.tryAgain}
@@ -129,19 +167,34 @@ function SchemeRecommender({ language, onLearnMore }) {
 
                     {schemes.length === 0 ? (
                         <div className="text-center py-20 text-muted-foreground">
-                            <div className="text-4xl mb-4">🔍</div>
+                            <Search className="mx-auto mb-4 h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
                             <p className="text-sm max-w-sm mx-auto">{t.noResults}</p>
                             <Button onClick={handleReset} className="mt-6" size="sm">{t.tryAgain}</Button>
                         </div>
                     ) : (
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fade-in">
-                            {schemes.map((scheme) => (
-                                <SchemeCard
-                                    key={scheme.id}
-                                    scheme={scheme}
-                                    language={language}
-                                    onLearnMore={onLearnMore}
-                                />
+                        <div className="space-y-8">
+                            {[
+                                { key: 'strong', items: schemes.filter(s => s.match !== 'possible') },
+                                { key: 'possible', items: schemes.filter(s => s.match === 'possible') },
+                            ].filter(group => group.items.length > 0).map(group => (
+                                <section key={group.key}>
+                                    {group.key === 'possible' && (
+                                        <div className="mb-3">
+                                            <h3 className="text-sm font-semibold text-foreground">{t.alsoCheckTitle}</h3>
+                                            <p className="text-xs text-muted-foreground">{t.alsoCheckHint}</p>
+                                        </div>
+                                    )}
+                                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                                        {group.items.map((scheme) => (
+                                            <SchemeRecommendationCard
+                                                key={scheme.id}
+                                                scheme={scheme}
+                                                language={language}
+                                                onLearnMore={onLearnMore}
+                                            />
+                                        ))}
+                                    </div>
+                                </section>
                             ))}
                         </div>
                     )}
@@ -165,70 +218,10 @@ function SchemeRecommender({ language, onLearnMore }) {
         )
     }
 
-    // ── Wizard Speech Guidance ────────────────────────────────────────────────
-    const speakStep = (text) => {
-        if (!('speechSynthesis' in window)) return
-
-        const langMap = {
-            English: 'en-US', Hindi: 'hi-IN', Tamil: 'ta-IN', Telugu: 'te-IN',
-            Marathi: 'mr-IN', Bengali: 'bn-IN', Kannada: 'kn-IN', Gujarati: 'gu-IN',
-            Punjabi: 'pa-IN', Malayalam: 'ml-IN',
-        }
-        const langCode = langMap[language] || 'en-US'
-
-        const performSpeak = () => {
-            window.speechSynthesis.cancel()
-            const utterance = new SpeechSynthesisUtterance(text)
-            utterance.lang = langCode
-            utterance.rate = 0.95
-
-            const voices = window.speechSynthesis.getVoices()
-            const bestVoice =
-                voices.find(v => v.lang === langCode && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium'))) ||
-                voices.find(v => v.lang === langCode)
-
-            if (bestVoice) utterance.voice = bestVoice
-            window.speechSynthesis.speak(utterance)
-        }
-
-        // If voices aren't loaded yet, wait for them
-        if (window.speechSynthesis.getVoices().length === 0) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                performSpeak()
-                window.speechSynthesis.onvoiceschanged = null
-            }
-        } else {
-            performSpeak()
-        }
-    }
-
-    React.useEffect(() => {
-        if (loading) return
-
-        // Small timeout to ensure component is ready and any previous speech is cleared
-        const timer = setTimeout(() => {
-            let text = ""
-            if (schemes !== null) {
-                text = `${t.resultsTitle}. ${schemes.length} ${t.schemesFound || 'schemes found'}`
-            } else if (step === 1) {
-                text = t.steps.occupation.title
-            } else if (step === 2) {
-                text = t.steps.state.title
-            } else if (step === 3) {
-                text = t.steps.income.title
-            } else if (step === 4) {
-                text = t.steps.details.title
-            }
-            if (text) speakStep(text)
-        }, 150)
-
-        return () => clearTimeout(timer)
-    }, [step, schemes, loading, language])
-
     // ── Wizard steps ──────────────────────────────────────────────────────────
     return (
-        <div className="flex-1 overflow-y-auto">
-            <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+        <div ref={scroller} className="flex-1 overflow-y-auto">
+            <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
 
                 {/* Progress */}
                 <div className="mb-8">
@@ -243,61 +236,52 @@ function SchemeRecommender({ language, onLearnMore }) {
 
                 {/* ── Step 1: Occupation ── */}
                 {step === 1 && (
-                    <div className="animate-fade-in">
-                        <h2 className="text-xl font-bold text-foreground mb-1">{t.steps.occupation.title}</h2>
+                    <div>
+                        <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t.steps.occupation.title}</h1>
                         <p className="text-sm text-muted-foreground mb-6">{t.steps.occupation.subtitle}</p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            {OCCUPATION_META.map(({ key, emoji, bg }) => {
-                                // Get translated label and strip any trailing emoji from the translation
-                                const raw = t.occupations[key] || key
-                                const lastSpace = raw.lastIndexOf(' ')
-                                // Only strip if last "word" looks like an emoji (≤2 chars, non-alpha)
-                                const lastWord = lastSpace >= 0 ? raw.slice(lastSpace + 1) : ''
-                                const isEmoji = lastWord.length <= 2 && !/[a-zA-Z]/.test(lastWord)
-                                const label = (lastSpace >= 0 && isEmoji) ? raw.slice(0, lastSpace).trim() : raw
-                                return (
-                                    <button
-                                        key={key}
-                                        onClick={() => handleOccupation(key)}
-                                        className={cn(
-                                            'flex flex-col items-center justify-center text-center gap-2 p-4 rounded-xl border-2',
-                                            'transition-all duration-150 cursor-pointer text-sm font-medium min-h-[90px]',
-                                            bg,
-                                            profile.occupation === key && 'ring-2 ring-primary ring-offset-2'
-                                        )}
-                                    >
-                                        <span className="text-2xl leading-none">{emoji}</span>
-                                        <span className="leading-snug text-xs">{label}</span>
-                                    </button>
-                                )
-                            })}
+                            {OCCUPATION_META.map((occupation) => (
+                                <button
+                                    key={occupation.key}
+                                    onClick={() => handleOccupation(occupation.key)}
+                                    className={cn(
+                                        'flex min-w-0 flex-col items-center justify-center text-center gap-2 p-4 rounded-xl border-2',
+                                        'transition-colors duration-150 cursor-pointer text-sm font-medium min-h-[90px]',
+                                        occupation.bg,
+                                        profile.occupation === occupation.key && 'ring-2 ring-primary ring-offset-2'
+                                    )}
+                                >
+                                    <occupation.icon className="h-6 w-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                                    <span className="min-w-0 max-w-full text-xs leading-snug [overflow-wrap:anywhere]">{t.occupations[occupation.key]}</span>
+                                </button>
+                            ))}
                         </div>
                     </div>
                 )}
 
                 {/* ── Step 2: State ── */}
                 {step === 2 && (
-                    <div className="animate-fade-in">
-                        <h2 className="text-xl font-bold text-foreground mb-1">{t.steps.state.title}</h2>
+                    <div>
+                        <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t.steps.state.title}</h1>
                         <p className="text-sm text-muted-foreground mb-6">{t.steps.state.subtitle}</p>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto p-1">
                             {INDIAN_STATES.map((st) => (
                                 <button
                                     key={st}
                                     onClick={() => handleState(st)}
                                     className={cn(
-                                        'text-left text-xs px-3 py-2.5 rounded-lg border transition-all duration-100',
+                                        'min-h-11 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors duration-100',
                                         profile.state === st
                                             ? 'border-primary bg-primary/5 text-primary font-semibold'
                                             : 'border-border/60 bg-background hover:border-primary/30 hover:bg-muted/40 text-muted-foreground hover:text-foreground'
                                     )}
                                 >
-                                    {st}
+                                    {st === INITIAL_PROFILE.state ? t.allIndia : st}
                                 </button>
                             ))}
                         </div>
                         <div className="flex gap-2 mt-6">
-                            <Button variant="outline" size="sm" onClick={() => setStep(1)} className="gap-1">
+                            <Button variant="outline" size="sm" onClick={() => setStep(1)} className="min-h-11 gap-1 rounded-lg">
                                 <ArrowLeft className="h-3.5 w-3.5" />
                                 {t.back}
                             </Button>
@@ -307,8 +291,8 @@ function SchemeRecommender({ language, onLearnMore }) {
 
                 {/* ── Step 3: Income ── */}
                 {step === 3 && (
-                    <div className="animate-fade-in">
-                        <h2 className="text-xl font-bold text-foreground mb-1">{t.steps.income.title}</h2>
+                    <div>
+                        <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t.steps.income.title}</h1>
                         <p className="text-sm text-muted-foreground mb-6">{t.steps.income.subtitle}</p>
                         <div className="flex flex-col gap-3">
                             {t.incomeRanges.map((range) => (
@@ -316,7 +300,7 @@ function SchemeRecommender({ language, onLearnMore }) {
                                     key={range.value}
                                     onClick={() => handleIncome(range.value)}
                                     className={cn(
-                                        'flex items-center justify-between px-4 py-3.5 rounded-xl border-2 text-sm font-medium transition-all duration-150',
+                                        'flex items-center justify-between px-4 py-3.5 rounded-xl border-2 text-sm font-medium transition-colors duration-150',
                                         profile.income === range.value
                                             ? 'border-primary bg-primary/5 text-primary'
                                             : 'border-border/60 bg-background hover:border-primary/30 hover:bg-muted/40 text-foreground'
@@ -330,7 +314,7 @@ function SchemeRecommender({ language, onLearnMore }) {
                             ))}
                         </div>
                         <div className="flex gap-2 mt-6">
-                            <Button variant="outline" size="sm" onClick={() => setStep(2)} className="gap-1">
+                            <Button variant="outline" size="sm" onClick={() => setStep(2)} className="min-h-11 gap-1 rounded-lg">
                                 <ArrowLeft className="h-3.5 w-3.5" />
                                 {t.back}
                             </Button>
@@ -338,62 +322,94 @@ function SchemeRecommender({ language, onLearnMore }) {
                     </div>
                 )}
 
-                {/* ── Step 4: Details (Age + Land) ── */}
+                {/* ── Step 4: Profile details ── */}
                 {step === 4 && (
-                    <div className="animate-fade-in">
-                        <h2 className="text-xl font-bold text-foreground mb-1">{t.steps.details.title}</h2>
+                    <div>
+                        <h1 className="mb-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{t.steps.details.title}</h1>
                         <p className="text-sm text-muted-foreground mb-6">{t.steps.details.subtitle}</p>
 
                         <div className="flex flex-col gap-4 mb-6">
                             <div>
-                                <label className="text-xs font-semibold text-foreground mb-1.5 block">
+                                <label htmlFor="scheme-age" className="text-xs font-semibold text-foreground mb-1.5 block">
                                     {t.steps.details.ageLabel}
                                 </label>
                                 <input
+                                    id="scheme-age"
                                     type="number"
                                     min="1"
                                     max="120"
                                     placeholder={t.steps.details.agePlaceholder}
                                     value={profile.age}
                                     onChange={(e) => setProfile(p => ({ ...p, age: e.target.value }))}
-                                    className="w-full rounded-xl border border-border/60 bg-background px-4 py-3 text-sm outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-all placeholder:text-muted-foreground"
+                                    className={FIELD_CLASS}
                                 />
                             </div>
 
-                            {/* Show land size only for farmers */}
-                            {(profile.occupation === 'farmer' || profile.occupation === 'msme') && (
-                                <div>
-                                    <label className="text-xs font-semibold text-foreground mb-1.5 block">
-                                        {t.steps.details.landLabel}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        min="0"
-                                        step="0.1"
-                                        placeholder={t.steps.details.landPlaceholder}
-                                        value={profile.land_size}
-                                        onChange={(e) => setProfile(p => ({ ...p, land_size: e.target.value }))}
-                                        className="w-full rounded-xl border border-border/60 bg-background px-4 py-3 text-sm outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-all placeholder:text-muted-foreground"
-                                    />
-                                </div>
-                            )}
+                            <div>
+                                <label htmlFor="scheme-land" className="text-xs font-semibold text-foreground mb-1.5 block">
+                                    {t.steps.details.landLabel}
+                                </label>
+                                <input
+                                    id="scheme-land"
+                                    type="number"
+                                    min="0"
+                                    step="any"
+                                    placeholder={t.steps.details.landPlaceholder}
+                                    value={profile.land_size}
+                                    onChange={(e) => setProfile(p => ({ ...p, land_size: e.target.value }))}
+                                    className={FIELD_CLASS}
+                                />
+                            </div>
+                            <div>
+                                <label htmlFor="scheme-gender" className="text-xs font-semibold text-foreground mb-1.5 block">
+                                    {t.gender.label}
+                                </label>
+                                <select
+                                    id="scheme-gender"
+                                    value={profile.gender ?? ''}
+                                    onChange={(e) => setProfile(p => ({ ...p, gender: e.target.value || null }))}
+                                    className={FIELD_CLASS}
+                                >
+                                    <option value="">{t.gender.unspecified}</option>
+                                    {GENDERS.map(gender => <option key={gender} value={gender}>{t.gender[gender]}</option>)}
+                                </select>
+                            </div>
+                            <div>
+                                <label htmlFor="scheme-bpl" className="text-xs font-semibold text-foreground mb-1.5 block">
+                                    {t.bpl.label}
+                                </label>
+                                <select
+                                    id="scheme-bpl"
+                                    value={profile.bpl === null ? '' : String(profile.bpl)}
+                                    onChange={(e) => {
+                                        const value = e.target.value
+                                        setProfile(p => ({ ...p, bpl: value === '' ? null : value === 'true' }))
+                                    }}
+                                    className={FIELD_CLASS}
+                                >
+                                    <option value="">{t.bpl.unknown}</option>
+                                    <option value="true">{t.bpl.yes}</option>
+                                    <option value="false">{t.bpl.no}</option>
+                                </select>
+                            </div>
                         </div>
 
                         {error && (
-                            <p className="text-xs text-destructive mb-4 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
-                                ⚠️ {error} — Please ensure the backend is running at localhost:8000
+                            <p role="alert" className="mb-4 flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
+                                <CircleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                {t.recommendError}
                             </p>
                         )}
 
                         <div className="flex gap-2">
-                            <Button variant="outline" size="sm" onClick={() => setStep(3)} className="gap-1">
+                            <Button variant="outline" size="sm" onClick={() => setStep(3)} className="min-h-11 gap-1 rounded-lg">
                                 <ArrowLeft className="h-3.5 w-3.5" />
                                 {t.back}
                             </Button>
                             <Button
                                 onClick={handleSubmit}
                                 disabled={!profile.age}
-                                className="flex-1 gap-2"
+                                className="h-auto min-h-11 flex-1 gap-2 whitespace-normal rounded-lg"
                             >
                                 <Sparkles className="h-4 w-4" />
                                 {t.submit}
