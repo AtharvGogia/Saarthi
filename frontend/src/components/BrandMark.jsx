@@ -1,10 +1,22 @@
-export default function BrandMark() {
+// Saarthi mark: a chariot wheel (a saarthi is a charioteer). Six spokes and a
+// saffron hub keep it clearly distinct from the 24-spoke Ashoka Chakra.
+const SPOKES = [0, 60, 120]
+
+export default function BrandMark({ size = 32, className = '' }) {
   return (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary shadow-sm shadow-primary/20" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" strokeWidth="2" strokeLinejoin="round" fill="rgba(255,255,255,0.15)" />
-        <path d="M12 7v10M7 9.5l5 2.5 5-2.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      className={`shrink-0 rounded-[25%] shadow-sm shadow-black/20 ring-1 ring-inset ring-white/10 ${className}`}
+      aria-hidden="true"
+    >
+      <rect width="48" height="48" rx="12" fill="#1E2140" />
+      <circle cx="24" cy="24" r="13" stroke="#fff" strokeWidth="3.5" fill="none" />
+      {SPOKES.map((angle) => (
+        <line key={angle} x1="24" y1="11" x2="24" y2="37" stroke="#fff" strokeWidth="2.5" transform={`rotate(${angle} 24 24)`} />
+      ))}
+      <circle cx="24" cy="24" r="4.5" fill="#F08A24" />
+    </svg>
   )
 }
