@@ -12,11 +12,26 @@
       "page": null
     },
     "benefit": {
-      "value": "The incoming rules provide a six-year composite credit facility. Banks must waive secondary collateral and margin requirements for agricultural and allied loans up to ₹2 lakh per borrower. For KCC loans backed by hypothecated crops or stock with a recovery tie-up, banks may waive collateral up to ₹3 lakh. Marginal farmers can qualify for ₹10,000 to ₹50,000 through Flexi KCC, subject to bank assessment.",
-      "quote": "Under the KCC Scheme, banks shall extend credit to eligible borrowers for their farming and other needs as indicated below in the form of a composite facility with a tenure of six years:",
-      "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+      "value": "Under MISS, eligible short-term KCC loans carry 7% annual interest. The government pays the lender 1.5% interest subvention. Prompt repayment can earn up to a 3% incentive, bringing the farmer’s effective rate to 4%. The incoming rules provide a six-year composite credit facility. Banks must waive secondary collateral and margin requirements for agricultural and allied loans up to ₹2 lakh per borrower. For KCC loans backed by hypothecated crops or stock with a recovery tie-up, banks may waive collateral up to ₹3 lakh. Marginal farmers can qualify for ₹10,000 to ₹50,000 through Flexi KCC, subject to bank assessment.",
+      "quote": "Under the scheme, farmers receive short-term loans at a\nsubsidised interest of 7%\n, with\n1.5% subvention provided to lending institutions\n. Farmers repaying loans promptly are eligible for an additional incentive of up to 3%, reducing the interest rate to 4",
+      "doc": "kcc-miss-pib-rural-credit-2026.txt",
       "page": null,
       "extra_quotes": [
+        {
+          "quote": "Financial Year\nLending rate to farmers\nRate of Interest Subvention to Lending Institutions\n2025-26\n7%\n1.50%",
+          "doc": "kcc-rbi-miss-circular-fy-2025-26.txt",
+          "page": null
+        },
+        {
+          "quote": "An additional interest subvention of 3% per annum will be provided to such of those farmers repaying in time",
+          "doc": "kcc-rbi-miss-circular-fy-2025-26.txt",
+          "page": null
+        },
+        {
+          "quote": "Under the KCC Scheme, banks shall extend credit to eligible borrowers for their farming and other needs as indicated below in the form of a composite facility with a tenure of six years:",
+          "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
+          "page": null
+        },
         {
           "quote": "Banks shall waive collateral security and margin requirements for agricultural loans including loans for allied activities up to ₹2 lakh per borrower.",
           "doc": "kcc-rbi-master-direction-2026-commercial-banks.txt",
@@ -157,5 +172,5 @@
     "payment_schedule",
     "how_to_apply"
   ],
-  "notes": "The direction applies to commercial-bank loans sanctioned from 1 January 2027. Earlier loans remain under existing rules until maturity or renewal. Tenants and sharecroppers are eligible for crop credit. The Scale of Finance varies by state and activity."
+  "notes": "The direction applies to commercial-bank loans sanctioned from 1 January 2027. Earlier loans remain under existing rules until maturity or renewal. Tenants and sharecroppers are eligible for crop credit. The Scale of Finance varies by state and activity. RBI's FY 2025-26 MISS circular gives the ₹3 lakh overall interest-benefit cap and ₹2 lakh allied-only sublimit. A July 2026 PIB backgrounder reports the budget measure raising the loan limit to ₹5 lakh. The reported limits differ, so the subsidy-rate wording leaves the applicable cap for the bank to confirm."
 }

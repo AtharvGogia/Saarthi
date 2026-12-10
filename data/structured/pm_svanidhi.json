@@ -1,0 +1,138 @@
+{
+  "id": "pm_svanidhi",
+  "name": "PM SVANidhi",
+  "full_name": "Prime Minister Street Vendor’s AtmaNirbhar Nidhi",
+  "category": "Business",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Working-capital loans and financial inclusion support for street vendors. Lending is extended through 31 March 2030.",
+      "quote": "PM SVANidhi is a Central Sector Scheme supporting street vendors through affordable working capital, \nfinancial inclusion and social protection measures.",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "the lending under the restructured Scheme has been extended up to 31 March 2030",
+          "doc": "pm-svanidhi-pib-restructuring-update-2026.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit": {
+      "value": "Collateral-free loans of ₹15,000, ₹25,000 and ₹50,000 in successive tranches. On-time or early repayment earns a 7% yearly interest subsidy. Eligible vendors can get an UPI-linked RuPay credit card up to ₹30,000.",
+      "quote": "Street vendors receive collateral-free working capital loans of ₹15,000, ₹25,000 and ₹50,000 through \nprogressive loan tranches.",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "PM SVANidhi encourages timely and early repayment by providing an interest subsidy of 7 percent \nper annum.",
+          "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+          "page": 2
+        },
+        {
+          "quote": "To deepen access to formal credit, an UPI-linked RuPay Credit Card with a credit limit of up to ₹30,000 has been introduced for eligible vendors.",
+          "doc": "pm-svanidhi-pib-restructuring-update-2026.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "Repay on time to qualify for larger loan tranches.",
+      "quote": "In addition, vendors who repay their loans on time become eligible for higher loan \ntranches in subsequent cycles.",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 2
+    },
+    "who_is_eligible": {
+      "value": "Street vendors with a valid Certificate of Vending or Letter of Recommendation. Coverage is expanding to include Census Towns.",
+      "quote": "A street vendor holding a valid Letter of Recommendation or Certificate of Vending can apply for a PM \nSVANidhi loan through the scheme portal or Mobile App or with the assistance of Urban Local Bodies \n(ULBs).",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "The Scheme with its City Region Approach is expanding its reach by including Census Towns, enabling more street vendors to enter the formal credit and livelihood support ecosystem.",
+          "doc": "pm-svanidhi-pib-restructuring-update-2026.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Apply through the PM SVANidhi portal or mobile app, or get help from your Urban Local Body.",
+      "quote": "A street vendor holding a valid Letter of Recommendation or Certificate of Vending can apply for a PM \nSVANidhi loan through the scheme portal or Mobile App or with the assistance of Urban Local Bodies \n(ULBs).",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 2
+    },
+    "documents_required": [
+      {
+        "value": "Valid Certificate of Vending or Letter of Recommendation.",
+        "quote": "A street vendor holding a valid Letter of Recommendation or Certificate of Vending can apply for a PM \nSVANidhi loan through the scheme portal or Mobile App or with the assistance of Urban Local Bodies \n(ULBs).",
+        "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+        "page": 2
+      }
+    ],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "PM SVANidhi scheme portal or mobile app. Your Urban Local Body can help.",
+      "quote": "A street vendor holding a valid Letter of Recommendation or Certificate of Vending can apply for a PM \nSVANidhi loan through the scheme portal or Mobile App or with the assistance of Urban Local Bodies \n(ULBs).",
+      "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+      "page": 2
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "msme"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "PM SVANidhi is a Central Sector Scheme supporting street vendors through affordable working capital, \nfinancial inclusion and social protection measures.",
+        "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+        "page": 1
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Confirm that you sell goods or services as a street vendor and hold a valid Certificate of Vending or Letter of Recommendation.",
+        "quote": "A street vendor holding a valid Letter of Recommendation or Certificate of Vending can apply for a PM \nSVANidhi loan through the scheme portal or Mobile App or with the assistance of Urban Local Bodies \n(ULBs).",
+        "doc": "pm-svanidhi-restructured-pib-faq-2026.pdf",
+        "page": 2
+      },
+      {
+        "value": "Ask your local body if your vending area is covered.",
+        "quote": "The Scheme with its City Region Approach is expanding its reach by including Census Towns, enabling more street vendors to enter the formal credit and livelihood support ecosystem.",
+        "doc": "pm-svanidhi-pib-restructuring-update-2026.txt",
+        "page": null
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "exclusions"
+  ],
+  "notes": "The msme occupation is the form’s self-employment proxy. The restructured tranches supersede the original loan amounts."
+}

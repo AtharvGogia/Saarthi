@@ -1,0 +1,191 @@
+{
+  "id": "lakhpati_didi",
+  "name": "Lakhpati Didi",
+  "full_name": "Lakhpati Didi Initiative under DAY-NRLM",
+  "category": "Employment",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Rural livelihoods initiative for women in DAY-NRLM Self-Help Groups (SHGs).",
+      "quote": "The Lakhpati Didi Initiative operates through DAY-NRLM. The government launched DAY-NRLM in June 2011. It organises women from poor rural households into SHGs.",
+      "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+      "page": 2
+    },
+    "benefit": {
+      "value": "Support includes training, access to finance, livelihood assets and market links. The ₹1 lakh benchmark is annual household earnings. Support is funded through DAY-NRLM.",
+      "quote": "Women receive coordinated assistance over three years. This includes training, finance, livelihood assets and market access.",
+      "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "A Lakhpati Didi is an SHG member whose household earns at least ₹1 lakh annually. The benchmark considers total household income rather than individual earnings.",
+          "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+          "page": 1
+        },
+        {
+          "quote": "There is no separate budget allocated for the Lakhpati Didi initiative. All activities of Lakhpati Didi\ninitiative for e.g. training and capacity building, financial assistance including seed funding, are\nfunded under the DAY-NRLM Scheme.",
+          "doc": "lakhpati-didi-mord-parliamentary-reply-2025.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Women from rural Self-Help Groups under DAY-NRLM. Local groups and resource persons identify participants.",
+      "quote": "The Lakhpati Didi Initiative operates through DAY-NRLM. The government launched DAY-NRLM in June 2011. It organises women from poor rural households into SHGs.",
+      "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Potential Lakhpati Didis are identified through consultations. Trained Community Resource Persons (CRPs) facilitate this process.",
+          "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+          "page": 3
+        },
+        {
+          "quote": "It provides equal opportunities to SHG members across social and economic categories.",
+          "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+          "page": 3
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Speak to your Self-Help Group, Village Organisation or Cluster Level Federation about being identified and preparing a livelihood plan.",
+      "quote": "the community\ninstitution structures i.e. SHGs, Village Organizations (VOs) and Cluster Level Federations (CLFs)\nspearhead the engagements.",
+      "doc": "lakhpati-didi-mord-parliamentary-reply-2025.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Potential Lakhpati Didis are identified through consultations. Trained Community Resource Persons (CRPs) facilitate this process.",
+          "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+          "page": 3
+        },
+        {
+          "quote": "CRPs prepare individual business plans.",
+          "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+          "page": 3
+        }
+      ]
+    },
+    "documents_required": [],
+    "exclusions": [
+      {
+        "value": "The ministry reports that DAY-NRLM operates in states and union territories except Chandigarh and Delhi.",
+        "quote": "a Centrally Sponsored Scheme being implemented by Ministry in partnership\nof States and UTs (except Chandigarh and Delhi)",
+        "doc": "lakhpati-didi-mord-parliamentary-reply-2025.pdf",
+        "page": 1
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Local Self-Help Group, Village Organisation or Cluster Level Federation.",
+      "quote": "the community\ninstitution structures i.e. SHGs, Village Organizations (VOs) and Cluster Level Federations (CLFs)\nspearhead the engagements.",
+      "doc": "lakhpati-didi-mord-parliamentary-reply-2025.pdf",
+      "page": 1
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": [
+      "female"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Arunachal Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Odisha",
+      "Punjab",
+      "Rajasthan",
+      "Sikkim",
+      "Tamil Nadu",
+      "Tripura",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal",
+      "Andaman & Nicobar Islands",
+      "Dadra & Nagar Haveli",
+      "Daman & Diu",
+      "Dadra and Nagar Haveli and Daman and Diu",
+      "Jammu & Kashmir",
+      "Ladakh",
+      "Lakshadweep",
+      "Puducherry",
+      "Telangana"
+    ],
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "genders": {
+        "quote": "The Lakhpati Didi Initiative operates through DAY-NRLM. The government launched DAY-NRLM in June 2011. It organises women from poor rural households into SHGs.",
+        "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+        "page": 2
+      },
+      "states": {
+        "quote": "a Centrally Sponsored Scheme being implemented by Ministry in partnership\nof States and UTs (except Chandigarh and Delhi)",
+        "doc": "lakhpati-didi-mord-parliamentary-reply-2025.pdf",
+        "page": 1
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Confirm membership in a rural DAY-NRLM women’s Self-Help Group. Ask the group about local identification.",
+        "quote": "The Lakhpati Didi Initiative operates through DAY-NRLM. The government launched DAY-NRLM in June 2011. It organises women from poor rural households into SHGs.",
+        "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+        "page": 2,
+        "extra_quotes": [
+          {
+            "quote": "Potential Lakhpati Didis are identified through consultations. Trained Community Resource Persons (CRPs) facilitate this process.",
+            "doc": "lakhpati-didi-pib-backgrounder-2026.pdf",
+            "page": 3
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "documents_required"
+  ],
+  "notes": "The available form does not capture rural residence or SHG membership. The ₹1 lakh figure is an outcome benchmark. The initiative provides support through DAY-NRLM."
+}

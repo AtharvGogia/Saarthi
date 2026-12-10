@@ -1,0 +1,23 @@
+Source: https://www.eshram.gov.in/e-shram-objectives
+Title: e-Shram Objectives | e-Shram
+Scheme: e-Shram
+Fetched: 2026-12-10
+---
+Objectives of eShram Portal
+Creation of a centralized database of all unorganized workers (UWs) including Construction Workers, Migrant Workers, Gig and Platform workers, Street Vendors, Domestic Workers, Agriculture Workers, etc., to be seeded with Aadhaar.
+To improve the implementation efficiency of the social security services for the unorganized workers.(ii) Integration of Social Security Schemes meant for UWs being administered by MoLE and subsequently those run by other ministries as well.
+Sharing of information in respect of registered unorganised workers with various stakeholders such as Ministries/ Departments/ Boards/ Agencies/ Organisations of the Central & State Governments through APIs for delivery of various social security and welfare schemes being administered by them.
+Portability of the social security and welfare benefits to the migrant and construction workers.
+Providing a comprehensive database to Central and State Governments for tackling any National Crises like COVID-19 in future.
+Who can register in eShram (NDUW) Portal?
+Any individual satisfying following condition can register on the portal:
+An unorganised worker (UW).
+Must be 16 years of age or older.
+Not a member of EPFO/ESIC or NPS (Govt. funded)
+Who is Unorganised Worker?
+Any worker who is a home based-worker, self-employed worker or a wage worker in the unorganised sector including a worker in the organised sector who is not a member of ESIC or EPFO or not a Govt. employee is called an Unorganised Worker.
+What is required for registration?
+Following is required to register on the portal:
+Aadhaar Number
+Mobile number linked with Aadhaar.
+Savings Bank Account number with IFSC code.

@@ -1,0 +1,217 @@
+{
+  "id": "pmsby",
+  "name": "PMSBY Accident Insurance",
+  "full_name": "Pradhan Mantri Suraksha Bima Yojana",
+  "category": "Social Security",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Renewable 1-year insurance for accidental death or specified permanent disabilities.",
+      "quote": "The scheme is a one year cover Personal Accident Insurance Scheme, renewable from \nyear to year, offering protection against death or disability due to accident.",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Total and irrecoverable loss of both eyes or loss of use  \nof both hands or feet or loss of sight of one eye and loss  \nof use of hand or foot \n \nRs. 2 Lakh",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        },
+        {
+          "quote": "Total and irrecoverable loss of sight of one eye or loss  \nof use of one hand or foot \nRs. 1 Lakh",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "benefit": {
+      "value": "The annual premium is ₹20. Cover pays ₹2 lakh for accidental death or specified permanent total disability, and ₹1 lakh for specified permanent partial disability.",
+      "quote": "Premium payable is Rs.20/- per annum per member.",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "a Death Rs. 2 Lakh",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        },
+        {
+          "quote": "Total and irrecoverable loss of both eyes or loss of use  \nof both hands or feet or loss of sight of one eye and loss  \nof use of hand or foot \n \nRs. 2 Lakh",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        },
+        {
+          "quote": "Total and irrecoverable loss of sight of one eye or loss  \nof use of one hand or foot \nRs. 1 Lakh",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "Cover runs from 1 June to 31 May. The annual premium is auto-debited when you give consent.",
+      "quote": "The cover shall be for one-year period stretching from 1st June to 31st May.",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "At the \ntime of enrolment, subscriber has to submit his option on the prescribed form, to \njoin / pay by auto-debit from the designated individual bank / Post office account",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "who_is_eligible": {
+      "value": "Individual account holders aged 18 to 70 can join through one participating bank or post office account. Cover ends at age 70, measured at the nearest birthday.",
+      "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "the person is eligible \nto join the scheme through one bank / Post office account only.",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        },
+        {
+          "quote": "On attaining age 70 years (age nearer birth day).",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Give your participating bank or post office the enrolment form and consent for premium auto-debit.",
+      "quote": "At the \ntime of enrolment, subscriber has to submit his option on the prescribed form, to \njoin / pay by auto-debit from the designated individual bank / Post office account",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+          "doc": "pmsby-jan-suraksha-faq.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Enrolment and auto-debit consent form.",
+        "quote": "At the \ntime of enrolment, subscriber has to submit his option on the prescribed form, to \njoin / pay by auto-debit from the designated individual bank / Post office account",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 2
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Death or disability from non-accidental causes.",
+        "quote": "The scheme is a one year cover Personal Accident Insurance Scheme, renewable from \nyear to year, offering protection against death or disability due to accident.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Participating bank or post office.",
+      "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+      "doc": "pmsby-jan-suraksha-faq.pdf",
+      "page": 1
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": 70,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "occupations",
+      "genders",
+      "max_income",
+      "bpl_or_secc_required",
+      "requires_land",
+      "min_land_acres",
+      "max_land_acres"
+    ],
+    "unknown": [
+      "states"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "max_income": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "min_land_acres": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "max_land_acres": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "requires_land": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "min_age": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "max_age": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "genders": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      },
+      "bpl_or_secc_required": {
+        "quote": "All individual (single or joint) account holders of participating banks / Post office, \nin the age group of 18 to 70 years are entitled to join.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Use one participating bank or post office account and authorise auto-debit. Ask the provider to check eligibility if you are nearing age 70.",
+        "quote": "the person is eligible \nto join the scheme through one bank / Post office account only.",
+        "doc": "pmsby-jan-suraksha-faq.pdf",
+        "page": 1,
+        "extra_quotes": [
+          {
+            "quote": "At the \ntime of enrolment, subscriber has to submit his option on the prescribed form, to \njoin / pay by auto-debit from the designated individual bank / Post office account",
+            "doc": "pmsby-jan-suraksha-faq.pdf",
+            "page": 2
+          },
+          {
+            "quote": "On attaining age 70 years (age nearer birth day).",
+            "doc": "pmsby-jan-suraksha-faq.pdf",
+            "page": 2
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr"
+  ],
+  "notes": "Age 70 is the outer bound stated for joining. Cover ends at the nearest birthday for age 70. The payout depends on the type of loss."
+}

@@ -1,0 +1,256 @@
+{
+  "id": "e_shram",
+  "name": "e-Shram",
+  "full_name": "e-Shram National Database of Unorganised Workers",
+  "category": "Employment",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "National registration for unorganised workers to help them access social security and welfare programmes.",
+      "quote": "Its primary purpose is to facilitate delivery of welfare benefits and social security measures to unorganised sector workers across the country.",
+      "doc": "e-shram-official-faq.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "Registration gives you a 12-digit Universal Account Number and can help you access welfare programmes. Registration itself provides no cash payment.",
+      "quote": "UAN or Universal Account Number is a 12 digit number uniquely assigned to each unorganised worker after registration on e-Shram portal.",
+      "doc": "e-shram-official-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Its primary purpose is to facilitate delivery of welfare benefits and social security measures to unorganised sector workers across the country.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "Are there any financial/ monetary/ cash benefits after registration on e-Shram portal?\nRight now, only registration is being done through e-Shram.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Unorganised workers aged 16 to 59, including wage workers, home-based workers, self-employed workers, agricultural labourers and landless farmers. Membership in EPFO, ESIC or government-funded NPS and paying income tax are exclusions.",
+      "quote": "Any worker who is unorganised and aged between 16-59 years, is eligible to register on the e-Shram portal subject to fulfilling of other criteria.",
+      "doc": "e-shram-official-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Any worker who is a home-based worker, self-employed worker or a wage worker working in the unorganised sector and not a member of ESIC or EPFO, is called an unorganised worker.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "Agriculture labours and landless farmers are eligible for registration in the e-Shram portal.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "Not a member of EPFO/ESIC or NPS (Govt. funded)",
+          "doc": "e-shram-registration-objectives.txt",
+          "page": null
+        },
+        {
+          "quote": "There are no income criteria for registering on e-Shram as unorganised worker. However, the worker should not be an income tax payee.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Register free at eshram.gov.in or get help at a CSC. If you have no Aadhaar-linked mobile, a CSC or State Seva Kendra can register you using biometrics.",
+      "quote": "An unorganised worker may register himself/ herself by visiting e-Shram portal or through assisted approach by visiting nearest CSC.",
+      "doc": "e-shram-official-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Registration on e-Shram portal is free.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "If a worker does not have Aadhaar linked mobile number, he/ she may visit nearest Common Service Centre (CSC) or State Seva Kendra (SSK) and register through biometric authentication.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "http://www.eshram.gov.in.",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar and Aadhaar-linked mobile number, or assisted biometric registration.",
+        "quote": "Aadhaar Number\nAadhaar linked Mobile number.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "If a worker does not have Aadhaar linked mobile number, he/ she may visit nearest Common Service Centre (CSC) or State Seva Kendra (SSK) and register through biometric authentication.",
+            "doc": "e-shram-official-faq.txt",
+            "page": null
+          }
+        ]
+      },
+      {
+        "value": "Savings bank account number and IFSC.",
+        "quote": "Savings Bank Account number with IFSC code.",
+        "doc": "e-shram-registration-objectives.txt",
+        "page": null
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Government employees, EPFO or ESIC members, government-funded NPS members, and income-tax payers.",
+        "quote": "a worker in the organised sector who is not a member of ESIC or EPFO or not a Govt. employee",
+        "doc": "e-shram-registration-objectives.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "Not a member of EPFO/ESIC or NPS (Govt. funded)",
+            "doc": "e-shram-registration-objectives.txt",
+            "page": null
+          },
+          {
+            "quote": "There are no income criteria for registering on e-Shram as unorganised worker. However, the worker should not be an income tax payee.",
+            "doc": "e-shram-official-faq.txt",
+            "page": null
+          }
+        ]
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "e-Shram portal at eshram.gov.in. Helpdesk 14434 or 18008896811.",
+      "quote": "http://www.eshram.gov.in.",
+      "doc": "e-shram-official-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Helpdesk Number is 14434/18008896811",
+          "doc": "e-shram-official-faq.txt",
+          "page": null
+        }
+      ]
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "labour",
+      "msme",
+      "farmer",
+      "fisher",
+      "allied"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 16,
+    "max_age": 59,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "max_income",
+      "states"
+    ],
+    "unknown": [
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Any worker who is a home-based worker, self-employed worker or a wage worker working in the unorganised sector and not a member of ESIC or EPFO, is called an unorganised worker.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "Creation of a centralized database of all unorganized workers (UWs) including Construction Workers, Migrant Workers, Gig and Platform workers, Street Vendors, Domestic Workers, Agriculture Workers, etc., to be seeded with Aadhaar.",
+            "doc": "e-shram-registration-objectives.txt",
+            "page": null
+          },
+          {
+            "quote": "Agriculture labours and landless farmers are eligible for registration in the e-Shram portal.",
+            "doc": "e-shram-official-faq.txt",
+            "page": null
+          }
+        ]
+      },
+      "max_income": {
+        "quote": "There are no income criteria for registering on e-Shram as unorganised worker. However, the worker should not be an income tax payee.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null
+      },
+      "min_age": {
+        "quote": "Any worker who is unorganised and aged between 16-59 years, is eligible to register on the e-Shram portal subject to fulfilling of other criteria.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null
+      },
+      "max_age": {
+        "quote": "Any worker who is unorganised and aged between 16-59 years, is eligible to register on the e-Shram portal subject to fulfilling of other criteria.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null
+      },
+      "states": {
+        "quote": "Its primary purpose is to facilitate delivery of welfare benefits and social security measures to unorganised sector workers across the country.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Confirm that you are an unorganised worker. If you farm, the FAQ names agricultural labourers and landless farmers as eligible.",
+        "quote": "Any worker who is a home-based worker, self-employed worker or a wage worker working in the unorganised sector and not a member of ESIC or EPFO, is called an unorganised worker.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "Agriculture labours and landless farmers are eligible for registration in the e-Shram portal.",
+            "doc": "e-shram-official-faq.txt",
+            "page": null
+          }
+        ]
+      },
+      {
+        "value": "Confirm you do not pay income tax, work for the government, or belong to EPFO, ESIC, or government-funded NPS.",
+        "quote": "There are no income criteria for registering on e-Shram as unorganised worker. However, the worker should not be an income tax payee.",
+        "doc": "e-shram-official-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "a worker in the organised sector who is not a member of ESIC or EPFO or not a Govt. employee",
+            "doc": "e-shram-registration-objectives.txt",
+            "page": null
+          },
+          {
+            "quote": "Not a member of EPFO/ESIC or NPS (Govt. funded)",
+            "doc": "e-shram-registration-objectives.txt",
+            "page": null
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule"
+  ],
+  "notes": "The form’s occupation buckets are broader than the registration rules. Informal work and tax or membership status require confirmation."
+}

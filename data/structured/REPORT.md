@@ -57,3 +57,26 @@ The field count is the number of populated scalar fields and nonempty lists out 
 | startup_india | — | — | — | — | — | — | — | — | Open | — |
 | ujjwala | — | — | — | — | — | 18 | — | female | — | — |
 | widow_pension | — | — | — | — | — | 40 | Open | female | — | Yes |
+
+## Round 4 — December 2026 source coverage
+
+Added all eight requested records and downloaded 21 official documents across 12 scheme folders. The field count covers populated scalar fields and nonempty lists. [Source manifest](../../sources/manifest.yaml) · [URLs and review decisions](REVIEW.md#round-4--source-updates-and-eight-new-records)
+
+| Added scheme | Fields filled | Eligibility and benefit coverage |
+| --- | ---: | --- |
+| PM Vishwakarma | 7/9 | Informal artisans in notified trades, toolkit and training support, concessional loans |
+| PM SVANidhi | 7/9 | Street vendors with vending proof, restructured loan tranches and prompt-repayment subsidy |
+| PMJJBY | 9/9 | Participating account holders aged 18–50, renewable life insurance |
+| PMSBY | 8/9 | Participating account holders aged 18–70, accidental death and disability cover |
+| Sukanya Samriddhi Yojana | 8/9 | Guardian-opened savings account for girls under 10, deposits and maturity |
+| PMMVY | 8/9 | Eligible pregnant or breastfeeding women, first-child and second-girl maternity payments |
+| e-Shram | 7/9 | Unorganised workers aged 16–59, registration and UAN |
+| Lakhpati Didi | 6/9 | Rural DAY-NRLM self-help group members, livelihoods support and household income benchmark |
+
+KCC now covers MISS interest subvention and the prompt repayment incentive. PM-KUSUM uses the January 2024 guidelines and the November 2026 project-extension memo. PMKVY cites the issuing ministry’s 4.0 scheme guidelines and current monitoring revision. Stand-Up India reflects the Cabinet continuation through 31 March 2031 and the updated loan wording.
+
+Verified 30 records and 513 citations with zero failures. The recommender returned PM Vishwakarma for a woman artisan, PM SVANidhi for a street vendor and PMMVY for a pregnant woman using the current form’s occupations. Artisans and vendors both use the `msme` bucket and see both trade-specific cards. A male profile excluded PMMVY and Lakhpati Didi, Telangana excluded PMMVY, and age 60 excluded e-Shram registration.
+
+Translation completed for all nine UI languages. Each received 68 new or changed strings, with complete coverage of the 185 current card strings. The FAISS build saved 3,137 chunks, embedded one uncached chunk through OpenRouter BGE-M3 and completed in 160 seconds. Reloading confirmed that all eight new schemes, the KCC MISS rates and the PM-KUSUM memo dates are searchable.
+
+The integration owner should merge the generated sync lock entries into `sources/manifest.lock.json` so the builder and chat can provide clickable official source links. The MNRE memo’s transcription also needs its local path mapped to the PDF URL. Precise profile matching needs separate artisan and street-vendor values in the form, verifier and scheme records. A pregnancy or breastfeeding field and a rural SHG membership field would let the form check those rules directly.

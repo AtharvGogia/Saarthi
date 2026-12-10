@@ -6,23 +6,28 @@
   "status": "current_status_unverified",
   "fields": {
     "summary": {
-      "value": "PMKVY offers short-term skills training, recognition of prior learning and special training projects.",
+      "value": "PMKVY 4.0 offers short-term skills training, recognition of prior learning and special training projects. The latest verified Skill India Programme approval covered FY 2022–23 to 2025–26.",
       "quote": "Three types of training will be offered under PMKVY 4.0:",
-      "doc": "pmkvy-4-guidelines.pdf",
-      "page": 13,
+      "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+      "page": 12,
       "extra_quotes": [
         {
-          "quote": "Short Term Training Special Projects Recognition of Prior Learning Target Group",
-          "doc": "pmkvy-4-guidelines.pdf",
-          "page": 13
+          "quote": "Short Term Training Special Projects Recognition of Prior Learning \nTarget Group",
+          "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+          "page": 12
+        },
+        {
+          "quote": "The Union Cabinet, on 7th February 2025, approved the continuation of the Central Sector Scheme of Skill India Programme (SIP) for the period FY 2022-23 to 2025-26.",
+          "doc": "pmkvy-4-pib-skill-india-period-2026.txt",
+          "page": null
         }
       ]
     },
     "benefit": {
       "value": "Free short-duration skills training and support for skills certification.",
       "quote": "providing free short-duration skill training and incentivizing youth for skill certification.",
-      "doc": "pmkvy-4-guidelines.pdf",
-      "page": 8
+      "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+      "page": 7
     },
     "benefit_amount_inr": {
       "value": null,
@@ -39,49 +44,49 @@
     "who_is_eligible": {
       "value": "Indian nationals with valid Aadhaar who satisfy the job-role rules. Short-Term Training and Special Projects cover ages 15–45. Recognition of Prior Learning covers ages 18–59 and requires prior experience. Short-Term Training includes people seeking new skills, reskilling or upskilling, school or college leavers, and unemployed youth. Special Projects target groups needing specific support and roles focused on future skills.",
       "quote": "Eligibility Indian nationals possessing valid Aadhaar and fulfilling eligibility criteria of respective job role. In case of RPL, prior experience will be required in the job role for which RPL certification is being sought and as specified in the job role. Age Group 15 – 45 years 15 – 45 years 18– 59 years",
-      "doc": "pmkvy-4-guidelines.pdf",
-      "page": 13,
+      "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+      "page": 12,
       "extra_quotes": [
         {
-          "quote": "Candidates looking for fresh skilling, re-skill/upskill, out-of-education candidates, School/college dropouts or unemployed youth of Indian nationality. Marginalized, vulnerable groups, etc. requiring special attention or job-roles with focus on future skills",
-          "doc": "pmkvy-4-guidelines.pdf",
-          "page": 13
+          "quote": "Candidates looking for fresh skilling, re-skill/upskill, out-of-education candidates, School/college dropouts or unemployed youth of Indian nationality. \nMarginalized, vulnerable groups, etc. requiring special attention or job-roles with focus on future skills",
+          "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+          "page": 12
         }
       ]
     },
     "how_to_apply": {
       "value": "Register on Skill India Digital or its mobile app. Verify your profile using a mobile OTP.",
       "quote": "Candidates will be required to register on the Skill India Digital or the Mobile App developed for the purpose. b. Profile Verification shall be done through mobile-based OTP (e-KYC).",
-      "doc": "pmkvy-4-guidelines.pdf",
-      "page": 25
+      "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+      "page": 24
     },
     "documents_required": [
       {
         "value": "Valid Aadhaar.",
         "quote": "Indian nationals possessing valid Aadhaar and fulfilling eligibility criteria of respective job role.",
-        "doc": "pmkvy-4-guidelines.pdf",
-        "page": 13
+        "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+        "page": 12
       },
       {
         "value": "Recognition of Prior Learning participants may need job-role-specific documentation and evidence specified by the relevant Sector Skill Council.",
         "quote": "The collection of supporting documentation and evidence from the candidate - SSCs to specify the personal information required and the supporting documentation that may be available for the job role.",
-        "doc": "pmkvy-4-guidelines.pdf",
-        "page": 27
+        "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+        "page": 26
       }
     ],
     "exclusions": [
       {
         "value": "Candidates cannot enrol again in a job role for which they were already trained.",
         "quote": "A candidate should not be enrolled again in the same Job \nRole where he/she was trained earlier.",
-        "doc": "pmkvy-4-guidelines.pdf",
-        "page": 25
+        "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+        "page": 24
       }
     ],
     "helpline_or_portal": {
       "value": "Skill India Digital, the candidate registration and counselling platform.",
       "quote": "Online Counselling will be offered to candidates through Skill India Digital to help the candidates select appropriate course, Training Centres, etc.",
-      "doc": "pmkvy-4-guidelines.pdf",
-      "page": 25
+      "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+      "page": 24
     }
   },
   "eligibility": {
@@ -109,19 +114,27 @@
     "evidence": {
       "min_age": {
         "quote": "Age Group 15 – 45 years 15 – 45 years 18– 59 years",
-        "doc": "pmkvy-4-guidelines.pdf",
-        "page": 13
+        "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+        "page": 12
       },
       "max_age": {
         "quote": "Age Group 15 – 45 years 15 – 45 years 18– 59 years",
-        "doc": "pmkvy-4-guidelines.pdf",
-        "page": 13
+        "doc": "pmkvy-4-msde-scheme-guidelines.pdf",
+        "page": 12
       }
-    }
+    },
+    "must_confirm": [
+      {
+        "value": "Check current course intake on Skill India Digital. The verified approval covered FY 2022–23 to 2025–26.",
+        "quote": "The Union Cabinet, on 7th February 2025, approved the continuation of the Central Sector Scheme of Skill India Programme (SIP) for the period FY 2022-23 to 2025-26.",
+        "doc": "pmkvy-4-pib-skill-india-period-2026.txt",
+        "page": null
+      }
+    ]
   },
   "not_found": [
     "benefit_amount_inr",
     "payment_schedule"
   ],
-  "notes": "The supplied PMKVY 4.0 guidelines cover FY 2022–2026. Later intake is unverified. Age 15–59 is the outer range. Short-Term Training and Special Projects allow ages 15–45, and Recognition of Prior Learning allows ages 18–59. Track and job-role criteria govern the target groups."
+  "notes": "The issuing ministry’s PMKVY 4.0 guidelines replace reliance on the PSSCIVE copy. The 2025 monitoring revision concerns implementation oversight. A later scheme edition or approval period was not verified. Age 15–59 is the outer range. Track and job-role criteria apply."
 }

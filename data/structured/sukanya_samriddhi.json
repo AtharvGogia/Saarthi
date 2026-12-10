@@ -1,0 +1,191 @@
+{
+  "id": "sukanya_samriddhi",
+  "name": "Sukanya Samriddhi Yojana",
+  "full_name": "Sukanya Samriddhi Account Scheme",
+  "category": "Banking",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Government small-savings account that a guardian opens for a girl under age 10.",
+      "quote": "The account may be opened by one of th e guardian in the name of a girl \nchild, who has not attained the age of ten years as on the date of opening of the account.",
+      "doc": "sukanya-samriddhi-nsi-rules.pdf",
+      "page": 1
+    },
+    "benefit": {
+      "value": "Deposit ₹250 to ₹1.5 lakh per financial year. India Post lists 8.2% annual interest, compounded yearly.",
+      "quote": "The account may be opened with a minimum initial deposit of two hundred and fifty \nrupees and in multiples of fifty rupees thereafter and subsequent deposits shall be in multiples of fifty \nrupees subject to the condition that a minimum of  two hundred and fifty rupees shall be made as \ndeposit in a financial year in one account.",
+      "doc": "sukanya-samriddhi-nsi-rules.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "The total amount deposited in an account shall not exceed one lakh fifty thousand rupees in a \nfinancial year",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Sukanya Samriddhi Account (SSA)\nRate of Interest:\n8.2% per annum\ncalculated on yearly basis, Yearly compounded.",
+          "doc": "sukanya-samriddhi-india-post-savings.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "Deposits can be made for 15 years from opening. The account matures 21 years from opening.",
+      "quote": "Deposits may be made in the account till the completion of a period of fifteen years  from the date \nof opening of the account.",
+      "doc": "sukanya-samriddhi-nsi-rules.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "The account shall mature on completion of a period of twenty -one years \nfrom the date of its opening.",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 3
+        }
+      ]
+    },
+    "who_is_eligible": {
+      "value": "A guardian may open one account per girl under 10. The usual limit is two girls per family, with exceptions for qualifying multiple births.",
+      "quote": "The account may be opened by one of th e guardian in the name of a girl \nchild, who has not attained the age of ten years as on the date of opening of the account.",
+      "doc": "sukanya-samriddhi-nsi-rules.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Every account holder shall have a single account under this Scheme.",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 1
+        },
+        {
+          "quote": "An account under this Scheme may be opened for a maximum of two girl children in one family:",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 1
+        },
+        {
+          "quote": "Provided that more than two accounts may be opened in a family if such children are born in the first \nor in the second order of birth or in both, on submission of an affidavit by the guardian supported with \nbirth certificates of the twins/triplets regarding the birth of such multiple girl children in the first two \norders of birth in a family:",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 1
+        },
+        {
+          "quote": "Provided further that the above proviso shall not apply to girl child of the second order of birth, if the \nfirst order of birth in the family results in two or more surviving girl children.",
+          "doc": "sukanya-samriddhi-nsi-rules.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Apply with Form 1 and the child’s birth certificate and guardian’s documents. India Post lists the account among its savings schemes.",
+      "quote": "The application in Form-1 for opening an account shall b e accompanied by birth certificate of the \ngirl child in whose name the account is to be opened, along with required documents of guardian.",
+      "doc": "sukanya-samriddhi-nsi-rules.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Sukanya Samriddhi Account (SSA)\nRate of Interest:\n8.2% per annum\ncalculated on yearly basis, Yearly compounded.",
+          "doc": "sukanya-samriddhi-india-post-savings.txt",
+          "page": null
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Child’s birth certificate and required guardian documents.",
+        "quote": "The application in Form-1 for opening an account shall b e accompanied by birth certificate of the \ngirl child in whose name the account is to be opened, along with required documents of guardian.",
+        "doc": "sukanya-samriddhi-nsi-rules.pdf",
+        "page": 1
+      },
+      {
+        "value": "For the multiple-birth exception, the guardian’s affidavit and the relevant birth certificates.",
+        "quote": "Provided that more than two accounts may be opened in a family if such children are born in the first \nor in the second order of birth or in both, on submission of an affidavit by the guardian supported with \nbirth certificates of the twins/triplets regarding the birth of such multiple girl children in the first two \norders of birth in a family:",
+        "doc": "sukanya-samriddhi-nsi-rules.pdf",
+        "page": 1
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "A new account for a girl aged 10 or older, or a second account in the same girl’s name.",
+        "quote": "The account may be opened by one of th e guardian in the name of a girl \nchild, who has not attained the age of ten years as on the date of opening of the account.",
+        "doc": "sukanya-samriddhi-nsi-rules.pdf",
+        "page": 1,
+        "extra_quotes": [
+          {
+            "quote": "Every account holder shall have a single account under this Scheme.",
+            "doc": "sukanya-samriddhi-nsi-rules.pdf",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "India Post savings scheme information.",
+      "quote": "Sukanya Samriddhi Account (SSA)\nRate of Interest:\n8.2% per annum\ncalculated on yearly basis, Yearly compounded.",
+      "doc": "sukanya-samriddhi-india-post-savings.txt",
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {},
+    "must_confirm": [
+      {
+        "value": "Confirm that you are opening an account for a girl under age 10 who does not already have one.",
+        "quote": "The account may be opened by one of th e guardian in the name of a girl \nchild, who has not attained the age of ten years as on the date of opening of the account.",
+        "doc": "sukanya-samriddhi-nsi-rules.pdf",
+        "page": 1,
+        "extra_quotes": [
+          {
+            "quote": "Every account holder shall have a single account under this Scheme.",
+            "doc": "sukanya-samriddhi-nsi-rules.pdf",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "value": "Check the two-girl limit per family and the exceptions for multiple births.",
+        "quote": "An account under this Scheme may be opened for a maximum of two girl children in one family:",
+        "doc": "sukanya-samriddhi-nsi-rules.pdf",
+        "page": 1,
+        "extra_quotes": [
+          {
+            "quote": "Provided that more than two accounts may be opened in a family if such children are born in the first \nor in the second order of birth or in both, on submission of an affidavit by the guardian supported with \nbirth certificates of the twins/triplets regarding the birth of such multiple girl children in the first two \norders of birth in a family:",
+            "doc": "sukanya-samriddhi-nsi-rules.pdf",
+            "page": 1
+          },
+          {
+            "quote": "Provided further that the above proviso shall not apply to girl child of the second order of birth, if the \nfirst order of birth in the family results in two or more surviving girl children.",
+            "doc": "sukanya-samriddhi-nsi-rules.pdf",
+            "page": 1
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr"
+  ],
+  "notes": "The form asks for the user’s age and gender. The rules use the child’s age and gender, so they are checked separately. The India Post rate is the rate observed at the source check and can change."
+}

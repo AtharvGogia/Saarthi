@@ -1,0 +1,211 @@
+{
+  "id": "pmjjby",
+  "name": "PMJJBY Life Insurance",
+  "full_name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+  "category": "Social Security",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Renewable 1-year life insurance for death from any cause, subject to scheme terms.",
+      "quote": "PMJJBY is an insurance scheme offering life \ninsurance cover for death due to any reason. It is a one-year cover, renewable from \nyear to year",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 1
+    },
+    "benefit": {
+      "value": "Life cover pays ₹2 lakh on death. The full annual premium is ₹436. A 30-day waiting period applies to non-accidental deaths when joining or rejoining.",
+      "quote": "Rs.2 lakh is payable on member’s death due to any cause.",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Rs.436/- per annum per member.",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 2
+        },
+        {
+          "quote": "insurance \ncover shall not be available for death  (other than due to accident) occurring during \nthe first 30 days from the date of enrolment into the scheme",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 1
+        },
+        {
+          "quote": "The exclusion of insurance benefits during the lien period shall also apply to \nsubscribers who exit the schem e during or after the first year, and rejoin on any \ndate on or after 01st June 2021.",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": 200000,
+      "quote": "Rs.2 lakh is payable on member’s death due to any cause.",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 2
+    },
+    "payment_schedule": {
+      "value": "Cover runs from 1 June to 31 May. A reduced premium can apply when enrolling after May. Existing members can renew until age 55.",
+      "quote": "The cover shall be for one -year period stretching from \n1st June to 31st May",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Delayed enrolment for prospective cover after 31st May will be \npossible with payment of pro -rata premium",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 2
+        },
+        {
+          "quote": "On attaining age 55 years (age near birth day) subject to annual renewal up \nto that date (entry, however, will not be possible beyond the age of 50 years).",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "who_is_eligible": {
+      "value": "Join from age 18 through 50, using one participating bank or post office account and consenting to auto-debit. The upper age is measured at the nearest birthday.",
+      "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "the person is eligible to join the scheme through one bank / \nPost office account only.",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 1
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Submit the enrolment and auto-debit consent form to a participating bank or post office.",
+      "quote": "option to join / pay by auto -debit from the \ndesignated individual bank / Post office account on the prescribed forms",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+          "doc": "pmjjby-jan-suraksha-rules.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Aadhaar is the primary KYC for the bank or post office account.",
+        "quote": "Aadh aar is the primary KYC for the bank / Post office \naccount.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      {
+        "value": "Enrolment and auto-debit consent form.",
+        "quote": "option to join / pay by auto -debit from the \ndesignated individual bank / Post office account on the prescribed forms",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Non-accidental deaths in the first 30 days after joining or rejoining.",
+        "quote": "insurance \ncover shall not be available for death  (other than due to accident) occurring during \nthe first 30 days from the date of enrolment into the scheme",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1,
+        "extra_quotes": [
+          {
+            "quote": "The exclusion of insurance benefits during the lien period shall also apply to \nsubscribers who exit the schem e during or after the first year, and rejoin on any \ndate on or after 01st June 2021.",
+            "doc": "pmjjby-jan-suraksha-rules.pdf",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Participating bank or post office.",
+      "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+      "doc": "pmjjby-jan-suraksha-rules.pdf",
+      "page": 2
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": 50,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "occupations",
+      "genders",
+      "max_income",
+      "bpl_or_secc_required",
+      "requires_land",
+      "min_land_acres",
+      "max_land_acres"
+    ],
+    "unknown": [
+      "states"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "max_income": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "min_land_acres": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "max_land_acres": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "requires_land": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "min_age": {
+        "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 2
+      },
+      "max_age": {
+        "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 2
+      },
+      "genders": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      },
+      "bpl_or_secc_required": {
+        "quote": "All individual account holders of participating banks / \nPost office  in the age group of 18 to 50 years are entitled to join.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 1
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Confirm the joining age by your nearest birthday. Use one participating account and consent to the premium auto-debit.",
+        "quote": "Individual bank/ Post office  account holders of the participating banks / Post \noffice aged between 18 years (completed) and 50 years ( age nearer birthday) who \ngive their consent to join / enable auto -debit, as per the above modality, will be \nenrolled into the scheme.",
+        "doc": "pmjjby-jan-suraksha-rules.pdf",
+        "page": 2,
+        "extra_quotes": [
+          {
+            "quote": "the person is eligible to join the scheme through one bank / \nPost office account only.",
+            "doc": "pmjjby-jan-suraksha-rules.pdf",
+            "page": 1
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [],
+  "notes": "The age range is for joining. Renewal and the nearest-birthday rule are explained separately."
+}

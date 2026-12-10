@@ -41,6 +41,14 @@ _ICONS = {
     "ignoaps": "👴",
     "widow_pension": "🤲",
     "bima_sakhi": "🛡️",
+    "pm_vishwakarma": "🪚",
+    "pm_svanidhi": "🛒",
+    "pmjjby": "☂️",
+    "pmsby": "🦺",
+    "sukanya_samriddhi": "🐷",
+    "pmmvy": "🤱",
+    "e_shram": "🪪",
+    "lakhpati_didi": "👩‍🌾",
 }
 
 _UNKNOWN_RULE_MESSAGES = {

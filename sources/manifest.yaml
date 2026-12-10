@@ -99,18 +99,41 @@ schemes:
         kind: guidelines
         official: true
         edition: "2026-06-19, applies to loans from 2027-01-01"
+      - id: kcc-rbi-miss-circular-fy-2025-26
+        url: https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=13270
+        format: html
+        kind: circular
+        official: true
+        edition: 2026-01-13
+      - id: kcc-miss-pib-rural-credit-2026
+        url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2285236&lang=1&reg=48
+        format: html
+        kind: factsheet
+        official: true
+        edition: 2026-07-16
 
   - id: pm_kusum
     name: PM-KUSUM
     landing: https://mnre.gov.in/en/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum/
     note: >
-      The Comprehensive Guidelines dated 2024-01-17 replace the 2019 guidelines
-      below but could not be fetched (mnre.gov.in is JavaScript-rendered; the MP
-      state mirror refused connections; pmkusum.mnre.gov.in/assets/pdf/ only has
-      older files). News reports (unverified against MNRE) say deadlines were
-      extended to 2026-12-31 (financial closure) and 2027-03-31 (completion).
-      The FAQ and extension PDFs in that folder are scanned, so they are left out.
+      The January 2024 Comprehensive Guidelines supersede the 2019 guidelines.
+      The November 2026 memorandum extends financial closure for eligible
+      Component A and C projects to 2026-12-31 and sets a conditional project
+      completion deadline of 2027-03-31. The memorandum is image-only. The
+      accompanying page-2 transcription is stored next to the downloaded PDF.
     docs:
+      - id: pm-kusum-comprehensive-guidelines-2024
+        url: https://apipmk.mnre.gov.in/api/Master_Document_Landing/SliderImage?docid=144&docspid=41
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: 2024-01-17
+      - id: pm-kusum-financial-closure-memo-2026-11
+        url: https://apipmk.mnre.gov.in/api/Master_Document_Landing/SliderImage?docid=216&docspid=41
+        format: pdf
+        kind: amendment
+        official: true
+        edition: 2026-11-25
       - id: pm-kusum-guidelines-2019
         url: https://pmkusum.mnre.gov.in/assets/pdf/KUSUMguidelines.pdf
         format: pdf
@@ -285,12 +308,30 @@ schemes:
 
   - id: pmkvy
     name: PM Kaushal Vikas Yojana 4.0
-    landing: https://msde.gov.in/
+    landing: https://www.msde.gov.in/offerings/schemes-and-services/details/pradhan-mantri-kaushal-vikas-yojana-4-0-pmkvy-4-0-2021-ITO3ATMtQWa
     note: >
-      MSDE's PMKVY 4.0 page returned 404 and pmkvy.nsdcindia.org does not
-      resolve. Uses a copy of the MSDE OM dated 2023-11-22 with the full
-      PMKVY 4.0 guidelines, hosted by PSSCIVE (an NCERT unit).
+      MSDE publishes the PMKVY 4.0 guidelines and revised monitoring
+      procedures. Its February 2026 parliamentary reply confirms the
+      FY 2022-23 to FY 2025-26 approval period.
     docs:
+      - id: pmkvy-4-msde-scheme-guidelines
+        url: https://www.msde.gov.in/static/uploads/2025/09/20d9aac4ce972a765e83f28682536ee0.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "PMKVY 4.0, MSDE upload September 2025"
+      - id: pmkvy-4-msde-revised-monitoring
+        url: https://www.msde.gov.in/static/uploads/2025/12/d0261385e51c5a4b94d05f5f563c7c12.pdf
+        format: pdf
+        kind: amendment
+        official: true
+        edition: 2025-12-23
+      - id: pmkvy-4-pib-skill-india-period-2026
+        url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222122&lang=1&reg=3
+        format: html
+        kind: press_release
+        official: true
+        edition: 2026-02-02
       - id: pmkvy-4-guidelines
         url: https://www.psscive.ac.in/storage/uploads/documents/1700810327_OM dated 22.11.2023 + PMKVY 4.0 guidelines.pdf
         format: pdf
@@ -359,8 +400,14 @@ schemes:
   - id: stand_up_india
     name: Stand-Up India
     landing: https://www.standupmitra.in/
-    note: Ministry of Finance FAQs say the scheme was extended up to 2025; current status needs checking.
+    note: The Union Cabinet approved continuation through 2031-03-31 on 2026-11-11.
     docs:
+      - id: stand-up-india-pib-cabinet-extension-2026
+        url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3
+        format: html
+        kind: press_release
+        official: true
+        edition: 2026-11-11
       - id: stand-up-india-scheme-page
         url: https://www.standupmitra.in/Home/SUISchemes
         format: html
@@ -414,6 +461,122 @@ schemes:
         official: true
         edition: 2024-12-09
 
+  # ── Livelihoods, insurance and family support ──────────────────────────────
+  - id: pm_vishwakarma
+    name: PM Vishwakarma
+    landing: https://pmvishwakarma.gov.in/
+    docs:
+      - id: pm-vishwakarma-implementation-guidelines
+        url: https://www.dcmsme.gov.in/PMV-Ebook/PMV.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: 2023
+
+  - id: pm_svanidhi
+    name: PM SVANidhi
+    landing: https://pmsvanidhi.mohua.gov.in/
+    docs:
+      - id: pm-svanidhi-restructured-pib-faq-2026
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026530879701.pdf
+        format: pdf
+        kind: faq
+        official: true
+        edition: 2026-05-30
+      - id: pm-svanidhi-pib-restructuring-update-2026
+        url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2303797&lang=2&reg=48
+        format: html
+        kind: press_release
+        official: true
+        edition: 2026-08-27
+
+  - id: pmjjby
+    name: Pradhan Mantri Jeevan Jyoti Bima Yojana
+    landing: https://jansuraksha.gov.in/Forms-PMJJBY.aspx
+    docs:
+      - id: pmjjby-jan-suraksha-rules
+        url: https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "premium revision effective 2022-06-01"
+
+  - id: pmsby
+    name: Pradhan Mantri Suraksha Bima Yojana
+    landing: https://jansuraksha.gov.in/Forms-PMSBY.aspx
+    docs:
+      - id: pmsby-jan-suraksha-faq
+        url: https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf
+        format: pdf
+        kind: faq
+        official: true
+        edition: 2022-2023
+
+  - id: sukanya_samriddhi
+    name: Sukanya Samriddhi Yojana
+    landing: https://www.indiapost.gov.in/banking-services/savings
+    docs:
+      - id: sukanya-samriddhi-nsi-rules
+        url: https://www.nsiindia.gov.in/writereaddata/SchemeRules/SukanyaSamriddhiAccountSchemeRule.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "2019, amended 2020-05-05"
+      - id: sukanya-samriddhi-india-post-savings
+        url: https://www.indiapost.gov.in/banking-services/savings
+        format: html
+        kind: portal_page
+        official: true
+
+  - id: pmmvy
+    name: Pradhan Mantri Matru Vandana Yojana
+    landing: https://pmmvy.wcd.gov.in/
+    docs:
+      - id: pmmvy-wcd-scheme-and-faq
+        url: https://wcd.gov.in/offerings/pradhan-mantri-matru-vandana-yojana
+        format: html
+        kind: faq
+        official: true
+        edition: "PMMVY 2.0"
+      - id: pmmvy-wcd-faq-pdf
+        url: https://wcd.gov.in/images/uploaded/1710098119_HDEXdpWMb1.pdf
+        format: pdf
+        kind: faq
+        official: true
+        edition: "PMMVY 2.0"
+
+  - id: e_shram
+    name: e-Shram
+    landing: https://eshram.gov.in/
+    docs:
+      - id: e-shram-official-faq
+        url: https://eshram.gov.in/faqs
+        format: html
+        kind: faq
+        official: true
+      - id: e-shram-registration-objectives
+        url: https://www.eshram.gov.in/e-shram-objectives
+        format: html
+        kind: portal_page
+        official: true
+
+  - id: lakhpati_didi
+    name: Lakhpati Didi
+    landing: https://lakhpatididi.gov.in/
+    docs:
+      - id: lakhpati-didi-pib-backgrounder-2026
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10487_20261115_12104801.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2026-11-15
+      - id: lakhpati-didi-mord-parliamentary-reply-2025
+        url: https://www.dord.gov.in/static/uploads/2025/07/287f5f362a3ba9db23745bf1796fd235.pdf
+        format: pdf
+        kind: press_release
+        official: true
+        edition: 2025-07-22
+
 # Leads that could not be fetched on 2026-12-10. Retry by hand; move into
 # `schemes` once a URL downloads and validates.
 unreachable:
@@ -438,3 +601,9 @@ unreachable:
   - scheme: bima_sakhi
     url: https://www.india.gov.in/bima-sakhi-yojana
     reason: connection timeout
+  - scheme: sukanya_samriddhi
+    url: https://www.indiapost.gov.in/VAS/DOP_PDFFiles/Savings%20Bank/Sukanya%20Samriddhi%20Account%20Scheme%202019%20English.pdf
+    reason: India Post legacy PDF path returned HTTP 404. The National Savings Institute copy is listed above.
+  - scheme: lakhpati_didi
+    url: https://lakhpatididi.gov.in/how-do-i-become-a-lakhpati-didi/
+    reason: Redirected to the www host, which returned HTTP 404. PIB and MoRD alternatives are listed above.

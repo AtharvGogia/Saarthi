@@ -1,0 +1,236 @@
+{
+  "id": "pmmvy",
+  "name": "PMMVY Maternity Benefit",
+  "full_name": "Pradhan Mantri Matru Vandana Yojana",
+  "category": "Health",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Maternity support for eligible pregnant women and breastfeeding mothers.",
+      "quote": "All pregnant women and lactating mothers, between the age group of 18 years and 7 month – 55 years, belonging to socially and economically disadvantaged sections of society are the targeted beneficiaries of PMMVY under Mission Shakti.",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "₹5,000 in 2 instalments for the first living child, or ₹6,000 in one instalment for an eligible second child who is a girl.",
+      "quote": "The benefit is available to a woman for the first two living children provided the second child is a girl. In case of the first child the amount of ₹ 5000 in two instalments and for the second child, the benefit of ₹ 6000 will be provided subject to second child is a girl child in one instalment after the birth.",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": "For the first child, ₹3,000 follows pregnancy registration and the required prenatal check-ups. ₹2,000 follows registered birth and vaccination through 14 weeks. The payment for a second child who is a girl follows birth registration and vaccination through 14 weeks.",
+      "quote": "first instalment of ₹3000/- on registration of pregnancy and at least one Ante-natal check-up within 6 months from LMP date at the Anganwadi Centre (AWC)/ approved Health facilities may be identified by the respective administering State /UT and second instalment of ₹ 2000/- after child birth and has received all due vaccines till the age of fourteen weeks",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Second Instalment\nChildbirth is registered.\nChild has received first cycle of BCG, OPV, DPT and Hepatitis-B or its equivalent/substitute\n2,000/-",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "For second child (girl child) benefit of ₹ 6000/- in one instalment after the childbirth and has received all due vaccines till the age of fourteen weeks as admissible under the Universal Immunization Programme of Ministry of Health and family Welfare.",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "The birth of the child is registered. Child has\ncompleted first cycle of immunization (14 weeks).",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "who_is_eligible": {
+      "value": "Pregnant or breastfeeding women aged 18 years 7 months to 55 years at childbirth who meet an eligible category. Categories include SC/ST, disability, BPL or NFSA ration card, PMJAY, e-Shram, PM-KISAN, MGNREGA, net family income under ₹8 lakh per year, or eligible Anganwadi or ASHA workers.",
+      "quote": "All pregnant women and lactating mothers, between the age group of 18 years and 7 month – 55 years, belonging to socially and economically disadvantaged sections of society are the targeted beneficiaries of PMMVY under Mission Shakti.",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "The eligible age of beneficiary is between 18 years 7 months to 55 years at the time of childbirth.",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        },
+        {
+          "quote": "Women belonging to Scheduled Castes (SCs) and\nScheduled Tribes (STs).\nWomen who are partially (40%) or fully disabled\n(Divyang Jan)\nWomen holder of BPL ration Card\nWomen Beneficiaries under Pradhan Mantri Jan\nAarogya Yojana (PMJAY) under Ayushman Bharat.\nWomen holding E-shram card.\nWomen farmers who are beneficiaries under Kishan\nSamman Nidhi\nWomen holding MGNREGA Job Card\nWomen whose net family income is less than Rs. 8\nLakh per annum\nPregnant and Lactating AWWs/ AWHs/ ASHAs\nWomen holding ration card under the National Food\nSecurity Act, 2013 (NFSA)",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": "Apply at pmmvy.wcd.gov.in or ask an Anganwadi or ASHA worker to help. Register within 270 days of birth for the first child. For the second child, register during pregnancy.",
+      "quote": "An eligible beneficiary can apply, at any point of time but not later than 270 days from the birth of child. However, for availing benefits for second child, registration during the pregnancy shall be mandatory.",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "The nearest Anganwadi worker/ASHA worker can fill the form online for an eligible woman. The URL is\nhttps://pmmvy.wcd.gov.in",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        }
+      ]
+    },
+    "documents_required": [
+      {
+        "value": "Your Aadhaar number and Mother and Child Protection or RCHI card.",
+        "quote": "Beneficiaries only need their Aadhar number, MCP/RCHI card, and any one of the following documents proving eligibility",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null
+      },
+      {
+        "value": "Proof of an eligible category and an Aadhaar-linked bank or post office account.",
+        "quote": "Beneficiaries only need their Aadhar number, MCP/RCHI card, and any one of the following documents proving eligibility",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "The beneficiary bank/post office account should be Aadhaar mapped for Aadhaar based payment.",
+            "doc": "pmmvy-wcd-scheme-and-faq.txt",
+            "page": null
+          }
+        ]
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "The central PMMVY scheme is unavailable in Telangana.",
+        "quote": "35 States/ UTs except Telangana are implementing PMMVY.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "PMMVY portal at pmmvy.wcd.gov.in or call the multilingual helpline at 1515.",
+      "quote": "The nearest Anganwadi worker/ASHA worker can fill the form online for an eligible woman. The URL is\nhttps://pmmvy.wcd.gov.in",
+      "doc": "pmmvy-wcd-scheme-and-faq.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "PMMVY toll-free multilingual helpline (1515) is available for enquiries and grievances.",
+          "doc": "pmmvy-wcd-scheme-and-faq.txt",
+          "page": null
+        }
+      ]
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": [
+      "female"
+    ],
+    "states": [
+      "Andhra Pradesh",
+      "Arunachal Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Odisha",
+      "Punjab",
+      "Rajasthan",
+      "Sikkim",
+      "Tamil Nadu",
+      "Tripura",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal",
+      "Andaman & Nicobar Islands",
+      "Chandigarh",
+      "Dadra & Nagar Haveli",
+      "Daman & Diu",
+      "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi",
+      "Jammu & Kashmir",
+      "Ladakh",
+      "Lakshadweep",
+      "Puducherry"
+    ],
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "genders": {
+        "quote": "All pregnant women and lactating mothers, between the age group of 18 years and 7 month – 55 years, belonging to socially and economically disadvantaged sections of society are the targeted beneficiaries of PMMVY under Mission Shakti.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null
+      },
+      "states": {
+        "quote": "35 States/ UTs except Telangana are implementing PMMVY.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Confirm that you are pregnant or breastfeeding and meet an eligible category. An income under ₹8 lakh is one way to qualify.",
+        "quote": "All pregnant women and lactating mothers, between the age group of 18 years and 7 month – 55 years, belonging to socially and economically disadvantaged sections of society are the targeted beneficiaries of PMMVY under Mission Shakti.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "Women belonging to Scheduled Castes (SCs) and\nScheduled Tribes (STs).\nWomen who are partially (40%) or fully disabled\n(Divyang Jan)\nWomen holder of BPL ration Card\nWomen Beneficiaries under Pradhan Mantri Jan\nAarogya Yojana (PMJAY) under Ayushman Bharat.\nWomen holding E-shram card.\nWomen farmers who are beneficiaries under Kishan\nSamman Nidhi\nWomen holding MGNREGA Job Card\nWomen whose net family income is less than Rs. 8\nLakh per annum\nPregnant and Lactating AWWs/ AWHs/ ASHAs\nWomen holding ration card under the National Food\nSecurity Act, 2013 (NFSA)",
+            "doc": "pmmvy-wcd-scheme-and-faq.txt",
+            "page": null
+          }
+        ]
+      },
+      {
+        "value": "Check your age at childbirth. It must be between 18 years 7 months and 55 years.",
+        "quote": "The eligible age of beneficiary is between 18 years 7 months to 55 years at the time of childbirth.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null
+      },
+      {
+        "value": "For a second child, confirm the child is a girl and you registered during pregnancy.",
+        "quote": "The benefit is available to a woman for the first two living children provided the second child is a girl. In case of the first child the amount of ₹ 5000 in two instalments and for the second child, the benefit of ₹ 6000 will be provided subject to second child is a girl child in one instalment after the birth.",
+        "doc": "pmmvy-wcd-scheme-and-faq.txt",
+        "page": null,
+        "extra_quotes": [
+          {
+            "quote": "An eligible beneficiary can apply, at any point of time but not later than 270 days from the birth of child. However, for availing benefits for second child, registration during the pregnancy shall be mandatory.",
+            "doc": "pmmvy-wcd-scheme-and-faq.txt",
+            "page": null
+          }
+        ]
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr"
+  ],
+  "notes": "The form has no pregnancy, child or age-at-childbirth fields. Eligibility uses OR across the listed vulnerability categories. WCD pages disagree on the number of first-tranche prenatal checks. The field describes the check-up requirement without selecting a count. The current offering page states coverage in 35 states and territories, including Odisha through co-branding."
+}
