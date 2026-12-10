@@ -42,6 +42,8 @@ MAX_BODY_BYTES = _int("MAX_BODY_BYTES", 32_000)
 CHAT_PER_MINUTE = _int("CHAT_PER_MINUTE", 8)
 CHAT_PER_HOUR = _int("CHAT_PER_HOUR", 60)
 RECOMMEND_PER_MINUTE = _int("RECOMMEND_PER_MINUTE", 30)
+TTS_PER_MINUTE = _int("TTS_PER_MINUTE", 12)
+TTS_PER_HOUR = _int("TTS_PER_HOUR", 120)
 DAILY_CHAT_LIMIT = _int("DAILY_CHAT_LIMIT", 3000)
 MAX_CONCURRENT_CHATS = _int("MAX_CONCURRENT_CHATS", 8)
 PROXY_MODE = os.getenv("PROXY_MODE") or ("cloudflare" if os.getenv("TRUST_PROXY_HEADERS") == "1" else "none")
@@ -120,6 +122,8 @@ _chat_minute = SlidingWindowLimiter(CHAT_PER_MINUTE, 60)
 _chat_hour = SlidingWindowLimiter(CHAT_PER_HOUR, 3600)
 _recommend_minute = SlidingWindowLimiter(RECOMMEND_PER_MINUTE, 60)
 _daily_chats = DailyCounter(DAILY_CHAT_LIMIT)
+_tts_minute = SlidingWindowLimiter(TTS_PER_MINUTE, 60)
+_tts_hour = SlidingWindowLimiter(TTS_PER_HOUR, 3600)
 chat_slots = threading.BoundedSemaphore(MAX_CONCURRENT_CHATS)
 
 
@@ -134,6 +138,12 @@ async def chat_guard(request: Request) -> None:
 
 async def recommend_guard(request: Request) -> None:
     if not _recommend_minute.allow(client_ip(request)):
+        raise HTTPException(status_code=429, detail=SLOW_DOWN_MESSAGE)
+
+
+async def tts_guard(request: Request) -> None:
+    ip = client_ip(request)
+    if not (_tts_minute.allow(ip) and _tts_hour.allow(ip)):
         raise HTTPException(status_code=429, detail=SLOW_DOWN_MESSAGE)
 
 

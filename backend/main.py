@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Form, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 from starlette.concurrency import iterate_in_threadpool
 
@@ -16,9 +16,10 @@ load_dotenv()
 
 from rag_engine import rag_engine  # noqa: E402  (needs the .env values loaded first)
 from scheme_recommender import recommend_schemes  # noqa: E402
+import tts  # noqa: E402
 from security import (  # noqa: E402
     BUSY_MESSAGE, BodySizeLimitMiddleware, acquire_chat_slot, chat_guard, check_language,
-    check_message, clean_session_id, recommend_guard, release_chat_slot,
+    check_message, clean_session_id, recommend_guard, release_chat_slot, tts_guard,
 )
 
 
@@ -120,6 +121,27 @@ async def recommend(req: RecommendRequest):
     except Exception as e:
         print(f"Recommend error: {e}")
         raise HTTPException(status_code=500, detail="Could not build recommendations. Please try again.")
+
+
+class TTSRequest(BaseModel):
+    text: str
+    language: str = "English"
+
+
+@app.post("/tts", dependencies=[Depends(tts_guard)])
+async def text_to_speech(req: TTSRequest):
+    """MP3 of a short text, for browsers without a voice for the language."""
+    text = " ".join((req.text or "").split())
+    if not text:
+        raise HTTPException(status_code=400, detail="Nothing to read.")
+    if len(text) > tts.MAX_TTS_CHARS:
+        raise HTTPException(status_code=413, detail="Text is too long to read in one go.")
+    try:
+        audio = await run_in_threadpool(tts.synthesize, text, check_language(req.language))
+    except tts.TTSUnavailable as e:
+        print(f"TTS unavailable: {e}")
+        raise HTTPException(status_code=503, detail="Reading aloud is not available right now.")
+    return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.post("/chat", dependencies=[Depends(chat_guard)])

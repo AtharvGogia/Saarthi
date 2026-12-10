@@ -1,5 +1,6 @@
-import { ChevronRight, Volume2 } from 'lucide-react'
-import { CATEGORY_COLORS, getT, SPEECH_LANGUAGES } from '@/lib/translations'
+import { ChevronRight, Square, Volume2 } from 'lucide-react'
+import { CATEGORY_COLORS, getT } from '@/lib/translations'
+import { useSpeaker } from '@/lib/speech'
 import { cn } from '@/lib/utils'
 
 function SchemeSources({ citations, labels }) {
@@ -36,25 +37,9 @@ export default function SchemeRecommendationCard({ scheme, language, onLearnMore
     const labels = t.schemeCard
     const colors = CATEGORY_COLORS[scheme.category] || CATEGORY_COLORS['Social Security']
 
-    const handleListen = () => {
-        if (!('speechSynthesis' in window)) return
-
-        const speech = window.speechSynthesis
-        const benefit = scheme.benefit && `${t.benefit}. ${scheme.benefit}`
-        const text = [scheme.name, scheme.summary, benefit].filter(Boolean).join(' ')
-        const utterance = new SpeechSynthesisUtterance(text)
-        utterance.lang = SPEECH_LANGUAGES[language] || SPEECH_LANGUAGES.English
-        utterance.rate = 0.9
-
-        const voices = speech.getVoices()
-        const matchingVoices = voices.filter(voice => voice.lang === utterance.lang)
-        const voice = matchingVoices.find(voice => /Google|Natural|Premium/.test(voice.name)) ||
-            matchingVoices[0] || voices.find(voice => voice.default)
-        if (voice) utterance.voice = voice
-
-        speech.cancel()
-        speech.speak(utterance)
-    }
+    const speaker = useSpeaker()
+    const benefit = scheme.benefit && `${t.benefit}. ${scheme.benefit}`
+    const listenText = [scheme.name, scheme.summary, benefit].filter(Boolean).join('. ')
 
     return (
         <article className={cn(
@@ -117,11 +102,13 @@ export default function SchemeRecommendationCard({ scheme, language, onLearnMore
             <div className="mt-auto flex items-center gap-2">
                 <button
                     type="button"
-                    onClick={handleListen}
+                    onClick={() => speaker.toggle(listenText, language)}
+                    aria-pressed={speaker.speaking}
+                    title={speaker.error || undefined}
                     className="flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-[10px] font-medium text-muted-foreground transition-all hover:bg-muted/40 hover:text-foreground"
                 >
-                    <Volume2 className="h-3 w-3" />
-                    {t.listen}
+                    {speaker.speaking ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
+                    {speaker.speaking ? 'Stop' : t.listen}
                 </button>
                 <button
                     type="button"

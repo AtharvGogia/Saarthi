@@ -1,14 +1,9 @@
 import React, { useState } from 'react'
-import { Volume2, FileText, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import { Volume2, Square, FileText, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { getT } from '@/lib/translations'
-
-const langMap = {
-  English: 'en-US', Hindi: 'hi-IN', Tamil: 'ta-IN', Telugu: 'te-IN',
-  Marathi: 'mr-IN', Bengali: 'bn-IN', Kannada: 'kn-IN', Gujarati: 'gu-IN',
-  Punjabi: 'pa-IN', Malayalam: 'ml-IN',
-}
+import { useSpeaker } from '@/lib/speech'
 
 // Web link for a source; PDF viewers open at the right page with #page=N.
 function sourceHref({ url, page, filename }) {
@@ -30,21 +25,11 @@ function AnswerCard({ content, language }) {
   const { text, grounded, streaming } = content
   const [expandedSource, setExpandedSource] = useState(null)
   const t = getT(language)
+  const speaker = useSpeaker()
   // Sources are only shown once the finished answer is known to come from them.
   const sources = grounded ? uniqueSources(content.sources || []) : []
 
   if (!text) return null
-
-  const speak = () => {
-    if (!('speechSynthesis' in window)) {
-      alert('Text-to-speech not supported in this browser.')
-      return
-    }
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = langMap[language] || 'en-US'
-    utterance.rate = 0.9
-    window.speechSynthesis.speak(utterance)
-  }
 
   return (
     <div className="flex flex-col gap-3 w-full animate-fade-in">
@@ -56,14 +41,18 @@ function AnswerCard({ content, language }) {
         <Button
           variant="outline"
           size="sm"
-          onClick={speak}
+          onClick={() => speaker.toggle(text, language)}
           disabled={streaming}
+          aria-pressed={speaker.speaking}
           className="h-6 px-2 text-[11px] gap-1 rounded"
         >
-          <Volume2 className="h-3 w-3" />
-          Listen
+          {speaker.speaking ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
+          {speaker.speaking ? 'Stop' : 'Listen'}
         </Button>
       </div>
+      {speaker.error && (
+        <p role="status" className="-mt-2 text-right text-[11px] text-muted-foreground">{speaker.error}</p>
+      )}
 
       {/* Main answer bubble */}
       <div className="rounded-2xl rounded-tl-sm border border-border/60 bg-muted/30 px-4 py-3">

@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 import { ArrowRight, Github, Shield } from 'lucide-react'
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 const SUPPORTED_LANGUAGES = [
   'English',
@@ -21,84 +20,9 @@ const AUTHORS = [
   { name: 'Arnav Shrivastava', url: 'https://github.com/Arnav-Shrivastava' },
 ]
 
-const AnimatedFooter = ({
-  barCount = 23,
-  onStart,
-  onFindSchemes,
-  onSelectLanguage,
-}) => {
-  const prefersReducedMotion = usePrefersReducedMotion()
-  const waveRefs = useRef([])
-  const footerRef = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
-  const animationFrameRef = useRef(null)
-
-  useEffect(() => {
-    if (prefersReducedMotion) return
-    const target = footerRef.current
-    if (!target) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting)
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [prefersReducedMotion])
-
-  useEffect(() => {
-    if (prefersReducedMotion || !isVisible) return
-
-    let t = 0
-    let isTabVisible = document.visibilityState !== 'hidden'
-
-    const stopLoop = () => {
-      if (animationFrameRef.current !== null) {
-        cancelAnimationFrame(animationFrameRef.current)
-        animationFrameRef.current = null
-      }
-    }
-
-    const animateWave = () => {
-      if (!isTabVisible) {
-        animationFrameRef.current = null
-        return
-      }
-      const waveElements = waveRefs.current
-      let offset = 0
-      waveElements.forEach((element, index) => {
-        if (element) {
-          offset += Math.max(0, 20 * Math.sin((t + index) * 0.3))
-          element.style.transform = `translateY(${index + offset}px)`
-        }
-      })
-      t += 0.1
-      animationFrameRef.current = requestAnimationFrame(animateWave)
-    }
-
-    const handleVisibilityChange = () => {
-      isTabVisible = document.visibilityState !== 'hidden'
-      if (isTabVisible && animationFrameRef.current === null) {
-        animationFrameRef.current = requestAnimationFrame(animateWave)
-      } else if (!isTabVisible) {
-        stopLoop()
-      }
-    }
-
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    animateWave()
-
-    return () => {
-      stopLoop()
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-    }
-  }, [prefersReducedMotion, isVisible])
-
+const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
   return (
     <footer
-      ref={footerRef}
       className="bg-[#0a0a0f] text-white relative flex flex-col w-full justify-between overflow-hidden"
     >
       {/* Radial glow at top */}
@@ -288,28 +212,6 @@ const AnimatedFooter = ({
         </div>
       </div>
 
-      {/* Wave bars animation — hidden for prefers-reduced-motion */}
-      {!prefersReducedMotion && (
-        <div aria-hidden="true" style={{ overflow: 'hidden', height: 200 }}>
-          <div style={{ marginTop: 0 }}>
-            {Array.from({ length: barCount }).map((_, index) => (
-              <div
-                key={index}
-                ref={(el) => {
-                  waveRefs.current[index] = el
-                }}
-                style={{
-                  height: `${index + 1}px`,
-                  backgroundColor: 'rgb(255, 255, 255)',
-                  transition: 'transform 0.1s ease',
-                  willChange: 'transform',
-                  marginTop: '-2px',
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      )}
     </footer>
   )
 }

@@ -7,6 +7,7 @@ const ROUTES = {
   "/api/chat": ["POST"],
   "/api/chat/stream": ["POST"],
   "/api/recommend": ["POST"],
+  "/api/tts": ["POST"],
   "/api/health": ["GET"],
 };
 
