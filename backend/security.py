@@ -134,12 +134,16 @@ def release_chat_slot() -> None:
 
 
 class BodySizeLimitMiddleware(BaseHTTPMiddleware):
-    """Reject requests whose declared body is larger than MAX_BODY_BYTES."""
+    """Reject write requests without a Content-Length or with a body larger than MAX_BODY_BYTES."""
 
     async def dispatch(self, request: Request, call_next):
         length = request.headers.get("content-length")
-        if length and length.isdigit() and int(length) > MAX_BODY_BYTES:
-            return JSONResponse({"detail": "Request too large."}, status_code=413)
+        if request.method in ("POST", "PUT", "PATCH"):
+            # Bodies without a declared length (chunked uploads) could bypass the limit.
+            if not (length and length.isdigit()):
+                return JSONResponse({"detail": "Content-Length required."}, status_code=411)
+            if int(length) > MAX_BODY_BYTES:
+                return JSONResponse({"detail": "Request too large."}, status_code=413)
         return await call_next(request)
 
 

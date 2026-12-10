@@ -7,7 +7,7 @@ Saarthi is a multilingual guide to Indian government schemes for rural citizens.
 
 Supported languages: English, Hindi, Tamil, Telugu, Bengali, Marathi, Kannada, Gujarati, Punjabi and Malayalam. Speech input and read-aloud use the browser's built-in speech features.
 
-This is a fork of [kunal12krishna/Saarthi](https://github.com/kunal12krishna/Saarthi), originally built for the LinguaVerse hackathon by Arnav Shrivastava and Kunal Krishna.
+Built by [Atharv Gogia](https://github.com/AtharvGogia), [Kunal Krishna](https://github.com/kunal12krishna) and [Arnav Shrivastava](https://github.com/Arnav-Shrivastava). This repository continues the original Saarthi ([kunal12krishna/Saarthi](https://github.com/kunal12krishna/Saarthi), live at [saarthi-zvd.pages.dev](https://saarthi-zvd.pages.dev/)).
 
 ---
 
@@ -29,10 +29,10 @@ frontend (React + Vite) ──HTTP──► backend (FastAPI)
 
 - **Documents.** `sources/manifest.yaml` lists official documents (guidelines, FAQs, government notices) for every scheme. `sync_sources.py` downloads them into `data/schemes/`, skips unchanged files and archives replaced versions in `sources/archive/`.
 - **Verified records.** `data/structured/<scheme>.json` holds each scheme's eligibility rules, benefits, how to apply, documents and exclusions. Every value carries a verbatim quote and page from the source; `verify_structured.py` checks that each quote really is in the cited document. Eligibility rules are either set, marked as explicitly open, or marked as not stated in the documents. `REVIEW.md` and `REPORT.md` in that folder record how the records were reviewed.
-- **Search index.** `build_index.py` splits the documents into chunks, embeds them (`google/gemini-embedding-2` via OpenRouter by default) and saves a FAISS index to `data/index/`. Embeddings are cached by content, so a rebuild after a sync only embeds changed text. The server loads the saved index at startup in a few seconds.
+- **Search index.** `build_index.py` splits the documents into chunks, embeds them (`baai/bge-m3` via OpenRouter by default; the same model runs locally with `EMBED_PROVIDER=local`) and saves a FAISS index to `data/index/`. Embeddings are cached by content, so a rebuild after a sync only embeds changed text. The server loads the saved index at startup in a few seconds.
 - **Chat.** Each question is first rewritten into a standalone English search query and matched to the schemes it is about (follow-ups like "I am a teacher" stay on the scheme being discussed). The answer model then gets the verified facts for those schemes plus the most relevant document passages, and must answer only from them. If they do not cover the question, Saarthi says so and points to a CSC, bank or helpline; it never answers from the model's own memory.
 - **Recommender.** Pure rules over the verified records. A scheme is a strong match only when a rule about *who it is for* (occupation, land ownership, gender, BPL status) fits the user; limits such as income or age can only rule a scheme out. Schemes whose documents do not say who they target are listed separately as "also worth checking". Conditions the form cannot check (for example caste category) are shown as "please confirm". Card text comes pre-translated, so there is no model call at request time.
-- **Models.** Any OpenAI-compatible endpoints, set in `backend/.env`. Defaults: `nvidia/nemotron-3.5-bolt-e4b` on NVIDIA NIM for query rewriting, `deepseek/deepseek-v4.1-flash` on OpenRouter for chat answers and offline translation, `google/gemini-embedding-2` on OpenRouter for search. A local Ollama server, a self-hosted NIM or a local embedding model (`EMBED_PROVIDER=local`) also work.
+- **Models.** Any OpenAI-compatible endpoints, set in `backend/.env`. Defaults: `nvidia/nemotron-3.5-bolt-e4b` on NVIDIA NIM for query rewriting, `deepseek/deepseek-v4.1-flash` on OpenRouter for chat answers and offline translation, `baai/bge-m3` on OpenRouter for search. A local Ollama server, a self-hosted NIM or a local embedding model (`EMBED_PROVIDER=local`) also work.
 
 ## Setup
 
@@ -72,7 +72,7 @@ If the index is missing or out of date, the backend builds it on startup.
 | `ANSWER_LLM_BASE_URL` | Endpoint for the answer model | `https://openrouter.ai/api/v1` |
 | `ANSWER_LLM_REASONING_EFFORT` | `minimal`, `low`, `medium` or `high` | `low` |
 | `EMBED_PROVIDER` | `openrouter` or `local` | `openrouter` |
-| `EMBED_MODEL` | Embedding model (changing it means rebuilding the index) | `google/gemini-embedding-2` |
+| `EMBED_MODEL` | Embedding model (changing it means rebuilding the index) | `baai/bge-m3` |
 | `OPENROUTER_API_KEY` | Key for OpenRouter (answers, embeddings) | required |
 | `ALLOWED_ORIGINS` | Comma-separated frontend origins for CORS | `*` |
 | `PORT` | Port when run with `python main.py` | `8000` |
@@ -119,11 +119,23 @@ Form fields: `message`, `language` (default `English`), `session_id` (keeps a sh
   "language": "Hindi",
   "saarthi_response": "...",
   "sources": [{ "filename": "pm-kisan-faq.pdf", "page": 2, "snippet": "...", "url": "https://..." }],
-  "grounded": true
+  "grounded": true,
+  "schemes": ["pm_kisan"]
 }
 ```
 
-`grounded` is `false` when the documents did not cover the question.
+`grounded` is `false` when the documents did not cover the question. `schemes` lists the schemes the answer is about.
+
+### `POST /chat/stream`
+
+Same form fields as `/chat`, answered as server-sent events while the answer is written. The frontend uses this and falls back to `/chat` if the stream cannot start. One `data: <json>` line per event:
+
+```
+{"type": "sources", "sources": [...], "schemes": ["pm_kisan"]}
+{"type": "delta", "text": "..."}
+{"type": "done", "answer": "...", "grounded": true}
+{"type": "error", "message": "..."}
+```
 
 ### `POST /recommend`
 
@@ -167,10 +179,28 @@ data/
   index/                  built search index (not committed)
 ```
 
+## Tests
+
+```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest tests -q             # offline: recommender, records and quotes, translations, abuse limits
+python backend/eval_chat.py           # live: multilingual chat questions against a running backend
+```
+
+`eval_chat.py` sends about 33 questions with a pause between them to stay under the chat rate limit, so it takes about five minutes. Cases are in `tests/chat_cases.json`.
+
 ## Known limitations
 
 - The verified records were extracted with a language model, cross-checked by a second model and spot-checked by hand. Eligibility rules should still be reviewed by a person before relying on them.
-- Some documents are older editions (PMKVY 4.0, Stand-Up India, PM-KUSUM); current intake for those schemes is unverified.
-- Interest subvention on KCC loans comes from a separate scheme that is not yet in the sources.
+- PMKVY is covered by its 4.0 guidelines; a later approval period is not yet in the sources.
+- The form groups artisans and street vendors under small business, so PM Vishwakarma and PM SVANidhi are both suggested to either. Pregnancy and self-help-group membership are not asked, so PMMVY and Lakhpati Didi show these as conditions to confirm.
 - Chat answers take roughly 5 to 15 seconds because the answer model reasons before replying.
 - Chat history is kept in memory and is lost when the backend restarts.
+
+## Credits
+
+| | |
+|---|---|
+| [Atharv Gogia](https://github.com/AtharvGogia) | Original Saarthi; this version: verified scheme records, chat and recommender rebuild, document sync |
+| [Kunal Krishna](https://github.com/kunal12krishna) | Original Saarthi |
+| [Arnav Shrivastava](https://github.com/Arnav-Shrivastava) | Original Saarthi |

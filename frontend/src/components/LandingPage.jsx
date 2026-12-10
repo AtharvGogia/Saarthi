@@ -320,8 +320,18 @@ export default function LandingPage({ onStart }) {
                             <Shield className="h-3 w-3 text-muted-foreground" />
                             <span className="text-[10px] text-muted-foreground">Privacy First</span>
                         </div>
-                        <p className="text-[10px] text-muted-foreground">
-                            Originally developed for LinguaVerse by <span className="font-semibold text-foreground/80">Arnav Shrivastava & Kunal Krishna</span>
+                        <p className="text-[10px] text-muted-foreground text-center sm:text-right">
+                            Built by{' '}
+                            {[
+                                ['Atharv Gogia', 'https://github.com/AtharvGogia'],
+                                ['Kunal Krishna', 'https://github.com/kunal12krishna'],
+                                ['Arnav Shrivastava', 'https://github.com/Arnav-Shrivastava'],
+                            ].map(([name, url], i, all) => (
+                                <span key={url}>
+                                    <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground/80 hover:text-primary hover:underline">{name}</a>
+                                    {i < all.length - 2 ? ', ' : i === all.length - 2 ? ' & ' : ''}
+                                </span>
+                            ))}
                         </p>
                     </div>
                 </div>

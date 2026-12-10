@@ -59,6 +59,15 @@ def _pdf_pages(path: Path):
         yield i + 1, text
 
 
+def _header_url(path: Path) -> str | None:
+    """URL from the "Source:" header of a text file that is not in the sync lock,
+    e.g. a transcription of an image-only official PDF."""
+    with path.open(encoding="utf-8") as f:
+        first = f.readline().strip()
+    url = first.removeprefix("Source:").strip() if first.startswith("Source:") else ""
+    return url if url.startswith("https://") else None
+
+
 def _txt_pages(path: Path):
     text = path.read_text(encoding="utf-8")
     if text.startswith("Source:") and "\n---\n" in text[:1000]:
@@ -84,10 +93,11 @@ def load_chunks() -> list[Document]:
         if path.suffix not in (".pdf", ".txt"):
             continue
         rel = path.relative_to(ROOT).as_posix()
+        url = urls.get(rel, {}).get("url") or (_header_url(path) if path.suffix == ".txt" else None)
         meta_base = {
             "scheme": path.parent.name,
             "filename": path.name,
-            "url": urls.get(rel, {}).get("url"),
+            "url": url,
             "official": urls.get(rel, {}).get("official", True),
         }
         try:

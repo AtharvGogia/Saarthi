@@ -2,6 +2,20 @@
   "name": "frontend",
   "private": true,
   "version": "0.0.0",
+  "contributors": [
+    {
+      "name": "Atharv Gogia",
+      "url": "https://github.com/AtharvGogia"
+    },
+    {
+      "name": "Kunal Krishna",
+      "url": "https://github.com/kunal12krishna"
+    },
+    {
+      "name": "Arnav Shrivastava",
+      "url": "https://github.com/Arnav-Shrivastava"
+    }
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

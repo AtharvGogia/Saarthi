@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Tests (python -m pytest tests -q)
+pytest
+httpx  # used by fastapi.testclient
+
+# backend/eval_chat.py uses requests, already listed in requirements.txt

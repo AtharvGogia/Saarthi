@@ -43,9 +43,25 @@ Return ONLY a JSON array of {count} translated strings, in the same order.
 {payload}"""
 
 
-_WORDS = {w: str(i) for i, w in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve".split())}
-_WORD = re.compile(r"\b(" + "|".join(_WORDS) + r")\b", re.IGNORECASE)
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), start=2)}
+_WORDS = {w: str(i) for i, w in enumerate(_ONES)} | {w: str(n) for w, n in _TENS.items()}
+# "twenty-five" / "twenty five" is one number; a lone tens or ones word is matched as well.
+_WORD = re.compile(
+    r"\b(?:(" + "|".join(_TENS) + r")(?:[- ](" + "|".join(_ONES[1:10]) + r"))?|(" + "|".join(_ONES) + r"))\b",
+    re.IGNORECASE,
+)
+
+
+def _spelled_numbers(text: str) -> list[str]:
+    out = []
+    for tens, ones, single in _WORD.findall(text):
+        if tens:
+            out.append(str(_TENS[tens.lower()] + (int(_WORDS[ones.lower()]) if ones else 0)))
+        else:
+            out.append(_WORDS[single.lower()])
+    return out
 
 
 def numbers(text: str) -> list[str]:
@@ -60,7 +76,7 @@ def valid(english: str, translated) -> bool:
     if not isinstance(translated, str) or not translated.strip():
         return False
     required = Counter(numbers(english))
-    spelled = Counter(_WORDS[w.lower()] for w in _WORD.findall(english))
+    spelled = Counter(_spelled_numbers(english))
     found = Counter(numbers(translated))
     return not (required - found) and not (found - required - spelled)
 

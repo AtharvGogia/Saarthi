@@ -3,63 +3,109 @@ import AnswerCard from './AnswerCard'
 import { Button } from '@/components/ui/button'
 import { Mic, MicOff, Send, MessageSquare } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { API_BASE_URL, getSessionId } from '@/lib/api'
+import { sendChat, streamChat } from '@/lib/api'
+import { getT } from '@/lib/translations'
+
+// Statuses whose message is meant for the user; trying again at once would not help.
+const SHOWN_STATUSES = [400, 413, 429, 503]
 
 function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsumed }) {
   const [messages, setMessages] = useState([])
   const [inputText, setInputText] = useState('')
-  const [isTyping, setIsTyping] = useState(false)
+  const [waitingCount, setWaitingCount] = useState(0) // questions with no answer text yet
   const [isRecording, setIsRecording] = useState(false)
   const chatEndRef = useRef(null)
-
-  const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const scrollRef = useRef(null)
+  const lastId = useRef(0)
+  const isTyping = waitingCount > 0
 
   useEffect(() => {
-    scrollToBottom()
+    const streamed = messages.at(-1)?.streamed
+    const box = scrollRef.current
+    // Do not pull the reader back down if they scrolled up while the answer was growing.
+    if (streamed && box && box.scrollHeight - box.scrollTop - box.clientHeight > 150) return
+    chatEndRef.current?.scrollIntoView({ behavior: streamed ? 'auto' : 'smooth' })
   }, [messages, isTyping])
 
   const handleSend = async (textOverride = null) => {
     const text = textOverride || inputText
     if (!text.trim()) return
 
-    const userMsg = { id: Date.now(), type: 'user', text }
+    const userMsg = { id: ++lastId.current, type: 'user', text }
+    const replyId = ++lastId.current
     setMessages(prev => [...prev, userMsg])
     setInputText('')
-    setIsTyping(true)
+    setWaitingCount(n => n + 1)
+
+    const t = getT(language).chat
+    let waiting = true
+    const stopWaiting = () => {
+      if (!waiting) return
+      waiting = false
+      setWaitingCount(n => n - 1)
+    }
+    // Adds the reply the first time, updates it after that.
+    const showReply = (fields) => {
+      stopWaiting()
+      setMessages(prev => prev.some(m => m.id === replyId)
+        ? prev.map(m => (m.id === replyId ? { ...m, ...fields } : m))
+        : [...prev, { id: replyId, type: 'saarthi', ...fields }])
+    }
+
+    let answer = ''
+    let sources = []
+    let received = false // the stream has sent something
+    let finished = false
+    const showFailure = (message) => {
+      finished = true
+      showReply({
+        text: answer ? `${answer}\n\n${t.interrupted}` : message,
+        grounded: false,
+        streaming: false,
+      })
+    }
 
     try {
-      const formData = new FormData()
-      formData.append('message', text)
-      formData.append('language', language)
-      formData.append('session_id', getSessionId())
+      try {
+        await streamChat(text, language, {
+          onSources: (event) => {
+            received = true
+            sources = event.sources
+          },
+          onDelta: (event) => {
+            received = true
+            answer += event.text
+            showReply({ text: answer, streaming: true, streamed: true })
+          },
+          onDone: (event) => {
+            received = true
+            finished = true
+            showReply({ text: event.answer || t.notFound, sources, grounded: event.grounded, streaming: false })
+          },
+          onError: (event) => {
+            received = true
+            showFailure(event.message)
+          },
+        })
+      } catch (error) {
+        console.error('Stream error:', error)
+        if (finished) return
+        if (received) return showFailure(t.unreachable)
+        if (SHOWN_STATUSES.includes(error.status)) return showFailure(error.detail || t.unreachable)
 
-      const response = await fetch(`${API_BASE_URL}/chat`, {
-        method: 'POST',
-        body: formData,
-      })
-      const data = await response.json()
-
-      if (data.saarthi_response) {
-        setMessages(prev => [...prev, {
-          id: Date.now() + 1,
-          type: 'saarthi',
-          text: data.saarthi_response,
+        const data = await sendChat(text, language)
+        if (!data.saarthi_response && data.grounded !== false) throw new Error('Empty response from server')
+        showReply({
+          text: data.saarthi_response || t.notFound,
           sources: data.sources || [],
-        }])
-      } else {
-        throw new Error('Empty response from server')
+          grounded: data.grounded,
+        })
       }
     } catch (error) {
       console.error('Error:', error)
-      setMessages(prev => [...prev, {
-        id: Date.now() + 1,
-        type: 'saarthi',
-        text: "Sorry, I can't reach the Saarthi server right now. Please try again in a little while.",
-      }])
+      showFailure((SHOWN_STATUSES.includes(error.status) && error.detail) || t.unreachable)
     } finally {
-      setIsTyping(false)
+      stopWaiting()
     }
   }
 
@@ -139,7 +185,7 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
       </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center text-center py-20 text-muted-foreground animate-fade-in">

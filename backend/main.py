@@ -1,3 +1,4 @@
+import json
 import os
 from contextlib import asynccontextmanager
 from collections import OrderedDict
@@ -7,7 +8,9 @@ from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Form, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from starlette.concurrency import iterate_in_threadpool
 
 load_dotenv()
 
@@ -141,12 +144,90 @@ async def chat(
             "saarthi_response": result["answer"],
             "sources": result.get("sources", []),
             "grounded": result.get("grounded", False),
+            "schemes": result.get("schemes", []),
         }
     except Exception as e:
         print(f"Chat error: {e}")
         raise HTTPException(status_code=500, detail="Could not answer right now. Please try again.")
     finally:
         release_chat_slot()
+
+
+class _CleanupStreamingResponse(StreamingResponse):
+    """Runs `cleanup` when the response ends. The body generator's own `finally`
+    does not run if the client leaves before the first event is requested."""
+
+    def __init__(self, content, cleanup, **kwargs):
+        super().__init__(content, **kwargs)
+        self.cleanup = cleanup
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            self.cleanup()
+
+
+def _sse(event: dict) -> str:
+    return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+
+
+@app.post("/chat/stream", dependencies=[Depends(chat_guard)])
+async def chat_stream(
+    message: str = Form(...),
+    language: str = Form("English"),
+    session_id: str = Form("anonymous"),
+):
+    """Same as /chat, sent as server-sent events while the answer is written."""
+    message = check_message(message)
+    language = check_language(language)
+    session_id = clean_session_id(session_id)
+    if not acquire_chat_slot():
+        raise HTTPException(status_code=503, detail=BUSY_MESSAGE)
+
+    events = None
+    holding_slot = True
+
+    def cleanup():  # safe to call twice; the slot is released exactly once
+        nonlocal holding_slot
+        if holding_slot:
+            holding_slot = False
+            try:
+                if events is not None:
+                    try:
+                        events.close()  # stops the model call if the client left
+                    except ValueError:
+                        pass  # still running in its worker thread; it is dropped after its next chunk
+            finally:
+                release_chat_slot()
+
+    async def body():
+        schemes = []
+        try:
+            async for event in iterate_in_threadpool(events):
+                if event["type"] == "sources":
+                    schemes = event["schemes"]
+                elif event["type"] == "done":
+                    add_to_history(session_id, message, "user")
+                    add_to_history(session_id, event["answer"], "saarthi", schemes)
+                yield _sse(event)
+        except Exception as e:
+            print(f"Chat stream error: {e}")
+            yield _sse({"type": "error", "message": "Could not answer right now. Please try again."})
+        finally:
+            cleanup()
+
+    try:
+        history = list(get_history(session_id))
+        events = rag_engine.query_stream(message, language=language, chat_history=history)
+        return _CleanupStreamingResponse(
+            body(), cleanup, media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+    except Exception as e:
+        cleanup()
+        print(f"Chat stream error: {e}")
+        raise HTTPException(status_code=500, detail="Could not answer right now. Please try again.")
 
 
 if __name__ == "__main__":

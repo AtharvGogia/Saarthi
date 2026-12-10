@@ -19,6 +19,7 @@ STRUCTURED_DIR = ROOT / "data" / "structured"
 # Records whose documents live in a differently named folder under data/schemes.
 RECORD_FOLDER = {"ignoaps": "nsap", "widow_pension": "nsap"}
 NOT_FOUND = "[NOT_FOUND]"
+NO_SEARCH_MESSAGE = "I could not search the official documents right now. Please try again in a moment."
 MAX_SCHEMES_PER_QUESTION = 3
 
 REWRITE_PROMPT = """You prepare search queries for a helpdesk about Indian government welfare schemes.
@@ -70,6 +71,18 @@ def _history_text(chat_history: list | None, turns: int = 6) -> str:
         role = "User" if msg["type"] == "user" else "Saarthi"
         lines.append(f"{role}: {msg['text'][:600]}")
     return "\n".join(lines) or "(none)"
+
+
+def _strip_marker(answer: str) -> str:
+    return answer.replace(NOT_FOUND, "").strip()
+
+
+def _marker_prefix_length(text: str) -> int:
+    """Length of the longest end of `text` that could be the start of NOT_FOUND."""
+    for size in range(min(len(NOT_FOUND) - 1, len(text)), 0, -1):
+        if NOT_FOUND.startswith(text[-size:]):
+            return size
+    return 0
 
 
 def _parse_json(text: str) -> dict:
@@ -168,8 +181,9 @@ class RagEngine:
             blocks.append("\n".join(lines))
         return "\n\n".join(blocks) or "(none)", citations
 
-    # -- main entry -------------------------------------------------------------
-    def query(self, question: str, language: str = "English", chat_history: list | None = None) -> dict:
+    def _prepare(self, question: str, language: str, chat_history: list | None) -> dict:
+        """Everything before the answer call: rewrite, facts and retrieval.
+        `prompt` is None when there is nothing to answer from."""
         history = _history_text(chat_history)
         search_query, scheme_ids, follow_up = self._rewrite(question, history)
         # A follow-up ("I am a teacher", "what if my pension is 8000?") is checked
@@ -196,29 +210,16 @@ class RagEngine:
             for d in docs
         ) or "(none)"
 
-        if record_facts == "(none)" and not docs:
-            return {
-                "answer": "I could not search the official documents right now. Please try again in a moment.",
-                "sources": [], "grounded": False,
-            }
-
-        try:
-            answer = self._run(
-                self.llm, ANSWER_PROMPT,
+        prompt = None
+        if record_facts != "(none)" or docs:
+            prompt = ANSWER_PROMPT.format(
                 record_facts=record_facts, context=context, chat_history=history,
                 question=question, language=language, not_found=NOT_FOUND,
             )
-        except Exception as e:
-            print(f"Answer generation failed: {e}")
-            return {
-                "answer": "I could not process your question right now. Please try again in a moment.",
-                "sources": [], "grounded": False,
-            }
+        return {"prompt": prompt, "schemes": scheme_ids, "citations": citations, "docs": docs}
 
-        if NOT_FOUND in answer:
-            return {"answer": answer.replace(NOT_FOUND, "").strip(), "sources": [], "grounded": False,
-                    "schemes": scheme_ids}
-
+    @staticmethod
+    def _sources(citations: list[dict], docs: list) -> list[dict]:
         sources, seen = [], set()
         for item in citations + [
             {
@@ -233,7 +234,74 @@ class RagEngine:
             if key not in seen:
                 seen.add(key)
                 sources.append(item)
-        return {"answer": answer, "sources": sources[:6], "grounded": True, "schemes": scheme_ids}
+        return sources[:6]
+
+    # -- main entries -----------------------------------------------------------
+    def query(self, question: str, language: str = "English", chat_history: list | None = None) -> dict:
+        prepared = self._prepare(question, language, chat_history)
+        if prepared["prompt"] is None:
+            return {"answer": NO_SEARCH_MESSAGE, "sources": [], "grounded": False}
+
+        try:
+            answer = clean_output(self.llm.invoke(prepared["prompt"]).content)
+        except Exception as e:
+            print(f"Answer generation failed: {e}")
+            return {
+                "answer": "I could not process your question right now. Please try again in a moment.",
+                "sources": [], "grounded": False,
+            }
+
+        scheme_ids = prepared["schemes"]
+        if NOT_FOUND in answer:
+            return {"answer": _strip_marker(answer), "sources": [], "grounded": False,
+                    "schemes": scheme_ids}
+        sources = self._sources(prepared["citations"], prepared["docs"])
+        return {"answer": answer, "sources": sources, "grounded": True, "schemes": scheme_ids}
+
+    def query_stream(self, question: str, language: str = "English", chat_history: list | None = None):
+        """Same answer as query(), as events: one `sources`, any number of `delta`,
+        then one `done`. Raises if the model call fails or returns nothing.
+
+        `grounded` is only known at the end, so the sources sent first must be shown
+        only if `done` says the answer is grounded."""
+        prepared = self._prepare(question, language, chat_history)
+        if prepared["prompt"] is None:
+            yield {"type": "sources", "sources": [], "schemes": []}
+            yield {"type": "done", "answer": NO_SEARCH_MESSAGE, "grounded": False}
+            return
+
+        yield {"type": "sources", "sources": self._sources(prepared["citations"], prepared["docs"]),
+               "schemes": prepared["schemes"]}
+
+        full, sent, not_found = "", 0, False
+        deltas = self.llm.stream(prepared["prompt"])
+        try:
+            for delta in deltas:
+                full += delta
+                if not_found:
+                    continue
+                text = full.lstrip()
+                if NOT_FOUND in text:
+                    not_found = True
+                    continue
+                # Hold back an ending that may turn out to be the start of the marker,
+                # and trailing spaces so the deltas add up to the final answer.
+                ready = text[:len(text) - _marker_prefix_length(text)].rstrip()
+                if len(ready) > sent:
+                    yield {"type": "delta", "text": ready[sent:]}
+                    sent = len(ready)
+        finally:
+            deltas.close()
+
+        answer = full.strip()
+        if not_found:
+            yield {"type": "done", "answer": _strip_marker(answer), "grounded": False}
+            return
+        if not answer:
+            raise RuntimeError("The model returned an empty answer.")
+        if len(answer) > sent:  # held back in case it was the marker; it was not
+            yield {"type": "delta", "text": answer[sent:]}
+        yield {"type": "done", "answer": answer, "grounded": True}
 
 
 rag_engine = RagEngine()

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
 from openai import OpenAI
@@ -61,6 +62,63 @@ class ChatModel:
             extra_body=self.extra_body,
         )
         return LLMReply(response.choices[0].message.content or "")
+
+    def stream(self, prompt: str) -> Iterator[str]:
+        """Answer text as it is generated. Reasoning is never yielded."""
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+            extra_body=self.extra_body,
+            stream=True,
+        )
+        try:
+            yield from strip_think_stream(_content_deltas(response))
+        finally:
+            response.close()  # also ends the upstream call if the caller stops early
+
+
+def _content_deltas(chunks) -> Iterator[str]:
+    # Reasoning arrives in separate delta fields, so reading `content` alone skips it.
+    for chunk in chunks:
+        if not chunk.choices:
+            continue
+        choice = chunk.choices[0]
+        if choice.finish_reason == "error":
+            raise RuntimeError("The model stream ended with an error.")
+        if choice.delta and choice.delta.content:
+            yield choice.delta.content
+
+
+def _partial_tag(text: str, tag: str) -> int:
+    """Length of the longest end of `text` that could be the start of `tag`."""
+    for size in range(min(len(tag) - 1, len(text)), 0, -1):
+        if tag.startswith(text[-size:].lower()):
+            return size
+    return 0
+
+
+def strip_think_stream(deltas: Iterable[str]) -> Iterator[str]:
+    """Streaming form of clean_output: drop <think>...</think>, even when the tags
+    are split across deltas."""
+    buffer, thinking = "", False
+    for delta in deltas:
+        buffer += delta
+        while True:
+            tag = "</think>" if thinking else "<think>"
+            found = re.search(tag, buffer, re.IGNORECASE)
+            if not found:
+                break
+            if not thinking and found.start():
+                yield buffer[:found.start()]
+            buffer, thinking = buffer[found.end():], not thinking
+        keep = _partial_tag(buffer, tag)
+        ready, buffer = buffer[:len(buffer) - keep], buffer[len(buffer) - keep:]
+        if ready and not thinking:
+            yield ready
+    if buffer and not thinking:
+        yield buffer
 
 
 def make_answer_llm(max_tokens: int = 8000) -> ChatModel:

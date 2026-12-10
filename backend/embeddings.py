@@ -15,7 +15,7 @@ import requests
 from langchain_core.embeddings import Embeddings
 
 EMBED_PROVIDER = os.getenv("EMBED_PROVIDER", "openrouter").lower()
-EMBED_MODEL = os.getenv("EMBED_MODEL", "google/gemini-embedding-2")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "baai/bge-m3")
 EMBED_BASE_URL = os.getenv("EMBED_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
 EMBED_API_KEY = os.getenv("EMBED_API_KEY") or os.getenv("OPENROUTER_API_KEY")
 
