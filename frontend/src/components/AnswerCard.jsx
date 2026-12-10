@@ -45,8 +45,7 @@ function AnswerCard({ content, language }) {
           size="sm"
           onClick={() => speaker.toggle(text, language)}
           disabled={streaming}
-          aria-pressed={speaker.speaking}
-          className="h-6 px-2 text-[11px] gap-1 rounded"
+          className="h-9 gap-1 rounded px-2 text-[11px] md:h-6"
         >
           {speaker.speaking ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}
           {speaker.speaking ? t.chat.stop : t.listen}

@@ -2,13 +2,17 @@ function renderLinks(text, unfinished) {
   return text.split(/(https?:\/\/[^\s<>"*]+)/gi).map((part, index, parts) => {
     if (index % 2 === 0 || (unfinished && index === parts.length - 2 && parts.at(-1) === '')) return part
 
-    let href = part.replace(/[.,!?;:।॥]+$/u, '')
-    for (const [open, close] of [['(', ')'], ['[', ']']]) {
-      const unmatched = href.split(close).length - href.split(open).length
-      for (let count = 0; count < unmatched && href.endsWith(close); count++) {
-        href = href.slice(0, -1)
+    let href = part
+    let previous
+    do {
+      previous = href
+      href = href.replace(/[.,!?;:।॥'"’”]+$/u, '')
+      for (const [open, close] of [['(', ')'], ['[', ']']]) {
+        if (href.endsWith(close) && href.split(close).length > href.split(open).length) {
+          href = href.slice(0, -1)
+        }
       }
-    }
+    } while (href !== previous)
     try {
       new URL(href)
     } catch {

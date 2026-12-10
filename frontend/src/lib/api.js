@@ -25,12 +25,12 @@ export class ApiError extends Error {
   }
 }
 
-async function postChat(path, message, language) {
+async function postChat(path, message, language, signal) {
   const body = new FormData()
   body.append('message', message)
   body.append('language', language)
   body.append('session_id', getSessionId())
-  const response = await fetch(`${API_BASE_URL}${path}`, { method: 'POST', body })
+  const response = await fetch(`${API_BASE_URL}${path}`, { method: 'POST', body, signal })
   if (!response.ok) {
     const data = await response.json().catch(() => null)
     throw new ApiError(response.status, typeof data?.detail === 'string' ? data.detail : null)
@@ -39,34 +39,39 @@ async function postChat(path, message, language) {
 }
 
 // The whole answer in one response.
-export async function sendChat(message, language) {
-  const response = await postChat('/chat', message, language)
+export async function sendChat(message, language, signal) {
+  const response = await postChat('/chat', message, language, signal)
   return response.json()
 }
 
 // The answer as server-sent events. Calls onSources, then onDelta for each piece of
 // text, then onDone or onError. Throws if the request fails or the stream stops early.
-export async function streamChat(message, language, { onSources, onDelta, onDone, onError }) {
-  const response = await postChat('/chat/stream', message, language)
+export async function streamChat(message, language, { onSources, onDelta, onDone, onError, signal }) {
+  const response = await postChat('/chat/stream', message, language, signal)
   const handlers = { sources: onSources, delta: onDelta, done: onDone, error: onError }
   const reader = response.body.getReader()
   const decoder = new TextDecoder()
   let buffer = ''
   let finished = false
 
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    // A chunk can end in the middle of a line, or of a multi-byte character.
-    buffer += decoder.decode(value, { stream: true })
-    const lines = buffer.split('\n')
-    buffer = lines.pop()
-    for (const line of lines) {
-      if (!line.startsWith('data:')) continue
-      const event = JSON.parse(line.slice(5))
-      if (event.type === 'done' || event.type === 'error') finished = true
-      handlers[event.type]?.(event)
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      // A chunk can end in the middle of a line, or of a multi-byte character.
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop()
+      for (const line of lines) {
+        if (!line.startsWith('data:')) continue
+        const event = JSON.parse(line.slice(5))
+        if (event.type === 'done' || event.type === 'error') finished = true
+        handlers[event.type]?.(event)
+      }
     }
+  } finally {
+    await reader.cancel().catch(() => {})
+    reader.releaseLock()
   }
   if (!finished) throw new Error('The answer stream stopped early')
 }

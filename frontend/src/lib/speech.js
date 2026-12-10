@@ -6,6 +6,7 @@ import { API_BASE_URL } from '@/lib/api'
 import { SPEECH_LANGUAGES } from '@/lib/translations'
 
 const BROWSER_CHUNK = 180 // Chrome stops long utterances after ~15 seconds
+const BROWSER_RESTART_DELAY = 50
 const SERVER_CHUNK = 1200 // the backend accepts up to 1500 characters per request
 const READ_ERROR = 'Reading aloud is not available right now.'
 // A 10 ms silent PCM WAV with an audio track, used to start playback during the click.
@@ -14,6 +15,7 @@ const SILENT_AUDIO = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8A
 let generation = 0 // bumped on every new speak/stop; older playbacks end themselves
 let sharedAudio = null
 let currentAbort = null
+let browserSpeechReadyAt = 0
 
 const normalize = (lang) => (lang || '').replace('_', '-').toLowerCase()
 
@@ -108,6 +110,20 @@ async function speakWithBrowser(chunks, voice, abort) {
   }
 }
 
+function waitForBrowserSpeech(signal) {
+  const remaining = browserSpeechReadyAt - performance.now()
+  if (remaining <= 0 || signal.aborted) return
+  return new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer)
+      signal.removeEventListener('abort', finish)
+      resolve()
+    }
+    const timer = setTimeout(finish, remaining)
+    signal.addEventListener('abort', finish, { once: true })
+  })
+}
+
 async function fetchAudio(text, language, signal) {
   const response = await fetch(`${API_BASE_URL}/tts`, {
     method: 'POST',
@@ -181,28 +197,42 @@ export function stopSpeaking() {
   generation++
   currentAbort?.abort()
   currentAbort = null
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+  const speech = window.speechSynthesis
+  if (speech?.speaking || speech?.pending) {
+    speech.cancel()
+    // Some engines drop the replacement when it is queued immediately after cancel().
+    browserSpeechReadyAt = performance.now() + BROWSER_RESTART_DELAY
+  }
   sharedAudio?.pause()
 }
 
 // Resolves when reading finishes or is stopped; rejects with a user-facing message.
-export async function speak(text, language) {
+export async function speak(text, language, { signal, interrupt = true } = {}) {
+  const clean = speakable(text)
+  if (!clean || signal?.aborted || (!interrupt && currentAbort)) return
   stopSpeaking()
   const myGeneration = generation
-  const clean = speakable(text)
-  if (!clean) return
   const abort = new AbortController()
   currentAbort = abort
-  const langCode = SPEECH_LANGUAGES[language] || SPEECH_LANGUAGES.English
+  const name = Object.hasOwn(SPEECH_LANGUAGES, language) ? language : 'English'
+  const stop = () => {
+    if (myGeneration === generation) stopSpeaking()
+  }
+  signal?.addEventListener('abort', stop, { once: true })
   try {
     const audio = unlockAudio(myGeneration)
-    const voice = await findBrowserVoice(langCode, abort.signal)
+    const voice = await findBrowserVoice(SPEECH_LANGUAGES[name], abort.signal)
     if (myGeneration !== generation) return
-    if (voice) await speakWithBrowser(splitText(clean, BROWSER_CHUNK), voice, abort)
-    else await speakWithServer(splitText(clean, SERVER_CHUNK), language, audio, abort.signal)
+    if (voice) {
+      await waitForBrowserSpeech(abort.signal)
+      await speakWithBrowser(splitText(clean, BROWSER_CHUNK), voice, abort)
+    } else {
+      await speakWithServer(splitText(clean, SERVER_CHUNK), name, audio, abort.signal)
+    }
   } catch {
     if (myGeneration === generation) throw new Error(READ_ERROR)
   } finally {
+    signal?.removeEventListener('abort', stop)
     abort.abort()
     if (currentAbort === abort) currentAbort = null
   }

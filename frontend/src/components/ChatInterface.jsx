@@ -10,7 +10,7 @@ import { getT, SPEECH_LANGUAGES } from '@/lib/translations'
 // Statuses whose message is meant for the user; trying again at once would not help.
 const SHOWN_STATUSES = [400, 413, 429, 503]
 
-function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsumed }) {
+function ChatInterface({ active, language, onFindSchemes, preFillMessage, onPreFillConsumed }) {
   const [messages, setMessages] = useState([])
   const [inputText, setInputText] = useState('')
   const [waitingCount, setWaitingCount] = useState(0) // questions with no answer text yet
@@ -20,7 +20,8 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
   const scrollRef = useRef(null)
   const lastId = useRef(0)
   const recognitionRef = useRef(null)
-  const sentPreFill = useRef(false)
+  const pendingChats = useRef(new Set())
+  const sentPreFill = useRef(null)
   const isTyping = waitingCount > 0
   const labels = getT(language)
   const t = labels.chat
@@ -28,18 +29,21 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
   const micLabel = !SpeechRecognition ? t.micUnavailable : isRecording ? t.micStop : t.micStart
 
   useEffect(() => {
-    if (!messages.length && !isTyping) return
+    if (!active || (!messages.length && !isTyping)) return
     const streamed = messages.at(-1)?.streamed
     const box = scrollRef.current
     // Do not pull the reader back down if they scrolled up while the answer was growing.
     if (streamed && box && box.scrollHeight - box.scrollTop - box.clientHeight > 150) return
     chatEndRef.current?.scrollIntoView({ behavior: streamed ? 'auto' : 'smooth' })
-  }, [messages, isTyping])
+  }, [active, messages, isTyping])
 
   const handleSend = async (textOverride = null) => {
     const text = textOverride || inputText
     if (!text.trim()) return
 
+    const request = new AbortController()
+    pendingChats.current.add(request)
+    const { signal } = request
     const userMsg = { id: ++lastId.current, type: 'user', text }
     const replyId = ++lastId.current
     setMessages(prev => [...prev, userMsg])
@@ -76,6 +80,7 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
     try {
       try {
         await streamChat(text, language, {
+          signal,
           onSources: (event) => {
             received = true
             sources = event.sources
@@ -96,12 +101,14 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
           },
         })
       } catch (error) {
+        if (signal.aborted) return
         console.error('Stream error:', error)
         if (finished) return
         if (received) return showFailure(t.unreachable)
         if (SHOWN_STATUSES.includes(error.status)) return showFailure(error.detail || t.unreachable)
 
-        const data = await sendChat(text, language)
+        const data = await sendChat(text, language, signal)
+        if (signal.aborted) return
         if (!data.saarthi_response && data.grounded !== false) throw new Error('Empty response from server')
         showReply({
           text: data.saarthi_response || t.notFound,
@@ -110,20 +117,37 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
         })
       }
     } catch (error) {
+      if (signal.aborted) return
       console.error('Error:', error)
       showFailure((SHOWN_STATUSES.includes(error.status) && error.detail) || t.unreachable)
     } finally {
-      stopWaiting()
+      pendingChats.current.delete(request)
+      if (!signal.aborted) stopWaiting()
     }
   }
 
   useEffect(() => {
-    if (!preFillMessage || sentPreFill.current) return
-    sentPreFill.current = true
-    handleSend(preFillMessage)
-    onPreFillConsumed?.()
+    if (!active || sentPreFill.current === preFillMessage) return
+    if (!preFillMessage) {
+      sentPreFill.current = null
+      return
+    }
+    const timer = setTimeout(() => {
+      sentPreFill.current = preFillMessage
+      handleSend(preFillMessage)
+      onPreFillConsumed?.()
+    }, 0)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [preFillMessage])
+  }, [active, preFillMessage])
+
+  // Hidden chat keeps receiving replies. Abort all requests if the view is removed.
+  useEffect(() => {
+    const requests = pendingChats.current
+    return () => {
+      for (const request of requests) request.abort()
+    }
+  }, [])
 
   useEffect(() => () => {
     const recognition = recognitionRef.current
@@ -133,8 +157,9 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
       recognition.onerror = null
       recognition.abort()
       recognitionRef.current = null
+      setIsRecording(false)
     }
-  }, [])
+  }, [active, language])
 
   const toggleRecording = () => {
     if (!SpeechRecognition) return
@@ -258,7 +283,6 @@ function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsu
                 onClick={toggleRecording}
                 disabled={!SpeechRecognition}
                 aria-label={micLabel}
-                aria-pressed={SpeechRecognition ? isRecording : undefined}
                 title={micLabel}
                 className={cn(
                   'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-50',

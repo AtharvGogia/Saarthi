@@ -94,7 +94,6 @@ export default function SchemeRecommendationCard({ scheme, language, onLearnMore
                     variant="outline"
                     size="sm"
                     onClick={() => speaker.toggle(listenText, language)}
-                    aria-pressed={speaker.speaking}
                     className="min-h-11 rounded-lg"
                 >
                     {speaker.speaking ? <Square className="h-3 w-3" /> : <Volume2 className="h-3 w-3" />}

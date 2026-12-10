@@ -5,7 +5,8 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { getT, INDIAN_STATES, SPEECH_LANGUAGES } from '@/lib/translations'
+import { getT, INDIAN_STATES } from '@/lib/translations'
+import { speak } from '@/lib/speech'
 import SchemeRecommendationCard from './SchemeRecommendationCard'
 import { API_BASE_URL } from '@/lib/api'
 
@@ -46,7 +47,7 @@ function ProgressBar({ step, total }) {
     )
 }
 
-function SchemeRecommender({ language, onLearnMore }) {
+function SchemeRecommender({ active, language, onLearnMore }) {
     const t = getT(language)
     const [step, setStep] = useState(1) // 1=occupation, 2=state, 3=income, 4=details
     const [profile, setProfile] = useState(INITIAL_PROFILE)
@@ -62,35 +63,22 @@ function SchemeRecommender({ language, onLearnMore }) {
     }, [step])
 
     useEffect(() => {
-        if (loading || !('speechSynthesis' in window)) return
+        if (!active || loading) return
 
-        const speech = window.speechSynthesis
-        const langCode = SPEECH_LANGUAGES[language] || SPEECH_LANGUAGES.English
+        const announcement = new AbortController()
         const message = schemes === null
             ? t.steps[STEP_KEYS[step - 1]].title
             : `${t.resultsTitle}. ${schemes.length} ${t.schemesFound}`
 
-        const speak = () => {
-            speech.cancel()
-            const utterance = new SpeechSynthesisUtterance(message)
-            utterance.lang = langCode
-            utterance.rate = 0.95
-            const matchingVoices = speech.getVoices().filter(voice => voice.lang === langCode)
-            const voice = matchingVoices.find(voice => /Google|Natural|Premium/.test(voice.name)) || matchingVoices[0]
-            if (voice) utterance.voice = voice
-            speech.speak(utterance)
-        }
-
         const timer = setTimeout(() => {
-            if (speech.getVoices().length) speak()
-            else speech.addEventListener('voiceschanged', speak, { once: true })
+            speak(message, language, { signal: announcement.signal, interrupt: false }).catch(() => {})
         }, 150)
 
         return () => {
             clearTimeout(timer)
-            speech.removeEventListener('voiceschanged', speak)
+            announcement.abort()
         }
-    }, [step, schemes, loading, language, t])
+    }, [active, step, schemes, loading, language, t])
 
     const handleOccupation = (occ) => {
         setProfile(p => ({ ...p, occupation: occ }))
@@ -257,14 +245,14 @@ function SchemeRecommender({ language, onLearnMore }) {
                                     key={occupation.key}
                                     onClick={() => handleOccupation(occupation.key)}
                                     className={cn(
-                                        'flex flex-col items-center justify-center text-center gap-2 p-4 rounded-xl border-2',
+                                        'flex min-w-0 flex-col items-center justify-center text-center gap-2 p-4 rounded-xl border-2',
                                         'transition-colors duration-150 cursor-pointer text-sm font-medium min-h-[90px]',
                                         occupation.bg,
                                         profile.occupation === occupation.key && 'ring-2 ring-primary ring-offset-2'
                                     )}
                                 >
                                     <occupation.icon className="h-6 w-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                                    <span className="leading-snug text-xs">{t.occupations[occupation.key]}</span>
+                                    <span className="min-w-0 max-w-full text-xs leading-snug [overflow-wrap:anywhere]">{t.occupations[occupation.key]}</span>
                                 </button>
                             ))}
                         </div>
