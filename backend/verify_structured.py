@@ -163,6 +163,12 @@ def citation_error(source_dir, entry):
             return "cited page does not exist"
         if needle in f" {page_text} ":
             return None
+        # PDF text extractors differ in where they put spaces ("schem e", "Aadh aar").
+        # For quotes of a few words, also accept a match that ignores spacing; every
+        # character must still appear in order.
+        if len(normalized_quote.split()) >= 4 and \
+                normalized_quote.replace(" ", "") in page_text.replace(" ", ""):
+            return None
     except (OSError, ValueError, PdfReadError) as error:
         return f"cannot read source: {error}"
     return "quote not found on the cited page"
