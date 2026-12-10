@@ -31,6 +31,8 @@ os.environ.update({
     "RECOMMEND_PER_MINUTE": "30",
     "DAILY_CHAT_LIMIT": "3000",
     "MAX_CONCURRENT_CHATS": "8",
+    "MAX_CONCURRENT_TTS": "3",
+    "DATA_BUCKET": "",
 })
 
 _LOOPBACK = {"127.0.0.1", "::1", "localhost"}

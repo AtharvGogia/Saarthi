@@ -46,6 +46,7 @@ TTS_PER_MINUTE = _int("TTS_PER_MINUTE", 12)
 TTS_PER_HOUR = _int("TTS_PER_HOUR", 120)
 DAILY_CHAT_LIMIT = _int("DAILY_CHAT_LIMIT", 3000)
 MAX_CONCURRENT_CHATS = _int("MAX_CONCURRENT_CHATS", 8)
+MAX_CONCURRENT_TTS = _int("MAX_CONCURRENT_TTS", 3)
 PROXY_MODE = os.getenv("PROXY_MODE") or ("cloudflare" if os.getenv("TRUST_PROXY_HEADERS") == "1" else "none")
 # Entries Google's infrastructure adds after the client IP (counted from the right).
 PROXY_TRAILING_HOPS = _int("PROXY_TRAILING_HOPS", 0)
@@ -125,6 +126,7 @@ _daily_chats = DailyCounter(DAILY_CHAT_LIMIT)
 _tts_minute = SlidingWindowLimiter(TTS_PER_MINUTE, 60)
 _tts_hour = SlidingWindowLimiter(TTS_PER_HOUR, 3600)
 chat_slots = threading.BoundedSemaphore(MAX_CONCURRENT_CHATS)
+tts_slots = threading.BoundedSemaphore(MAX_CONCURRENT_TTS)
 
 
 async def chat_guard(request: Request) -> None:
@@ -164,6 +166,15 @@ def acquire_chat_slot() -> bool:
 
 def release_chat_slot() -> None:
     chat_slots.release()
+
+
+def acquire_tts_slot() -> bool:
+    """Non-blocking: False when MAX_CONCURRENT_TTS syntheses are already running."""
+    return tts_slots.acquire(blocking=False)
+
+
+def release_tts_slot() -> None:
+    tts_slots.release()
 
 
 class BodySizeLimitMiddleware(BaseHTTPMiddleware):

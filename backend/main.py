@@ -5,7 +5,7 @@ from collections import OrderedDict
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Form, HTTPException
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
@@ -18,8 +18,9 @@ from rag_engine import rag_engine  # noqa: E402  (needs the .env values loaded f
 from scheme_recommender import recommend_schemes  # noqa: E402
 import tts  # noqa: E402
 from security import (  # noqa: E402
-    BUSY_MESSAGE, BodySizeLimitMiddleware, acquire_chat_slot, chat_guard, check_language,
-    check_message, clean_session_id, recommend_guard, release_chat_slot, tts_guard,
+    BUSY_MESSAGE, BodySizeLimitMiddleware, acquire_chat_slot, acquire_tts_slot, chat_guard,
+    check_language, check_message, clean_session_id, client_ip, recommend_guard,
+    release_chat_slot, release_tts_slot, tts_guard,
 )
 
 
@@ -129,18 +130,24 @@ class TTSRequest(BaseModel):
 
 
 @app.post("/tts", dependencies=[Depends(tts_guard)])
-async def text_to_speech(req: TTSRequest):
+async def text_to_speech(req: TTSRequest, request: Request):
     """MP3 of a short text, for browsers without a voice for the language."""
-    text = " ".join((req.text or "").split())
+    text = tts.normalize_text(req.text)
     if not text:
         raise HTTPException(status_code=400, detail="Nothing to read.")
-    if len(text) > tts.MAX_TTS_CHARS:
+    if len(text) > tts.MAX_TTS_CHARS or len(text.encode("utf-8")) > tts.MAX_TTS_BYTES:
         raise HTTPException(status_code=413, detail="Text is too long to read in one go.")
+    if not acquire_tts_slot():
+        raise HTTPException(status_code=503, detail=BUSY_MESSAGE)
     try:
-        audio = await run_in_threadpool(tts.synthesize, text, check_language(req.language))
+        audio = await run_in_threadpool(
+            tts.synthesize, text, check_language(req.language), client_ip(request),
+        )
     except tts.TTSUnavailable as e:
         print(f"TTS unavailable: {e}")
         raise HTTPException(status_code=503, detail="Reading aloud is not available right now.")
+    finally:
+        release_tts_slot()
     return Response(content=audio, media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
