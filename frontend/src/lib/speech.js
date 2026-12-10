@@ -7,29 +7,38 @@ import { SPEECH_LANGUAGES } from '@/lib/translations'
 
 const BROWSER_CHUNK = 180 // Chrome stops long utterances after ~15 seconds
 const SERVER_CHUNK = 1200 // the backend accepts up to 1500 characters per request
+const READ_ERROR = 'Reading aloud is not available right now.'
+// A 10 ms silent PCM WAV with an audio track, used to start playback during the click.
+const SILENT_AUDIO = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='
 
 let generation = 0 // bumped on every new speak/stop; older playbacks end themselves
-let currentAudio = null
+let sharedAudio = null
 let currentAbort = null
 
 const normalize = (lang) => (lang || '').replace('_', '-').toLowerCase()
 
-function loadVoices() {
+function loadVoices(signal) {
   const speech = window.speechSynthesis
   const voices = speech.getVoices()
   if (voices.length) return Promise.resolve(voices)
   return new Promise((resolve) => {
-    const done = () => resolve(speech.getVoices())
-    speech.addEventListener('voiceschanged', done, { once: true })
-    setTimeout(done, 1000)
+    const finish = () => {
+      clearTimeout(timeout)
+      speech.removeEventListener('voiceschanged', finish)
+      signal.removeEventListener('abort', finish)
+      resolve(signal.aborted ? [] : speech.getVoices())
+    }
+    const timeout = setTimeout(finish, 1000)
+    speech.addEventListener('voiceschanged', finish)
+    signal.addEventListener('abort', finish)
   })
 }
 
-async function findBrowserVoice(langCode) {
+async function findBrowserVoice(langCode, signal) {
   if (!('speechSynthesis' in window)) return null
   const want = normalize(langCode)
   const base = want.split('-')[0]
-  const voices = await loadVoices()
+  const voices = await loadVoices(signal)
   const exact = voices.filter((v) => normalize(v.lang) === want)
   // Any regional English voice reads English fine; other languages need their own voice.
   const usable = exact.length ? exact : base === 'en' ? voices.filter((v) => normalize(v.lang).startsWith('en')) : []
@@ -65,22 +74,38 @@ export function splitText(text, max) {
   return chunks.filter(Boolean)
 }
 
-function speakWithBrowser(chunks, voice, myGeneration) {
+async function speakWithBrowser(chunks, voice, abort) {
   const speech = window.speechSynthesis
-  return new Promise((resolve, reject) => {
-    let index = 0
-    const next = () => {
-      if (myGeneration !== generation || index >= chunks.length) return resolve()
-      const utterance = new SpeechSynthesisUtterance(chunks[index++])
+  const { signal } = abort
+  for (const chunk of chunks) {
+    if (signal.aborted) return
+    await new Promise((resolve, reject) => {
+      const utterance = new SpeechSynthesisUtterance(chunk)
       utterance.voice = voice
       utterance.lang = voice.lang
       utterance.rate = 0.95
-      utterance.onend = next
-      utterance.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? resolve() : reject(new Error(e.error)))
-      speech.speak(utterance)
-    }
-    next()
-  })
+      // The abort listener also keeps the utterance alive until playback settles.
+      const finish = (error) => {
+        signal.removeEventListener('abort', stop)
+        utterance.onend = null
+        utterance.onerror = null
+        if (error) reject(error)
+        else resolve()
+      }
+      const stop = () => finish()
+      utterance.onend = stop
+      utterance.onerror = ({ error }) => {
+        if (error === 'interrupted' || error === 'canceled') abort.abort()
+        else finish(new Error(READ_ERROR))
+      }
+      signal.addEventListener('abort', stop)
+      try {
+        speech.speak(utterance)
+      } catch (error) {
+        finish(error)
+      }
+    })
+  }
 }
 
 async function fetchAudio(text, language, signal) {
@@ -90,56 +115,74 @@ async function fetchAudio(text, language, signal) {
     body: JSON.stringify({ text, language }),
     signal,
   })
-  if (!response.ok) {
-    const data = await response.json().catch(() => null)
-    throw new Error(typeof data?.detail === 'string' ? data.detail : 'Reading aloud is not available right now.')
-  }
-  return URL.createObjectURL(await response.blob())
+  if (!response.ok) throw new Error(READ_ERROR)
+  return response.blob()
 }
 
-function play(url, myGeneration) {
+function unlockAudio(myGeneration) {
+  const audio = sharedAudio ??= new Audio()
+  audio.src = SILENT_AUDIO
+  // Call play while the Listen click still grants playback permission on Safari.
+  audio.play().then(() => {
+    if (myGeneration === generation && audio.src === SILENT_AUDIO) audio.pause()
+  }).catch(() => {}) // A failed unlock is surfaced if the real audio also fails.
+  return audio
+}
+
+function play(audio, url, signal) {
   return new Promise((resolve, reject) => {
-    if (myGeneration !== generation) return resolve()
-    const audio = new Audio(url)
-    currentAudio = audio
-    audio.onended = () => resolve()
-    audio.onpause = () => resolve() // stopSpeaking() pauses it
-    audio.onerror = () => reject(new Error('Could not play the audio.'))
-    audio.play().catch(reject)
+    const finish = (error) => {
+      signal.removeEventListener('abort', stop)
+      audio.onended = null
+      audio.onpause = null
+      audio.onerror = null
+      if (error) reject(error)
+      else resolve()
+    }
+    const stop = () => finish()
+    audio.src = url
+    audio.onended = stop
+    audio.onpause = () => {
+      if (audio.paused && !audio.ended) stopSpeaking()
+    }
+    audio.onerror = () => finish(new Error(READ_ERROR))
+    signal.addEventListener('abort', stop)
+    audio.play().catch((error) => {
+      // The shared element may already belong to a newer reading.
+      if (!signal.aborted) finish(error)
+    })
   })
 }
 
-async function speakWithServer(chunks, language, myGeneration) {
-  const abort = new AbortController()
-  currentAbort = abort
-  const urls = []
-  try {
-    let pending = fetchAudio(chunks[0], language, abort.signal)
-    for (let i = 0; i < chunks.length; i++) {
-      const url = await pending
-      urls.push(url)
-      // Fetch the next piece while this one plays.
-      pending = i + 1 < chunks.length ? fetchAudio(chunks[i + 1], language, abort.signal) : null
-      pending?.catch(() => {}) // surfaced when awaited
-      await play(url, myGeneration)
-      if (myGeneration !== generation) break
+async function speakWithServer(chunks, language, audio, signal) {
+  let pending = fetchAudio(chunks[0], language, signal)
+  for (let i = 0; i < chunks.length; i++) {
+    const blob = await pending
+    if (signal.aborted) return
+    // Fetch the next piece while this one plays. Only active audio gets an object URL.
+    pending = i + 1 < chunks.length ? fetchAudio(chunks[i + 1], language, signal) : null
+    pending?.catch(() => {}) // surfaced when awaited
+    const url = URL.createObjectURL(blob)
+    try {
+      await play(audio, url, signal)
+    } finally {
+      if (audio.src === url) {
+        audio.pause()
+        audio.removeAttribute('src')
+        audio.load()
+      }
+      URL.revokeObjectURL(url)
     }
-  } catch (e) {
-    if (e.name !== 'AbortError' && myGeneration === generation) throw e
-  } finally {
-    urls.forEach((u) => URL.revokeObjectURL(u))
+    if (signal.aborted) return
   }
 }
 
 export function stopSpeaking() {
   generation++
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   currentAbort?.abort()
   currentAbort = null
-  if (currentAudio) {
-    currentAudio.pause()
-    currentAudio = null
-  }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+  sharedAudio?.pause()
 }
 
 // Resolves when reading finishes or is stopped; rejects with a user-facing message.
@@ -148,37 +191,48 @@ export async function speak(text, language) {
   const myGeneration = generation
   const clean = speakable(text)
   if (!clean) return
+  const abort = new AbortController()
+  currentAbort = abort
   const langCode = SPEECH_LANGUAGES[language] || SPEECH_LANGUAGES.English
-  const voice = await findBrowserVoice(langCode)
-  if (myGeneration !== generation) return
-  if (voice) return speakWithBrowser(splitText(clean, BROWSER_CHUNK), voice, myGeneration)
-  return speakWithServer(splitText(clean, SERVER_CHUNK), language, myGeneration)
+  try {
+    const audio = unlockAudio(myGeneration)
+    const voice = await findBrowserVoice(langCode, abort.signal)
+    if (myGeneration !== generation) return
+    if (voice) await speakWithBrowser(splitText(clean, BROWSER_CHUNK), voice, abort)
+    else await speakWithServer(splitText(clean, SERVER_CHUNK), language, audio, abort.signal)
+  } catch {
+    if (myGeneration === generation) throw new Error(READ_ERROR)
+  } finally {
+    abort.abort()
+    if (currentAbort === abort) currentAbort = null
+  }
 }
 
 // Listen/Stop button state for one piece of text.
 export function useSpeaker() {
   const [speaking, setSpeaking] = useState(false)
   const [error, setError] = useState(null)
-  const speakingRef = useRef(false)
+  const speakingGeneration = useRef(null)
 
   useEffect(() => () => {
-    if (speakingRef.current) stopSpeaking() // card removed while it was reading
+    if (speakingGeneration.current === generation) stopSpeaking()
   }, [])
 
   const toggle = useCallback(async (text, language) => {
-    if (speakingRef.current) {
-      stopSpeaking()
+    if (speakingGeneration.current !== null) {
+      if (speakingGeneration.current === generation) stopSpeaking()
       return
     }
     setError(null)
-    speakingRef.current = true
     setSpeaking(true)
+    const playback = speak(text, language)
+    speakingGeneration.current = generation
     try {
-      await speak(text, language)
-    } catch (e) {
-      setError(e.message || 'Reading aloud is not available right now.')
+      await playback
+    } catch {
+      setError(READ_ERROR)
     } finally {
-      speakingRef.current = false
+      speakingGeneration.current = null
       setSpeaking(false)
     }
   }, [])
