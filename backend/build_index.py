@@ -142,6 +142,18 @@ def _save_cache(cache: dict[str, np.ndarray]) -> None:
     np.savez_compressed(_cache_path(), keys=np.array(keys), vectors=np.stack([cache[k] for k in keys]))
 
 
+def load_saved() -> FAISS:
+    """Load the saved index without checking the documents (used when serving from a
+    published data snapshot, which ships the index but not the source documents)."""
+    out = index_dir()
+    meta_path = out / "meta.json"
+    if not meta_path.exists():
+        raise RuntimeError(f"No saved index at {out}. Build it with `python backend/build_index.py`.")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    print(f"Loaded saved index ({meta['chunks']} chunks, {meta['model']}, built {meta.get('built_at')}).")
+    return FAISS.load_local(str(out), make_embeddings(), allow_dangerous_deserialization=True)
+
+
 def build(force: bool = False, verbose: bool = True) -> FAISS:
     """Return an up-to-date index, rebuilding (incrementally) only when needed."""
     log = print if verbose else (lambda *a, **k: None)

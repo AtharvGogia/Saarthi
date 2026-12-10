@@ -23,7 +23,7 @@ os.environ.update({
     "EMBED_API_KEY": "",
     "EMBED_PROVIDER": "openrouter",
     "ALLOWED_ORIGINS": "*",
-    "TRUST_PROXY_HEADERS": "0",
+    "PROXY_MODE": "none",
     "MAX_MESSAGE_CHARS": "1000",
     "MAX_BODY_BYTES": "32000",
     "CHAT_PER_MINUTE": "8",

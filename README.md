@@ -86,13 +86,17 @@ Abuse protection. Chat calls paid models, so it is rate limited. Limits are kept
 | `DAILY_CHAT_LIMIT` | Chat answers per day for the whole server, a ceiling on model spend | `3000` |
 | `MAX_CONCURRENT_CHATS` | Model calls running at once | `8` |
 | `MAX_MESSAGE_CHARS` / `MAX_BODY_BYTES` | Input size limits | `1000` / `32000` |
-| `TRUST_PROXY_HEADERS` | `1` to take the client IP from `CF-Connecting-IP` / `X-Forwarded-For`. Only behind Cloudflare or a load balancer | `0` |
+| `PROXY_MODE` | Where the client IP comes from: `none` (socket address), `cloudrun` (the entry Google appends to `X-Forwarded-For`; client-supplied entries are ignored) or `cloudflare` (`CF-Connecting-IP`, only when the origin is reachable through Cloudflare alone) | `none` |
 
 `frontend/.env`
 
 | Variable | Purpose | Default |
 |---|---|---|
 | `VITE_API_BASE_URL` | Backend URL | `http://localhost:8000` |
+
+## Deployment
+
+Live at https://saarthi.atharvgogia.in: the frontend and an `/api` proxy on a Cloudflare Worker, the backend on Google Cloud Run (Mumbai), and a weekly refresh job started by a second Worker. See [deploy/README.md](deploy/README.md) for the setup, costs and common tasks.
 
 ## Keeping the data current
 

@@ -1,0 +1,22 @@
+# Container dependencies (API service and refresh job). No torch: embeddings come
+# from the API; sentence-transformers is only for EMBED_PROVIDER=local.
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+pydantic
+langchain-core
+langchain-community
+langchain-text-splitters
+faiss-cpu
+numpy
+openai
+pypdf
+requests
+pyyaml
+beautifulsoup4
+truststore
+google-cloud-storage
+google-auth
+certifi
+cryptography

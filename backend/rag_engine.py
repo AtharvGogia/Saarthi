@@ -9,10 +9,11 @@ Per question:
    asked to answer from its own memory.
 """
 import json
+import os
 import re
 from pathlib import Path
 
-from build_index import ROOT, _doc_urls, build
+from build_index import ROOT, _doc_urls, build, load_saved
 from llm import clean_output, make_answer_llm, make_llm
 
 STRUCTURED_DIR = ROOT / "data" / "structured"
@@ -127,6 +128,11 @@ class RagEngine:
 
     # -- startup ---------------------------------------------------------------
     def load_documents(self) -> bool:
+        """INDEX_LOAD_ONLY=1 (production): load the shipped index and fail fast if it is
+        missing. Otherwise build or refresh it from data/schemes first."""
+        if os.getenv("INDEX_LOAD_ONLY") == "1":
+            self.vector_db = load_saved()
+            return True
         try:
             self.vector_db = build(verbose=True)
             return True

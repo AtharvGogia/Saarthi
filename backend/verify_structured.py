@@ -168,6 +168,33 @@ def citation_error(source_dir, entry):
     return "quote not found on the cited page"
 
 
+def verify_record(record, record_id=None, sources_dir=None):
+    """Verify one structured record dict and return a list of error strings."""
+    errors = []
+    if not isinstance(record, dict):
+        return ["record must be a JSON object"]
+    expected_id = record_id or record.get("id")
+    if not isinstance(expected_id, str) or not expected_id:
+        return ["missing or invalid record id"]
+    if record_id is not None and record.get("id") != record_id:
+        errors.append(f"record ID {record.get('id')!r} must match {record_id!r}")
+    source_dir = Path(sources_dir or SOURCES) / SOURCE_FOLDERS.get(expected_id, expected_id)
+    try:
+        for rule, error in eligibility_errors(record["eligibility"]):
+            errors.append(f"{expected_id}.eligibility.{rule}: {error}")
+        for field, entry in cited_entries(record):
+            if error := citation_error(source_dir, entry):
+                details = entry if isinstance(entry, dict) else {}
+                errors.append(
+                    f"{expected_id}.{field} "
+                    f"({details.get('doc')!r}, page {details.get('page')!r}): {error} "
+                    f"[quote={details.get('quote')!r}]"
+                )
+    except (OSError, KeyError, AttributeError, TypeError, ValueError) as error:
+        errors.append(f"{expected_id}: {error}")
+    return errors
+
+
 def main():
     records = sorted(STRUCTURED.glob("*.json"))
     if not records:

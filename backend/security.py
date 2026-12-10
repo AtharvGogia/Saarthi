@@ -6,12 +6,19 @@ Chat calls paid models, so every chat request goes through `chat_guard`:
 - a cap on concurrent model calls (protects upstream rate limits).
 Messages are length-capped and oversized request bodies are rejected.
 
-State is in memory, so limits apply per server instance. Behind Cloudflare or a
-load balancer set TRUST_PROXY_HEADERS=1 so the real client IP is used.
+State is in memory, so limits apply per server instance. Set PROXY_MODE so the real
+client IP is used: "cloudrun" (Google's front end appends the client IP to
+X-Forwarded-For; earlier entries are client-supplied and ignored), "cloudflare"
+(CF-Connecting-IP; only when the origin can be reached through Cloudflare alone),
+"proxy" (the frontend's Cloudflare proxy: X-Client-IP, trusted only when
+X-Proxy-Secret matches PROXY_SECRET), or "none" (the socket address; the default).
+With PROXY_SECRET set, requests without the matching secret are refused, so the
+backend can only be used through the proxy.
 Also set a monthly spend limit on the OpenRouter key itself (openrouter.ai, Keys).
 """
 from __future__ import annotations
 
+import hmac
 import os
 import threading
 import time
@@ -37,21 +44,37 @@ CHAT_PER_HOUR = _int("CHAT_PER_HOUR", 60)
 RECOMMEND_PER_MINUTE = _int("RECOMMEND_PER_MINUTE", 30)
 DAILY_CHAT_LIMIT = _int("DAILY_CHAT_LIMIT", 3000)
 MAX_CONCURRENT_CHATS = _int("MAX_CONCURRENT_CHATS", 8)
-TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "0") == "1"
+PROXY_MODE = os.getenv("PROXY_MODE") or ("cloudflare" if os.getenv("TRUST_PROXY_HEADERS") == "1" else "none")
+# Entries Google's infrastructure adds after the client IP (counted from the right).
+PROXY_TRAILING_HOPS = _int("PROXY_TRAILING_HOPS", 0)
+LOG_CLIENT_IP = os.getenv("LOG_CLIENT_IP") == "1"  # temporary diagnostics when setting up a proxy
+PROXY_SECRET = os.getenv("PROXY_SECRET", "")
+OPEN_PATHS = {"/", "/health"}  # reachable without the proxy secret (health checks)
 
 BUSY_MESSAGE = "Saarthi is very busy right now. Please try again in a little while."
 SLOW_DOWN_MESSAGE = "You are sending messages too quickly. Please wait a minute and try again."
 
 
 def client_ip(request: Request) -> str:
-    if TRUST_PROXY_HEADERS:
-        for header in ("cf-connecting-ip", "x-real-ip"):
-            if request.headers.get(header):
-                return request.headers[header].strip()
-        forwarded = request.headers.get("x-forwarded-for")
-        if forwarded:
-            return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    ip = None
+    if PROXY_MODE == "cloudrun":
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        if len(hops) > PROXY_TRAILING_HOPS:
+            ip = hops[-1 - PROXY_TRAILING_HOPS]
+    elif PROXY_MODE == "proxy":
+        if has_proxy_secret(request):
+            ip = (request.headers.get("x-client-ip") or "").strip() or None
+    elif PROXY_MODE == "cloudflare":
+        ip = (request.headers.get("cf-connecting-ip") or "").strip() or None
+    ip = ip or (request.client.host if request.client else "unknown")
+    if LOG_CLIENT_IP:
+        print(f"client_ip={ip} xff={request.headers.get('x-forwarded-for')!r} peer={request.client.host if request.client else None}")
+    return ip
+
+
+def has_proxy_secret(request: Request) -> bool:
+    return bool(PROXY_SECRET) and hmac.compare_digest(
+        request.headers.get("x-proxy-secret", "").encode(), PROXY_SECRET.encode())
 
 
 class SlidingWindowLimiter:
@@ -134,9 +157,12 @@ def release_chat_slot() -> None:
 
 
 class BodySizeLimitMiddleware(BaseHTTPMiddleware):
-    """Reject write requests without a Content-Length or with a body larger than MAX_BODY_BYTES."""
+    """Refuse requests that bypass the proxy (when PROXY_SECRET is set), write requests
+    without a Content-Length, and bodies larger than MAX_BODY_BYTES."""
 
     async def dispatch(self, request: Request, call_next):
+        if PROXY_SECRET and request.method != "OPTIONS" and request.url.path not in OPEN_PATHS                 and not has_proxy_secret(request):
+            return JSONResponse({"detail": "Forbidden."}, status_code=403)
         length = request.headers.get("content-length")
         if request.method in ("POST", "PUT", "PATCH"):
             # Bodies without a declared length (chunked uploads) could bypass the limit.

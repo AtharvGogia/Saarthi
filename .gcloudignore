@@ -1,0 +1,5 @@
+# Not used for the image (built locally with Docker), kept so gcloud never uploads secrets.
+.git
+backend/.env
+node_modules/
+frontend/node_modules/

@@ -130,14 +130,28 @@ def test_clean_session_id(given, expected):
     assert security.clean_session_id(given) == expected
 
 
-def test_client_ip_ignores_forwarded_headers_unless_trusted(monkeypatch):
+def test_client_ip_depends_on_proxy_mode(monkeypatch):
+    # The client forged "6.6.6.6"; the proxy appended the real address 9.9.9.9.
     request = SimpleNamespace(
-        headers={"x-forwarded-for": "9.9.9.9, 10.0.0.1"}, client=SimpleNamespace(host="1.2.3.4"),
+        headers={"x-forwarded-for": "6.6.6.6, 9.9.9.9", "cf-connecting-ip": "7.7.7.7"},
+        client=SimpleNamespace(host="1.2.3.4"),
     )
-    monkeypatch.setattr(security, "TRUST_PROXY_HEADERS", False)
+    monkeypatch.setattr(security, "PROXY_TRAILING_HOPS", 0)
+    monkeypatch.setattr(security, "PROXY_MODE", "none")
     assert security.client_ip(request) == "1.2.3.4"
-    monkeypatch.setattr(security, "TRUST_PROXY_HEADERS", True)
+    monkeypatch.setattr(security, "PROXY_MODE", "cloudrun")
     assert security.client_ip(request) == "9.9.9.9"
+    monkeypatch.setattr(security, "PROXY_TRAILING_HOPS", 1)
+    assert security.client_ip(request) == "6.6.6.6"
+    monkeypatch.setattr(security, "PROXY_MODE", "cloudflare")
+    assert security.client_ip(request) == "7.7.7.7"
+
+
+def test_client_ip_cloudrun_without_header_uses_peer(monkeypatch):
+    request = SimpleNamespace(headers={}, client=SimpleNamespace(host="1.2.3.4"))
+    monkeypatch.setattr(security, "PROXY_MODE", "cloudrun")
+    monkeypatch.setattr(security, "PROXY_TRAILING_HOPS", 0)
+    assert security.client_ip(request) == "1.2.3.4"
 
 
 # -- through the app -----------------------------------------------------------
@@ -228,3 +242,23 @@ def test_recommend_is_rate_limited(client):
     for _ in range(security.RECOMMEND_PER_MINUTE):
         assert client.post("/recommend", json=FARMER).status_code == 200
     assert client.post("/recommend", json=FARMER).status_code == 429
+
+
+def test_proxy_mode_trusts_client_ip_only_with_secret(monkeypatch):
+    monkeypatch.setattr(security, "PROXY_MODE", "proxy")
+    monkeypatch.setattr(security, "PROXY_SECRET", "s3cret")
+    peer = SimpleNamespace(host="10.0.0.9")
+    good = SimpleNamespace(headers={"x-proxy-secret": "s3cret", "x-client-ip": "9.9.9.9"}, client=peer)
+    forged = SimpleNamespace(headers={"x-proxy-secret": "wrong", "x-client-ip": "9.9.9.9"}, client=peer)
+    assert security.client_ip(good) == "9.9.9.9"
+    assert security.client_ip(forged) == "10.0.0.9"
+
+
+def test_proxy_secret_blocks_direct_requests(client, monkeypatch):
+    monkeypatch.setattr(security, "PROXY_SECRET", "s3cret")
+    assert client.get("/health").status_code == 200
+    assert client.post("/recommend", json={}).status_code == 403
+    assert client.post("/chat", data={"message": "hi"}).status_code == 403
+    ok = client.post("/recommend", json={"occupation": "farmer", "language": "English"},
+                     headers={"X-Proxy-Secret": "s3cret"})
+    assert ok.status_code != 403

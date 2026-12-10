@@ -28,8 +28,10 @@ import hashlib
 import io
 import json
 import logging
+import re
 import shutil
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,15 +41,18 @@ import yaml
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-try:
-    # Several .gov.in servers send incomplete certificate chains. The OS trust
-    # store (which fetches missing intermediates) accepts them where certifi
-    # does not.
-    import truststore
+# Several .gov.in servers send incomplete certificate chains (the intermediate
+# certificate is missing). Windows' trust store fetches missing intermediates by
+# itself, so truststore is used there. Elsewhere (the Linux refresh job) the
+# missing intermediates are fetched from the certificate's AIA address and added
+# to the CA bundle; they still have to chain to a trusted root.
+if sys.platform == "win32":
+    try:
+        import truststore
 
-    truststore.inject_into_ssl()
-except ImportError:  # pragma: no cover
-    pass
+        truststore.inject_into_ssl()
+    except ImportError:  # pragma: no cover
+        pass
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
@@ -61,6 +66,7 @@ USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SaarthiSourceSync/0.1"
 TIMEOUT = 60
 RETRIES = 2
 SCANNED_CHARS_PER_PAGE = 100  # below this average, a PDF is probably image-only
+VOLATILE_LINE = re.compile(r"^(visitors?( counter| count)?|page views?|hits)\s*[:：]?\s*[\d,]+$", re.IGNORECASE)
 MIN_HTML_CHARS = 500  # less than this means a JavaScript shell or an error page
 
 
@@ -86,6 +92,87 @@ def iter_docs(manifest: dict, only: set[str] | None):
             yield scheme, doc
 
 
+_ca_lock = threading.Lock()
+_ca_bundle: Path | None = None
+_aia_tried: set[str] = set()
+
+
+def _issuer_certs(der: bytes, depth: int = 3) -> list[bytes]:
+    """Follow AIA "CA Issuers" links from a certificate up to a self-signed root."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from cryptography.x509.oid import AuthorityInformationAccessOID
+
+    from cryptography.hazmat.primitives.serialization import pkcs7
+
+    def parse(body: bytes) -> list:
+        for loader in (lambda b: [x509.load_der_x509_certificate(b)],
+                       lambda b: [x509.load_pem_x509_certificate(b)],
+                       pkcs7.load_der_pkcs7_certificates,
+                       pkcs7.load_pem_pkcs7_certificates):
+            try:
+                return loader(body)
+            except ValueError:
+                continue
+        return []
+
+    out = []
+    cert = x509.load_der_x509_certificate(der)
+    for _ in range(depth):
+        if cert.issuer == cert.subject:
+            break
+        try:
+            aia = cert.extensions.get_extension_for_class(x509.AuthorityInformationAccess).value
+            urls = [d.access_location.value for d in aia if d.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+            body = requests.get(urls[0], timeout=TIMEOUT, headers={"User-Agent": USER_AGENT}).content
+        except (x509.ExtensionNotFound, IndexError, requests.RequestException):
+            break
+        # The issuer, but never a self-signed root: only roots already in the bundle are trusted.
+        issuers = [c for c in parse(body) if c.subject == cert.issuer and c.issuer != c.subject]
+        if not issuers:
+            break
+        cert = issuers[0]
+        out.append(cert.public_bytes(Encoding.PEM))
+    return out
+
+
+def _add_missing_intermediates(url: str) -> bool:
+    """Fetch the intermediates a server failed to send and add them to the CA bundle."""
+    import socket
+    import ssl
+    import tempfile
+    from urllib.parse import urlparse
+
+    import certifi
+
+    global _ca_bundle
+    host = urlparse(url).hostname or ""
+    with _ca_lock:
+        if host in _aia_tried:
+            return _ca_bundle is not None
+        _aia_tried.add(host)
+        try:
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE  # only to read the leaf certificate
+            with socket.create_connection((host, urlparse(url).port or 443), timeout=TIMEOUT) as sock:
+                with ctx.wrap_socket(sock, server_hostname=host) as tls:
+                    leaf = tls.getpeercert(binary_form=True)
+            pems = _issuer_certs(leaf)
+        except Exception as exc:  # noqa: BLE001
+            logging.warning("Could not fetch intermediates for %s: %s", host, exc)
+            return _ca_bundle is not None
+        if not pems:
+            return _ca_bundle is not None
+        if _ca_bundle is None:
+            _ca_bundle = Path(tempfile.gettempdir()) / "saarthi-ca-bundle.pem"
+            _ca_bundle.write_bytes(Path(certifi.where()).read_bytes())
+        with _ca_bundle.open("ab") as f:
+            for pem in pems:
+                f.write(b"\n" + pem)
+        return True
+
+
 def fetch(url: str, prev: dict | None, force: bool) -> requests.Response:
     headers = {"User-Agent": USER_AGENT}
     if prev and not force:
@@ -96,10 +183,16 @@ def fetch(url: str, prev: dict | None, force: bool) -> requests.Response:
     last_exc: Exception | None = None
     for attempt in range(RETRIES + 1):
         try:
-            resp = requests.get(url, headers=headers, timeout=TIMEOUT)
+            resp = requests.get(url, headers=headers, timeout=TIMEOUT, verify=str(_ca_bundle) if _ca_bundle else True)
             if resp.status_code in (200, 304):
                 return resp
             raise SyncError(f"HTTP {resp.status_code}")
+        except requests.exceptions.SSLError as exc:
+            last_exc = exc
+            if sys.platform != "win32" and "CERTIFICATE_VERIFY_FAILED" in str(exc)                     and _add_missing_intermediates(url):
+                continue  # retry straight away with the completed chain
+            if attempt < RETRIES:
+                time.sleep(2 * (attempt + 1))
         except (requests.RequestException, SyncError) as exc:
             last_exc = exc
             if attempt < RETRIES:
@@ -169,7 +262,8 @@ def html_to_text(body: bytes, selector: str | None) -> tuple[str, str]:
             - 3 * sum(len(a.get_text(" ", strip=True)) for a in n.find_all("a")),
         )
     lines = [ln.strip() for ln in node.get_text("\n").splitlines()]
-    text = "\n".join(ln for ln in lines if ln)
+    # Drop counters that change on every visit, so an unchanged page stays unchanged.
+    text = "\n".join(ln for ln in lines if ln and not VOLATILE_LINE.match(ln))
     if len(text) < MIN_HTML_CHARS:
         raise SyncError(f"only {len(text)} chars of text (JavaScript-rendered page?)")
     return title, text
