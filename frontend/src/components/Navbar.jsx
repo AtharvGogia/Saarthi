@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import BrandMark from './BrandMark'
 import { ArrowRight, Target } from 'lucide-react'
 
 export default function Navbar({ onStart, onFindSchemes }) {
@@ -27,21 +27,13 @@ export default function Navbar({ onStart, onFindSchemes }) {
     >
       <div className="max-w-7xl mx-auto flex h-full items-center justify-between gap-2 px-4 sm:px-6">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary shadow-sm shadow-primary/20">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" strokeWidth="2" strokeLinejoin="round" fill="rgba(255,255,255,0.15)" />
-              <path d="M12 7v10M7 9.5l5 2.5 5-2.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
+          <BrandMark />
           <span className="font-bold text-lg tracking-tight truncate">
             Saarthi
           </span>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <Badge variant="secondary" className="hidden md:flex">
-            Scheme guide for citizens
-          </Badge>
           {onFindSchemes && (
             <Button
               variant="ghost"
@@ -54,7 +46,7 @@ export default function Navbar({ onStart, onFindSchemes }) {
             </Button>
           )}
           <Button size="sm" onClick={onStart}>
-            Get Started <ArrowRight className="h-3.5 w-3.5" />
+            Ask Saarthi <ArrowRight className="h-3.5 w-3.5" />
           </Button>
         </div>
       </div>

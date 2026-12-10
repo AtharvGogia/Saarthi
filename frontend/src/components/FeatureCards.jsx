@@ -1,15 +1,6 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { FileText, MessageSquare, Mic, Target } from 'lucide-react'
-
-const CATEGORY_COLORS = {
-  Chat: '#185FA5',
-  'Scheme Finder': '#1D9E75',
-  'Verified Sources': '#E8601C',
-  'Voice Input': '#7F77DD',
-}
 
 const features = [
   {
@@ -17,28 +8,28 @@ const features = [
     title: 'Ask in Your Language',
     description:
       'Ask any question about a government scheme in Hindi, Tamil, Telugu, Marathi and six more languages. Saarthi answers in simple, everyday words.',
-    badge: 'Chat',
+    color: '#185FA5',
   },
   {
     icon: Target,
     title: 'Find My Schemes',
     description:
       'Answer four quick questions about your work, income, land and age. Saarthi lists the schemes you are likely eligible for and how to apply.',
-    badge: 'Scheme Finder',
+    color: '#1D9E75',
   },
   {
     icon: FileText,
     title: 'Official Sources',
     description:
       'Answers come from official scheme guidelines, FAQs and government notices, and show which document they came from.',
-    badge: 'Verified Sources',
+    color: '#E8601C',
   },
   {
     icon: Mic,
     title: 'Speak and Listen',
     description:
-      'Speak your question instead of typing, and have answers read aloud — useful for anyone who finds reading difficult.',
-    badge: 'Voice Input',
+      'Speak your question in supported browsers and have answers read aloud.',
+    color: '#7F77DD',
   },
 ]
 
@@ -107,9 +98,6 @@ export default function FeatureCards() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-24 relative z-10">
         <div className="text-center mb-12 sm:mb-14">
-          <Badge variant="secondary" className="mb-4 bg-white/60 backdrop-blur-sm border border-border/40">
-            Features
-          </Badge>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-3">
             Everything a citizen needs
           </h2>
@@ -125,59 +113,37 @@ export default function FeatureCards() {
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
         >
-          {features.map((feature) => {
-            const borderColor = CATEGORY_COLORS[feature.badge] || '#185FA5'
-            return (
-              <motion.div
-                key={feature.title}
-                variants={cardVariants}
-                whileHover={{
-                  y: -6,
-                  boxShadow: '0 12px 40px rgba(0,0,0,0.08)',
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              variants={cardVariants}
+            >
+              <Card
+                className="h-full border-border/60"
+                style={{
+                  background: 'rgba(255,255,255,0.75)',
+                  backdropFilter: 'blur(12px)',
+                  WebkitBackdropFilter: 'blur(12px)',
                 }}
-                transition={{ type: 'spring', stiffness: 180, damping: 20 }}
               >
-                <Card
-                  className="h-full group cursor-default"
-                  style={{
-                    background: 'rgba(255,255,255,0.75)',
-                    backdropFilter: 'blur(12px)',
-                    WebkitBackdropFilter: 'blur(12px)',
-                    border: 'none',
-                    borderLeft: `3px solid ${borderColor}`,
-                    borderRadius: '12px',
-                  }}
-                >
-                  <CardHeader className="pb-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-lg mb-3 transition-all duration-300"
-                      style={{
-                        background: `${borderColor}12`,
-                        border: `1px solid ${borderColor}25`,
-                      }}
-                    >
-                      <feature.icon className="h-4 w-4" style={{ color: borderColor }} />
-                    </div>
-                    <Badge
-                      variant="secondary"
-                      className="w-fit text-[10px] mb-2"
-                      style={{
-                        backgroundColor: `${borderColor}10`,
-                        color: borderColor,
-                        border: `1px solid ${borderColor}20`,
-                      }}
-                    >
-                      {feature.badge}
-                    </Badge>
-                    <CardTitle className="text-sm leading-snug">{feature.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-xs leading-relaxed">{feature.description}</CardDescription>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            )
-          })}
+                <CardHeader className="pb-3">
+                  <div
+                    className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg"
+                    style={{
+                      background: `${feature.color}12`,
+                      border: `1px solid ${feature.color}25`,
+                    }}
+                  >
+                    <feature.icon className="h-4 w-4" style={{ color: feature.color }} />
+                  </div>
+                  <CardTitle className="text-sm leading-snug">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-xs leading-relaxed">{feature.description}</CardDescription>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

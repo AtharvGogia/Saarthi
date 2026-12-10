@@ -1,6 +1,5 @@
-import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Target, Zap } from 'lucide-react'
+import { ArrowRight, Target } from 'lucide-react'
 import Antigravity from './Antigravity'
 import MagneticButton from './MagneticButton'
 import { GooeyText } from '@/components/ui/gooey-text-morphing'
@@ -34,17 +33,6 @@ export default function Hero({ onStart, onFindSchemes }) {
 
       {/* Hero Content — above particles */}
       <div className="relative z-[1] w-full max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
-        {/* Pill badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-6 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-border/40 bg-white/70 backdrop-blur-sm px-3.5 sm:px-4 py-1.5 text-xs text-muted-foreground shadow-sm"
-        >
-          <Zap className="h-3 w-3 text-amber-500 flex-shrink-0" />
-          <span>Official scheme documents · 10 languages</span>
-        </motion.div>
-
         {/* Main Heading */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -64,8 +52,8 @@ export default function Hero({ onStart, onFindSchemes }) {
         >
           <GooeyText
             texts={HERO_MORPH_TEXTS}
-            morphTime={1.5}
-            cooldownTime={0.6}
+            morphTime={0.9}
+            cooldownTime={2.1}
             className="h-full w-full"
             textClassName="font-bold bg-gradient-to-r from-[#FF9933] via-[#185FA5] to-[#7F77DD] bg-clip-text text-transparent text-[26px] sm:text-5xl lg:text-6xl leading-tight"
           />
@@ -87,7 +75,7 @@ export default function Hero({ onStart, onFindSchemes }) {
           transition={{ duration: 0.6, delay: 0.55 }}
           className="mx-auto max-w-xl text-sm text-muted-foreground mb-10 sm:mb-12"
         >
-          Ask about PM Kisan, crop insurance, pensions, housing and more — in Hindi, Tamil, Telugu, Marathi, and other languages. Get a clear, simple answer.
+          Ask about PM Kisan, crop insurance, pensions, housing and more. Get clear answers from official scheme documents in 10 languages.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -101,7 +89,7 @@ export default function Hero({ onStart, onFindSchemes }) {
             onClick={onStart}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 text-base font-medium rounded-xl bg-gradient-to-r from-[#FF9933] to-[#E8601C] text-white shadow-xl shadow-[#FF9933]/25 hover:shadow-2xl hover:shadow-[#FF9933]/30 transition-shadow cursor-pointer border-0"
           >
-            Ask Saarthi Free
+            Ask Saarthi
             <ArrowRight className="h-4 w-4" />
           </MagneticButton>
           <MagneticButton

@@ -1,7 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
-import { Badge } from '@/components/ui/badge'
-import { ArrowRight, ChevronRight, Languages, Target } from 'lucide-react'
+import { ArrowRight, Languages, Target } from 'lucide-react'
 import Navbar from './Navbar'
 import Hero from './Hero'
 import FeatureCards from './FeatureCards'
@@ -54,17 +53,14 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
           <ContainerScroll
             titleComponent={
               <div>
-                <Badge variant="outline" className="mb-4 backdrop-blur-sm">
-                  Real-World Case Study
-                </Badge>
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
                   How Saarthi{' '}
-                  <span className="bg-gradient-to-r from-[#185FA5] to-[#7F77DD] bg-clip-text text-transparent">
+                  <span className="text-[#185FA5]">
                     Helps You
                   </span>
                 </h2>
                 <p className="text-muted-foreground text-sm max-w-lg mx-auto">
-                  Saarthi guides citizens through scheme eligibility checks by asking the right questions.
+                  This example shows how Saarthi asks follow-up questions about scheme eligibility.
                 </p>
               </div>
             }
@@ -101,7 +97,7 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
                 onClick={onStart}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-6 text-sm font-medium rounded-lg bg-gradient-to-r from-[#1a1a2e] to-[#16213e] text-white shadow-lg hover:shadow-xl transition-shadow cursor-pointer border-0 flex-shrink-0"
               >
-                Select Your Language <ChevronRight className="h-4 w-4" />
+                Ask Saarthi <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </motion.div>
           </div>
@@ -110,7 +106,7 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
         {/* Closing CTA with lazy-loaded GSAP SpiralAnimation */}
         <section
           ref={ctaRef}
-          className="relative h-[520px] sm:h-[600px] overflow-hidden bg-[#0a0a0f]"
+          className="relative isolate flex min-h-[350px] items-center overflow-hidden bg-[#0a0a0f] sm:min-h-[560px]"
         >
           {/* Fallback / reduced-motion radial glow */}
           <div
@@ -118,7 +114,7 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
             className="absolute inset-0 pointer-events-none"
             style={{
               backgroundImage:
-                'radial-gradient(circle at 50% 50%, rgba(255,153,51,0.14) 0%, rgba(24,95,165,0.1) 35%, transparent 70%)',
+                'radial-gradient(ellipse at 20% 18%, rgba(232,96,28,0.22), transparent 62%), radial-gradient(ellipse at 75% 95%, rgba(127,119,221,0.36), transparent 75%)',
             }}
           />
 
@@ -130,37 +126,19 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
             </div>
           )}
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 sm:px-6 text-center">
-            <motion.h2
-              className="text-3xl sm:text-5xl font-bold tracking-tight mb-4 text-white"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-            >
+          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-4 py-14 text-center sm:px-6 sm:py-20">
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
               Ready to get started?
-            </motion.h2>
-            <motion.p
-              className="text-white/70 text-sm mb-8 sm:mb-10 max-w-md mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.1 }}
-            >
-              Free to use, no sign-up needed. Find out what you are entitled to in a few minutes.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.2 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto"
-            >
+            </h2>
+            <p className="mx-auto mb-8 max-w-md text-sm text-white/75 sm:mb-10">
+              Explore schemes you may qualify for. Free to use, no sign-up needed.
+            </p>
+            <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
               <MagneticButton
                 onClick={onStart}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 sm:px-10 text-base font-medium rounded-xl bg-gradient-to-r from-[#FF9933] to-[#E8601C] text-white shadow-xl shadow-[#FF9933]/20 hover:shadow-2xl hover:shadow-[#FF9933]/30 transition-shadow cursor-pointer border-0"
               >
-                Start for Free <ArrowRight className="h-4 w-4" />
+                Ask Saarthi <ArrowRight className="h-4 w-4" />
               </MagneticButton>
               <MagneticButton
                 onClick={onFindSchemes}
@@ -169,7 +147,7 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
                 <Target className="h-4 w-4" />
                 Find My Schemes
               </MagneticButton>
-            </motion.div>
+            </div>
           </div>
         </section>
 

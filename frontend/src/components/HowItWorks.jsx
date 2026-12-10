@@ -1,153 +1,71 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import { ArrowRight, Globe, MessageSquare, CheckCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
-import { Globe, MessageSquare, CheckCircle } from 'lucide-react'
+import MagneticButton from './MagneticButton'
 
 const steps = [
   {
-    number: '01',
     title: 'Choose Your Language',
-    description:
-      'Select one of 10 supported Indian languages so Saarthi can communicate in your mother tongue.',
+    description: 'Choose one of 10 languages for your conversation with Saarthi.',
     icon: Globe,
-    status: 'Start Here',
-    gradient: 'from-violet-500 to-indigo-500',
-    gradientLight: 'from-violet-400 to-indigo-400',
-    iconColor: 'text-violet-500',
-    iconBg: 'bg-violet-500/10',
+    color: 'bg-violet-50 text-violet-800',
     features: ['English', 'Hindi', 'Tamil', 'Telugu', 'Marathi', '+ 5 more'],
-    colSpan: 'col-span-12 md:col-span-5',
   },
   {
-    number: '02',
     title: 'Ask or Find Schemes',
-    description:
-      'Type or speak your question in Chat, or answer four quick questions in Find My Schemes to see which schemes fit you.',
+    description: 'Ask a question in chat or use Find My Schemes to see which schemes fit your profile.',
     icon: MessageSquare,
-    status: 'Two Ways',
-    gradient: 'from-amber-500 to-orange-500',
-    gradientLight: 'from-amber-400 to-orange-400',
-    iconColor: 'text-amber-500',
-    iconBg: 'bg-amber-500/10',
-    features: ['Scheme Chat', 'Find My Schemes', 'Voice Input', 'Simple Questions'],
-    colSpan: 'col-span-12 md:col-span-7',
-    hasPersistentHover: true,
+    color: 'bg-orange-50 text-orange-900',
+    features: ['Ask Saarthi', 'Find My Schemes', 'Voice Input', 'Simple Questions'],
   },
   {
-    number: '03',
     title: 'Get a Clear Answer',
-    description:
-      'Receive a simple, actionable explanation sourced from verified government documents — with steps to apply and read-aloud support.',
+    description: 'See what the official documents say, how to apply and where to check the details.',
     icon: CheckCircle,
-    status: 'Official Sources',
-    gradient: 'from-emerald-500 to-green-500',
-    gradientLight: 'from-emerald-400 to-green-400',
-    iconColor: 'text-emerald-500',
-    iconBg: 'bg-emerald-500/10',
-    features: ['Eligibility Check', 'Step-by-Step Guide', 'Source Citations', 'Read Aloud'],
-    colSpan: 'col-span-12',
+    color: 'bg-emerald-50 text-emerald-900',
+    features: ['Eligibility Check', 'Steps to Apply', 'Source Citations', 'Read Aloud'],
   },
 ]
 
 export default function HowItWorks({ onStart }) {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 border-t border-border/60 bg-gradient-to-b from-white to-muted/10 scroll-mt-14">
+    <section id="how-it-works" className="scroll-mt-14 border-t border-border/60 bg-gradient-to-b from-white to-muted/10 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Header */}
-        <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end md:px-2">
-          <div>
-            <Badge variant="secondary" className="mb-4">How It Works</Badge>
-            <h2 className="max-w-lg text-3xl sm:text-4xl font-bold md:text-5xl tracking-tight">
-              Simple as
-              <span className="bg-gradient-to-r from-[#185FA5] to-[#7F77DD] bg-clip-text text-transparent"> 1 — 2 — 3</span>
-            </h2>
-            <p className="mt-4 text-muted-foreground text-sm sm:text-base max-w-md">
-              From language selection to clear answers — Saarthi does the heavy lifting so citizens don&apos;t have to.
-            </p>
-          </div>
-          {onStart && (
-            <motion.button
-              type="button"
-              onClick={onStart}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="whitespace-nowrap rounded-lg bg-[#1a1a2e] px-5 py-2.5 font-medium text-white shadow-xl transition-colors hover:bg-[#16213e] text-sm cursor-pointer"
-            >
-              Try it now →
-            </motion.button>
-          )}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 md:mb-12">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+            Simple as <span className="text-[#185FA5]">1 — 2 — 3</span>
+          </h2>
+          <MagneticButton
+            onClick={onStart}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+          >
+            Ask Saarthi <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-12 gap-4">
+        <ol className="grid gap-4 md:grid-cols-3">
           {steps.map((step, index) => (
-            <motion.div
-              key={step.number}
-              whileHover={{ scale: 0.985, rotate: index === 0 ? '-0.75deg' : index === 2 ? '0.4deg' : '-0.4deg' }}
-              className={cn(
-                'group relative min-h-[340px] sm:min-h-[360px] overflow-hidden rounded-2xl p-6 md:p-8 transition-all duration-300',
-                'border border-gray-100 bg-white',
-                'hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]',
-                'hover:-translate-y-1 will-change-transform',
-                step.colSpan,
-                step.hasPersistentHover && 'shadow-[0_4px_20px_rgba(0,0,0,0.04)] -translate-y-0.5',
-              )}
-            >
-              {/* Dot pattern overlay */}
-              <div className={`absolute inset-0 ${step.hasPersistentHover ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-300`}>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.015)_1px,transparent_1px)] bg-[length:4px_4px]" />
+            <li key={step.title} className="flex min-w-0 flex-col rounded-2xl border border-border/60 bg-white p-5 shadow-sm lg:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl', step.color)}>
+                  <step.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span aria-hidden="true" className={cn('rounded-lg px-2.5 py-1 text-sm font-semibold tabular-nums', step.color)}>
+                  {index + 1}
+                </span>
               </div>
-
-              {/* Content */}
-              <div className="relative flex flex-col h-full z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300', step.iconBg, 'group-hover:scale-110')}>
-                    <step.icon className={cn('w-5 h-5', step.iconColor)} />
-                  </div>
-                  <span className="text-xs font-medium px-2.5 py-1 rounded-lg backdrop-blur-sm bg-black/[0.03] text-muted-foreground transition-colors duration-300 group-hover:bg-black/[0.06]">
-                    {step.status}
-                  </span>
-                </div>
-
-                <div className="mb-3">
-                  <span className={cn('text-5xl font-bold bg-gradient-to-br bg-clip-text text-transparent opacity-20 group-hover:opacity-40 transition-opacity select-none', step.gradient)}>
-                    {step.number}
-                  </span>
-                  <h3 className="font-semibold text-lg text-foreground tracking-tight -mt-2">
-                    {step.title}
-                  </h3>
-                </div>
-
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-md">
-                  {step.description}
-                </p>
-              </div>
-
-              {/* Bouncy gradient reveal panel */}
-              <div className={cn(
-                'absolute bottom-0 left-4 right-4 top-[66%] translate-y-8 rounded-t-2xl p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[1.5deg]',
-                'bg-gradient-to-br', step.gradientLight,
-              )}>
-                <div className="grid grid-cols-2 gap-2 pt-2">
-                  {step.features.map((feat) => (
-                    <div key={feat} className="flex items-center gap-1.5 text-white/95">
-                      <div className="w-1 h-1 rounded-full bg-white/70 flex-shrink-0" />
-                      <span className="text-xs font-medium truncate">{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Gradient border overlay */}
-              <div className={cn(
-                'absolute inset-0 -z-10 rounded-2xl p-px bg-gradient-to-br from-transparent via-gray-100/50 to-transparent',
-                step.hasPersistentHover ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-                'transition-opacity duration-300',
-              )} />
-            </motion.div>
+              <h3 className="mb-2 text-lg font-semibold tracking-tight">{step.title}</h3>
+              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+              <ul className={cn('mt-auto grid min-h-24 grid-cols-2 content-start gap-x-3 gap-y-2 rounded-xl p-3 text-xs font-medium leading-snug lg:p-4', step.color)}>
+                {step.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-1.5">
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-current" aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

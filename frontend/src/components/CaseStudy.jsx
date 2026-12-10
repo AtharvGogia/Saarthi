@@ -25,12 +25,12 @@ export default function CaseStudy() {
             <div className="flex flex-col gap-1.5 items-end">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#185FA5] mr-3">Saarthi</span>
               <div className="bg-gradient-to-br from-[#1a1a2e] to-[#16213e] text-white p-4 sm:p-5 rounded-2xl rounded-tr-none max-w-[92%] shadow-lg">
-                <p className="text-sm font-medium mb-2.5 font-mono leading-tight">Please answer:</p>
-                <ul className="space-y-1 text-sm opacity-90">
-                  <li>• Land size?</li>
-                  <li>• Which state?</li>
-                  <li>• Land ownership?</li>
-                  <li>• Annual income?</li>
+                <p className="mb-2.5 text-sm font-medium leading-tight">Please answer:</p>
+                <ul className="list-disc space-y-1 ps-4 text-sm opacity-90">
+                  <li>Land size?</li>
+                  <li>Which state?</li>
+                  <li>Land ownership?</li>
+                  <li>Annual income?</li>
                 </ul>
               </div>
             </div>

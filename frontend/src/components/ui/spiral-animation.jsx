@@ -137,8 +137,7 @@ class AnimationController {
   render() {
     const ctx = this.ctx
     if (!ctx) return
-    ctx.fillStyle = '#0a0a0f'
-    ctx.fillRect(0, 0, this.width, this.height)
+    ctx.clearRect(0, 0, this.width, this.height)
     ctx.save()
     ctx.translate(this.width / 2, this.height / 2)
     const t1 = this.constrain(this.map(this.time, 0, this.changeEventTime + 0.25, 0, 1), 0, 1)

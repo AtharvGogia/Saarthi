@@ -1,18 +1,7 @@
-import React from 'react'
-import { ArrowRight, Github, Shield } from 'lucide-react'
-
-const SUPPORTED_LANGUAGES = [
-  'English',
-  'Hindi',
-  'Tamil',
-  'Telugu',
-  'Bengali',
-  'Marathi',
-  'Kannada',
-  'Gujarati',
-  'Punjabi',
-  'Malayalam',
-]
+import { ArrowRight, Shield } from 'lucide-react'
+import BrandMark from '../BrandMark'
+import { LANGUAGES } from '@/lib/translations'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 const AUTHORS = [
   { name: 'Atharv Gogia', url: 'https://github.com/AtharvGogia' },
@@ -21,6 +10,8 @@ const AUTHORS = [
 ]
 
 const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
+  const prefersReducedMotion = usePrefersReducedMotion()
+
   return (
     <footer
       className="bg-[#0a0a0f] text-white relative flex flex-col w-full justify-between overflow-hidden"
@@ -39,17 +30,13 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
         {/* Brand */}
         <div className="mb-12">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#FF9933] to-[#E8601C] shadow-lg shadow-[#FF9933]/20">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="white" strokeWidth="2" strokeLinejoin="round" fill="rgba(255,255,255,0.15)" />
-              </svg>
-            </div>
+            <BrandMark />
             <span className="font-bold text-xl tracking-tight">Saarthi</span>
           </div>
-          <p className="text-white/50 text-sm leading-relaxed mb-6 max-w-lg">
+          <p className="mb-6 max-w-lg text-sm leading-relaxed text-white/65">
             Multilingual guide to Indian government schemes. Ask questions in your language or find the schemes you are eligible for.
           </p>
-          <div className="flex items-center gap-1.5 text-white/35 text-xs">
+          <div className="flex items-center gap-1.5 text-xs text-white/60">
             <Shield className="h-3 w-3" />
             <span>Free to use, no sign-up needed</span>
           </div>
@@ -59,10 +46,10 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
         <div className="border-t border-dotted border-white/[0.08] mb-10" />
 
         {/* Link Groups Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 gap-8 mb-12 sm:grid-cols-2">
           {/* Product */}
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-4">
+            <h4 className="mb-4 text-[10px] font-semibold uppercase tracking-widest text-white/60">
               Product
             </h4>
             <ul className="space-y-2.5">
@@ -70,16 +57,16 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
                 <button
                   type="button"
                   onClick={onStart}
-                  className="text-sm text-white/50 hover:text-white/90 transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  className="inline-flex items-center gap-1.5 rounded-sm text-left text-sm text-white/65 transition-colors hover:text-white"
                 >
-                  Chat
+                  Ask Saarthi <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onFindSchemes}
-                  className="text-sm text-white/50 hover:text-white/90 transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  className="rounded-sm text-left text-sm text-white/65 transition-colors hover:text-white"
                 >
                   Find My Schemes
                 </button>
@@ -89,80 +76,31 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
 
           {/* Languages */}
           <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-4">
+            <h4 className="mb-4 text-[10px] font-semibold uppercase tracking-widest text-white/60">
               Languages
             </h4>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-              {SUPPORTED_LANGUAGES.map((lang) => (
-                <li key={lang}>
+              {LANGUAGES.map(({ name }) => (
+                <li key={name}>
                   <button
                     type="button"
-                    onClick={() => (onSelectLanguage ? onSelectLanguage(lang) : onStart?.())}
-                    className="text-sm text-white/50 hover:text-white/90 transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                    onClick={() => (onSelectLanguage ? onSelectLanguage(name) : onStart?.())}
+                    className="rounded-sm text-left text-sm text-white/65 transition-colors hover:text-white"
                   >
-                    {lang}
+                    {name}
                   </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Built By — GitHub profiles */}
-          <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-4">
-              Built By
-            </h4>
-            <div className="flex flex-col gap-3">
-              {AUTHORS.map((author) => (
-                <a
-                  key={author.url}
-                  href={author.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2.5"
-                >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-dotted border-white/15 group-hover:border-white/30 group-hover:bg-white/[0.04] transition-all flex-shrink-0">
-                    <Github className="h-3.5 w-3.5 text-white/50 group-hover:text-white/80 transition-colors" />
-                  </div>
-                  <span className="text-sm text-white/50 group-hover:text-white/90 transition-colors">
-                    {author.name}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Get Started */}
-          <div>
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-4">
-              Get Started
-            </h4>
-            <div className="flex flex-col items-start gap-3">
-              <button
-                type="button"
-                onClick={onStart}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#FF9933] hover:text-[#FFB366] transition-colors cursor-pointer bg-transparent border-0 p-0"
-              >
-                Ask Saarthi Free
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </button>
-              <button
-                type="button"
-                onClick={onFindSchemes}
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-white/60 hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0"
-              >
-                Find My Schemes
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Dotted separator */}
         <div className="border-t border-dotted border-white/[0.08] mb-6" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/40">
+        <div className="flex flex-col gap-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1 text-center sm:text-left">
             <p>
               Built by{' '}
@@ -180,7 +118,7 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
                 </span>
               ))}
             </p>
-            <p className="text-white/35">
+            <p>
               Continues the original Saarthi (
               <a
                 href="https://github.com/kunal12krishna/Saarthi"
@@ -204,8 +142,8 @@ const AnimatedFooter = ({ onStart, onFindSchemes, onSelectLanguage }) => {
           </div>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-white/40 hover:text-white/80 transition-colors cursor-pointer bg-transparent border-0 self-center sm:self-auto"
+            onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'instant' : 'smooth' })}
+            className="self-center rounded-sm text-white/60 transition-colors hover:text-white sm:self-auto"
           >
             Back to top ↑
           </button>
