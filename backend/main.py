@@ -4,7 +4,7 @@ from collections import OrderedDict
 
 import uvicorn
 from dotenv import load_dotenv
-from fastapi import FastAPI, Form, HTTPException
+from fastapi import Depends, FastAPI, Form, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -13,6 +13,10 @@ load_dotenv()
 
 from rag_engine import rag_engine  # noqa: E402  (needs the .env values loaded first)
 from scheme_recommender import recommend_schemes  # noqa: E402
+from security import (  # noqa: E402
+    BUSY_MESSAGE, BodySizeLimitMiddleware, acquire_chat_slot, chat_guard, check_language,
+    check_message, clean_session_id, recommend_guard, release_chat_slot,
+)
 
 
 @asynccontextmanager
@@ -41,6 +45,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+app.add_middleware(BodySizeLimitMiddleware)
 
 # ---------------------------------------------------------------------------
 # Chat history, kept in memory per browser session (lost on restart).
@@ -85,9 +90,10 @@ class RecommendRequest(BaseModel):
     language: str = "English"
 
 
-@app.post("/recommend")
+@app.post("/recommend", dependencies=[Depends(recommend_guard)])
 async def recommend(req: RecommendRequest):
     """Personalised multilingual scheme recommendation."""
+    req.language = check_language(req.language)
     try:
         profile = {
             "occupation": req.occupation.lower().strip(),
@@ -113,14 +119,18 @@ async def recommend(req: RecommendRequest):
         raise HTTPException(status_code=500, detail="Could not build recommendations. Please try again.")
 
 
-@app.post("/chat")
+@app.post("/chat", dependencies=[Depends(chat_guard)])
 async def chat(
     message: str = Form(...),
     language: str = Form("English"),
     session_id: str = Form("anonymous"),
 ):
+    message = check_message(message)
+    language = check_language(language)
+    session_id = clean_session_id(session_id)
+    if not acquire_chat_slot():
+        raise HTTPException(status_code=503, detail=BUSY_MESSAGE)
     try:
-        session_id = session_id[:64]
         history = list(get_history(session_id))
         result = await run_in_threadpool(rag_engine.query, message, language=language, chat_history=history)
         add_to_history(session_id, message, "user")
@@ -135,6 +145,8 @@ async def chat(
     except Exception as e:
         print(f"Chat error: {e}")
         raise HTTPException(status_code=500, detail="Could not answer right now. Please try again.")
+    finally:
+        release_chat_slot()
 
 
 if __name__ == "__main__":

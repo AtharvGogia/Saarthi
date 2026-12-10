@@ -77,6 +77,17 @@ If the index is missing or out of date, the backend builds it on startup.
 | `ALLOWED_ORIGINS` | Comma-separated frontend origins for CORS | `*` |
 | `PORT` | Port when run with `python main.py` | `8000` |
 
+Abuse protection. Chat calls paid models, so it is rate limited. Limits are kept in memory, per server instance. Too many requests get `429`, and a full daily cap or a busy server gets `503`. Also set a monthly spend limit on the OpenRouter key itself.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `CHAT_PER_MINUTE` / `CHAT_PER_HOUR` | Chat requests per client IP | `8` / `60` |
+| `RECOMMEND_PER_MINUTE` | Recommender requests per client IP | `30` |
+| `DAILY_CHAT_LIMIT` | Chat answers per day for the whole server, a ceiling on model spend | `3000` |
+| `MAX_CONCURRENT_CHATS` | Model calls running at once | `8` |
+| `MAX_MESSAGE_CHARS` / `MAX_BODY_BYTES` | Input size limits | `1000` / `32000` |
+| `TRUST_PROXY_HEADERS` | `1` to take the client IP from `CF-Connecting-IP` / `X-Forwarded-For`. Only behind Cloudflare or a load balancer | `0` |
+
 `frontend/.env`
 
 | Variable | Purpose | Default |
