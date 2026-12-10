@@ -1,0 +1,134 @@
+{
+  "id": "ayushman",
+  "name": "Ayushman Bharat",
+  "full_name": "Pradhan Mantri Jan Arogya Yojana (PM-JAY)",
+  "category": "Health",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "PM-JAY covers hospital care for eligible households in the bottom 40% identified through rural deprivation and urban occupational criteria. The separate Ayushman Vay Vandana route covers all people aged 70 or older.",
+      "quote": "Today, PM -JAY proudly holds the title of the world’s largest health assurance scheme, extending comprehensive secondary and tertiary care hospitalisation benefits of up to ₹5 lakh per family annually and encompassing nearly 55 crore individuals that form the bottom 40% of the Indian population . The households included are based on the deprivation and occupational criteria of Socio -Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively.",
+      "doc": "pmjay-vay-vandana-pib-2024.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.",
+          "doc": "pmjay-pib-press-release-2330009.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit": {
+      "value": "Main PM-JAY and Vay Vandana provide up to ₹5 lakh per family per year for secondary and tertiary hospitalisation. PM-JAY has no cap on family size or age and covers pre-existing conditions from day one. Vay Vandana provides people aged 70 or older in already covered PM-JAY families an additional cover of up to ₹5 lakh per year reserved for them.",
+      "quote": "Today, PM -JAY proudly holds the title of the world’s largest health assurance scheme, extending comprehensive secondary and tertiary care hospitalisation benefits of up to ₹5 lakh per family annually and encompassing nearly 55 crore individuals that form the bottom 40% of the Indian population . The households included are based on the deprivation and occupational criteria of Socio -Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively.",
+      "doc": "pmjay-vay-vandana-pib-2024.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Unlike its predecessor, the Rashtriya Swasthya Bima Yojana (RSBY) , which limited coverage to families of five members, PM -JAY has no cap on family size or age . This inclusive structure also ensures that pre -existing diseases are covered from day one, allowing patients to receive treatment immediately upon enrolment.",
+          "doc": "pmjay-vay-vandana-pib-2024.pdf",
+          "page": 3
+        },
+        {
+          "quote": "Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.",
+          "doc": "pmjay-pib-press-release-2330009.txt",
+          "page": null
+        },
+        {
+          "quote": "For senior citizens aged 70 years and above, belonging to families already covered under AB PM-JAY, an additional top-up cover of up to ₹5 lakh per year is available exclusively for themselves, separate from the cover available to other family members below 70 years of age.",
+          "doc": "pmjay-pib-press-release-2330009.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": 500000,
+      "quote": "Today, PM -JAY proudly holds the title of the world’s largest health \nassurance scheme, extending comprehensive secondary and tertiary care hospitalisation benefits of up \nto ₹5 lakh per family annually and encompassing nearly 55 crore individuals that form the bottom \n40% of the Indian population .",
+      "doc": "pmjay-vay-vandana-pib-2024.pdf",
+      "page": 2
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Main PM-JAY uses SECC 2011 rural deprivation and urban occupational criteria to identify households, with no age cap. All people aged 70 or older qualify for Ayushman Vay Vandana, including those outside the main scheme’s SECC household list.",
+      "quote": "Today, PM -JAY proudly holds the title of the world’s largest health assurance scheme, extending comprehensive secondary and tertiary care hospitalisation benefits of up to ₹5 lakh per family annually and encompassing nearly 55 crore individuals that form the bottom 40% of the Indian population . The households included are based on the deprivation and occupational criteria of Socio -Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively.",
+      "doc": "pmjay-vay-vandana-pib-2024.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "Unlike its predecessor, the Rashtriya Swasthya Bima Yojana (RSBY) , which limited coverage to families of five members, PM -JAY has no cap on family size or age . This inclusive structure also ensures that pre -existing diseases are covered from day one, allowing patients to receive treatment immediately upon enrolment.",
+          "doc": "pmjay-vay-vandana-pib-2024.pdf",
+          "page": 3
+        },
+        {
+          "quote": "Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.",
+          "doc": "pmjay-pib-press-release-2330009.txt",
+          "page": null
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "documents_required": [],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "National Health Authority’s PM-JAY information page at nha.gov.in/PM-JAY.",
+      "quote": "https://nha.gov.in/PM-JAY",
+      "doc": "pmjay-vay-vandana-pib-2024.pdf",
+      "page": 6
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "min_age",
+      "max_age"
+    ],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "min_age": {
+        "quote": "Unlike its predecessor, the Rashtriya Swasthya Bima Yojana (RSBY) , which limited coverage to families of five members, PM -JAY has no cap on family size or age .",
+        "doc": "pmjay-vay-vandana-pib-2024.pdf",
+        "page": 3
+      },
+      "max_age": {
+        "quote": "Unlike its predecessor, the Rashtriya Swasthya Bima Yojana (RSBY) , which limited coverage to families of five members, PM -JAY has no cap on family size or age .",
+        "doc": "pmjay-vay-vandana-pib-2024.pdf",
+        "page": 3
+      }
+    }
+  },
+  "not_found": [
+    "payment_schedule",
+    "how_to_apply",
+    "documents_required",
+    "exclusions"
+  ],
+  "notes": "The main route has no age limit. Vay Vandana has a separate age-70 floor and does not require SECC eligibility. The v2 fields cannot express the two routes as alternatives, so the record describes them together in eligibility text. The ₹5 lakh amount is a base annual family cover limit. The Vay Vandana top-up applies to eligible seniors in families already covered by PM-JAY."
+}

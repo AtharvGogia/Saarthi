@@ -1,0 +1,251 @@
+{
+  "id": "ujjwala",
+  "name": "PM Ujjwala Yojana",
+  "full_name": "Pradhan Mantri Ujjwala Yojana",
+  "category": "Energy",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "PMUY expands access to clean cooking fuel such as LPG for rural and deprived households.",
+      "quote": "In May 2016, Ministry of Petroleum and Natural Gas (MOPNG), introduced the ‘Pradhan Mantri Ujjwala Yojana’ (PMUY) as a flagship scheme with an objective to make clean cooking fuel such as LPG available to the rural and deprived households which were otherwise using traditional cooking fuels such as firewood, coal, cow-dung cakes etc.",
+      "doc": "pmuy-about.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "In the 2023 SOP, government connection support is ₹2,200 for a 14.2 kg single-cylinder or 5 kg double-cylinder connection and ₹1,300 for a 5 kg single-cylinder connection. Ujjwala 2.0 also provides a free first refill and stove.",
+      "quote": "Government support for 14.2 kg SBC / 5 kg DBC will be ₹ 2200 and for 5 kg SBC will be ₹ 1300 per connection.",
+      "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+      "page": 2,
+      "extra_quotes": [
+        {
+          "quote": "As per the existing modalities of Ujjwala 2.0, the first refill & stove will also be provided free of cost to Ujjwala beneficiaries by OMCs.",
+          "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+          "page": 3
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Adult women from listed eligible household categories, including SC/ST, PMAY-G, most backward classes, AAY, tea garden tribes, forest dwellers, island residents, eligible SECC households, and poor households qualifying under the 14-point declaration.",
+      "quote": "Adult woman belonging to any of the \nfollowing categories. \n1. SC Households \n2. ST Households \n3. Pradhan Mantri Awas Yojana \n(Gramin) \n4. Most Backward Classes \n5. Antyodaya Anna Yojana (AAY) \n6. Tea and Ex- Tea Garden tribes \n7. Forest Dwellers \n8. People residing in Islands and \nRiver Islands \n9. SECC Households (AHL TIN) \n10. Poor Household as per 14-point \ndeclaration",
+      "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+      "page": 2
+    },
+    "how_to_apply": {
+      "value": "Apply online, through a Common Service Centre or helpdesk, or directly with the LPG distributor.",
+      "quote": "Application process will be through online application/ through CSC/ Helpdesk/ \ndirect submission to the distributor or any other mode as decided by OMCs from \ntime to time.",
+      "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+      "page": 4
+    },
+    "documents_required": [
+      {
+        "value": "KYC application form.",
+        "quote": "KYC Form",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      },
+      {
+        "value": "Proof of identity.",
+        "quote": "Proof of Identity (PoI)",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      },
+      {
+        "value": "Proof of address. Migrants may use a self-declaration.",
+        "quote": "3. Proof of Address (PoA)*",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2,
+        "extra_quotes": [
+          {
+            "quote": "Further, migrant applicants can submit a self-declaration as proof of address and family composition.",
+            "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+            "page": 3
+          }
+        ]
+      },
+      {
+        "value": "Ration card or other state document showing household composition. Migrants may use a self-declaration.",
+        "quote": "Ration Card/ Government document declaring family composition or Self \nDeclaration (in case of migrants only)",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 4
+      },
+      {
+        "value": "Aadhaar details of the applicant and adult family members listed on the family-composition document.",
+        "quote": "Aadhaar of beneficiary and adult \nfamily members appearing in \ndocument at Sl. 4.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      },
+      {
+        "value": "Bank account number and IFSC.",
+        "quote": "Bank Account Number and IFSC",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      },
+      {
+        "value": "For the poor-household declaration route, submit the supplementary 14-point undertaking with the KYC document.",
+        "quote": "Format of 14-point declaration for poor households \nSupplementary KYC Document & Undertaking \n(To be submitted along with PMUY KYC Document)",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Households that already have an LPG connection.",
+        "quote": "A woman of the Poor household, who does not have an LPG connection, may \napply for a new LPG connection under this scheme by submission of application \nin the prescribed format.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 3
+      },
+      {
+        "value": "Poor-household declaration exclusion: own a motorised two-, three-, or four-wheeler, or a fishing boat.",
+        "quote": "Motorized 2/3/4 wheeler / fishing boat.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: pay professional tax.",
+        "quote": "Pay professional tax.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: own mechanised three- or four-wheel agricultural equipment.",
+        "quote": "Own Mechanized 3/ 4-wheeler Agricultural equipment.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: live in three or more rooms with pucca walls and a pucca roof.",
+        "quote": "Dwell in 3 or more rooms with pucca walls and roof.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: hold a Kisan Credit Card with a credit limit above ₹50,000.",
+        "quote": "Possess Kisan credit card with credit limit of over ₹ 50,000/-.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: own a refrigerator.",
+        "quote": "Own a refrigerator.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: have a government employee in the household.",
+        "quote": "Household member is a government employee.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: own a landline phone.",
+        "quote": "Own landline phone.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: have a non-agricultural enterprise registered with the government.",
+        "quote": "Household with non-agricultural enterprises registered with government.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: own more than 2.5 irrigated acres with irrigation equipment.",
+        "quote": "Own more than 2.5 acres of irrigated land with 1 irrigation equipment.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 5
+      },
+      {
+        "value": "Poor-household declaration exclusion: have any household member earn more than ₹10,000 per month.",
+        "quote": "Any of the members of household earning more than Rs. 10,000 per month.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 6
+      },
+      {
+        "value": "Poor-household declaration exclusion: own at least five acres irrigated for two or more crop seasons.",
+        "quote": "Own 5 acres or more of irrigated land for two or more crop season.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 6
+      },
+      {
+        "value": "Poor-household declaration exclusion: pay income tax.",
+        "quote": "Pay income tax.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 6
+      },
+      {
+        "value": "Poor-household declaration exclusion: own at least 7.5 acres with at least one piece of irrigation equipment.",
+        "quote": "Own at least 7.5 acres of land or more with at least one irrigation equipment.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 6
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Official PMUY website at pmuy.gov.in.",
+      "quote": "https://pmuy.gov.in/about.html",
+      "doc": "pmuy-about.txt",
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": null,
+    "genders": [
+      "female"
+    ],
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "max_age",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "min_age": {
+        "quote": "Adult woman belonging to any of the following categories.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      },
+      "genders": {
+        "quote": "Adult woman belonging to any of the following categories.",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      }
+    },
+    "must_confirm": [
+      {
+        "value": "Only for an adult woman from one of these households: SC, ST, PMAY-G beneficiary, Most Backward Classes, Antyodaya Anna Yojana (AAY), tea or ex-tea garden tribes, forest dwellers, island or river-island residents, SECC-listed, or a poor household under the 14-point declaration.",
+        "quote": "Adult woman belonging to any of the following categories. 1. SC Households 2. ST Households 3. Pradhan Mantri Awas Yojana (Gramin) 4. Most Backward Classes 5. Antyodaya Anna Yojana (AAY) 6. Tea and Ex- Tea Garden tribes 7. Forest Dwellers 8. People residing in Islands and River Islands 9. SECC Households (AHL TIN) 10. Poor Household as per 14-point declaration",
+        "doc": "pmuy-sop-75-lakh-connections-2023.pdf",
+        "page": 2
+      }
+    ]
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule"
+  ],
+  "notes": "Adult is represented as age 18. The ₹10,000 monthly per-member and land tests apply to the 14-point declaration route. SECC is one of several qualifying household categories. Connection support varies by cylinder configuration."
+}

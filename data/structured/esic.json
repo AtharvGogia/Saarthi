@@ -1,0 +1,115 @@
+{
+  "id": "esic",
+  "name": "ESIC Health Scheme",
+  "full_name": "Employees' State Insurance Scheme",
+  "category": "Health",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "ESI provides social security for employees of covered factories and establishments in notified districts.",
+      "quote": "Employees State Insurance Corporation (ESIC) provides social security to the employees working in\nfactories/ establishments with 10 or more employees in the districts notified by the Central Government.",
+      "doc": "esic-labour-ministry-note-2025.pdf",
+      "page": 1
+    },
+    "benefit": {
+      "value": "ESIC provides medical and cash benefits.",
+      "quote": "Expenditure on Cash Benefit Payments 3082.83 5704.57 2621.74\nExpenditure on Medical Benefit",
+      "doc": "esic-at-a-glance.pdf",
+      "page": 1
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Employees in covered establishments and their eligible family members. The monthly wage ceiling is ₹21,000, or ₹25,000 for employees with disabilities.",
+      "quote": "The\nemployees and family members of those employees as defined in ESI Act, 1948 of these factories /\nestablishments drawing wages up to ₹21000/- per month (₹ 25,000/- for persons with disability) are covered\nunder the ESI Act and are eligible to avail benefits available under the ESI Scheme.",
+      "doc": "esic-labour-ministry-note-2025.pdf",
+      "page": 1
+    },
+    "how_to_apply": {
+      "value": "The employer registers employees online at appointment and can give them a temporary e-Pehchan card to use ESI benefits from the first day.",
+      "quote": "O nl in e registrationof employees may be done correctly and promptly on appointment, with all relevant information.\nPrint out of Temporary Identification Certificate (e-Pehchan Card) may be given to employees promptly so that they can avail of ESI benefit\nfrom day one of employment.",
+      "doc": "esic-citizens-charter.pdf",
+      "page": 16
+    },
+    "documents_required": [
+      {
+        "value": "Carry a Pehchan card or e-Pehchan card, Health Pass Book and/or computer-generated outpatient slip for an ESI facility visit.",
+        "quote": "Always carry your Pehchan Card/e-Pehchan Card, Health Pass Book and/or computer generated OPD Slip while visiting ESI\nDispensary/Hospital.",
+        "doc": "esic-citizens-charter.pdf",
+        "page": 11
+      }
+    ],
+    "exclusions": [
+      {
+        "value": "Sickness, maternity and temporary disablement benefits are unavailable for days when the person works and receives wages.",
+        "quote": "A person who works and receives wages on any day is not entitled to sickness benefit (SB) or maternity benefit (MB) or temporary\ndisablement benefit (TDB) in respect of that day.",
+        "doc": "esic-citizens-charter.pdf",
+        "page": 10
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "ESIC general-purpose toll-free line, 1800-11-2526 (24/7).",
+      "quote": "Toll Free No. (24x7)\n1800112526 (General Purpose)",
+      "doc": "esic-citizens-charter.pdf",
+      "page": 7
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "labour"
+    ],
+    "max_income": 300000,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "states"
+    ],
+    "unknown": [
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "max_income": {
+        "quote": "The employees and family members of those employees as defined in ESI Act, 1948 of these factories / establishments drawing wages up to ₹21000/- per month (₹ 25,000/- for persons with disability) are covered under the ESI Act and are eligible to avail benefits available under the ESI Scheme.",
+        "doc": "esic-labour-ministry-note-2025.pdf",
+        "page": 1
+      },
+      "states": {
+        "quote": "The ESI Scheme is now notified 668 Districts in 36 States and Union Territories, which include 565 fully notified districts and 103 partially notified districts where scheme is notified in Districts Headquarters Area & in Prominent Industrial Centers Under Section 1(3) of ESI Act, 1948. The Scheme is yet to be notified in 135 districts.",
+        "doc": "esic-coverage.txt",
+        "page": null
+      },
+      "occupations": {
+        "quote": "The\nemployees and family members of those employees as defined in ESI Act, 1948 of these factories /\nestablishments drawing wages up to ₹21000/- per month (₹ 25,000/- for persons with disability) are covered\nunder the ESI Act and are eligible to avail benefits available under the ESI Scheme.",
+        "doc": "esic-labour-ministry-note-2025.pdf",
+        "page": 1
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule"
+  ],
+  "notes": "The ₹3,00,000 annual value is the outer wage bound for employees with disabilities (₹25,000 per month × 12). The standard ceiling is ₹21,000 per month (₹2,52,000 when annualised). ESI depends on covered employment and district notification within states and UTs. Occupation mapped to labour: the Act covers employees of covered factories/establishments (wage workers), not the self-employed."
+}

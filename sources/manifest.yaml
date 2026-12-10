@@ -1,0 +1,440 @@
+# Saarthi source manifest
+# -----------------------------------------------------------------------------
+# Official documents that the RAG knowledge base is built from.
+# `python backend/sync_sources.py` downloads every document listed here into
+# data/schemes/<scheme id>/, skips unchanged ones (ETag / Last-Modified / hash),
+# archives replaced versions in sources/archive/, and records results in
+# sources/manifest.lock.json.
+#
+# Scheme ids match the `id` field of SCHEMES in backend/scheme_recommender.py.
+# One entry can cover several recommender schemes via `recommender_ids`.
+#
+# Per document:
+#   id        file name (without extension) under data/schemes/<scheme id>/
+#   url       direct link, verified to download from India on 2026-12-10
+#   format    pdf | html   (html is reduced to its main text and saved as .txt)
+#   kind      guidelines | amendment | faq | factsheet | press_release | portal_page | brochure | circular
+#   official  true  = hosted by the issuing ministry / agency / PIB
+#             false = mirror of an official document hosted elsewhere (used only
+#                     when the official copy cannot be fetched; see `note`)
+#   edition   date or version of the document, when known
+#
+# Only URLs that were actually fetched and validated belong here. Leads that
+# failed are listed under `unreachable` so they can be retried by hand.
+# -----------------------------------------------------------------------------
+
+verified_on: 2026-12-10
+
+schemes:
+
+  # ── Agriculture ────────────────────────────────────────────────────────────
+  - id: pm_kisan
+    name: PM-KISAN
+    landing: https://pmkisan.gov.in/
+    docs:
+      - id: pm-kisan-operational-guidelines-2020
+        url: https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "revised as on 2020-03-29"
+      - id: pm-kisan-faq
+        url: https://pmkisan.gov.in/Documents/RevisedFAQ.pdf
+        format: pdf
+        kind: faq
+        official: true
+        edition: "server date 2024-03-11"
+      - id: pm-kisan-clarifications-clauses-3.3-3.4
+        url: https://fw.pmkisan.gov.in/Documents/ClarificationsrelatingtoClauses.pdf
+        format: pdf
+        kind: amendment
+        official: true
+
+  - id: pmfby
+    name: Pradhan Mantri Fasal Bima Yojana
+    landing: https://pmfby.gov.in/
+    note: >
+      pmfby.gov.in is a JavaScript app; its guideline PDFs are not reachable by
+      plain HTTP. The 2023 Operational Guidelines (in force since Kharif 2023)
+      are taken from an empanelled insurer's copy. Replace with the official
+      link when one is found. PIB says new modalities apply from Kharif 2026.
+    docs:
+      - id: pmfby-operational-guidelines-2023
+        url: https://www.icicilombard.com/docs/default-source/assets/marketing/docs/operational_guidelines_pmfby.pdf
+        format: pdf
+        kind: guidelines
+        official: false
+        mirror_of: DA&FW Operational Guidelines 2023 (pmfby.gov.in)
+        edition: "2023, effective Kharif 2023"
+
+  - id: soil_health
+    name: Soil Health Card
+    landing: https://soilhealth.dac.gov.in/
+    note: Merged into RKVY as the 'Soil Health & Fertility' component from 2022-23.
+    docs:
+      - id: soil-health-card-faq
+        url: https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf
+        format: pdf
+        kind: faq
+        official: true
+      - id: soil-health-card-pib-factsheet-2025
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2025-08-16
+
+  - id: kcc
+    name: Kisan Credit Card
+    landing: https://rbi.org.in/
+    note: >
+      RBI's own PDFs (rbidocs.rbi.org.in) sit behind a JavaScript bot check and
+      return an HTML challenge instead of the file, so the HTML text of the
+      Master Direction is used. Sister directions for Small Finance Banks,
+      RRBs and Rural Co-operative Banks are ids 13523-13525 on the same page.
+    docs:
+      - id: kcc-rbi-master-direction-2026-commercial-banks
+        url: https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13522
+        format: html
+        kind: guidelines
+        official: true
+        edition: "2026-06-19, applies to loans from 2027-01-01"
+
+  - id: pm_kusum
+    name: PM-KUSUM
+    landing: https://mnre.gov.in/en/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyaan-pm-kusum/
+    note: >
+      The Comprehensive Guidelines dated 2024-01-17 replace the 2019 guidelines
+      below but could not be fetched (mnre.gov.in is JavaScript-rendered; the MP
+      state mirror refused connections; pmkusum.mnre.gov.in/assets/pdf/ only has
+      older files). News reports (unverified against MNRE) say deadlines were
+      extended to 2026-12-31 (financial closure) and 2027-03-31 (completion).
+      The FAQ and extension PDFs in that folder are scanned, so they are left out.
+    docs:
+      - id: pm-kusum-guidelines-2019
+        url: https://pmkusum.mnre.gov.in/assets/pdf/KUSUMguidelines.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "2019, superseded by the 2024-01-17 comprehensive guidelines"
+      - id: pm-kusum-component-c-guidelines
+        url: https://pmkusum.mnre.gov.in/assets/pdf/FinalGuidelinesforimplementationofComponent C.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+      - id: pm-kusum-pib-factsheet-2022
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jun/doc202261766501.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2022-06-17
+
+  - id: agri_infra
+    name: Agriculture Infrastructure Fund
+    landing: https://agriinfra.dac.gov.in/
+    docs:
+      - id: aif-scheme-guidelines
+        url: https://agriinfra.dac.gov.in/Content/DocAttachment/FINALSchemeGuidelinesAIF.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "server date 2024-09-13"
+
+  # ── Health ─────────────────────────────────────────────────────────────────
+  - id: ayushman
+    name: Ayushman Bharat PM-JAY
+    landing: https://nha.gov.in/PM-JAY
+    note: >
+      nha.gov.in and pmjay.gov.in are JavaScript-rendered or unreachable, so
+      PIB material is used. It covers the Vay Vandana extension to everyone
+      aged 70+ (launched 2024-10-29).
+    docs:
+      - id: pmjay-vay-vandana-pib-2024
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241118436001.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2024-11-18
+      - id: pmjay-pib-press-release-2330009
+        url: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2330009
+        format: html
+        kind: press_release
+        official: true
+
+  - id: esic
+    name: Employees' State Insurance
+    landing: https://esic.gov.in/
+    docs:
+      - id: esic-coverage
+        url: https://esic.gov.in/coverage
+        format: html
+        kind: portal_page
+        official: true
+      - id: esic-at-a-glance
+        url: https://esic.gov.in/attachments/files/esic at a glance.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+      - id: esic-citizens-charter
+        url: https://esic.gov.in/attachments/citizen_charter/ccc.pdf
+        format: pdf
+        kind: brochure
+        official: true
+      - id: esic-labour-ministry-note-2025
+        url: https://www.labour.gov.in/static/uploads/2025/09/d41796103a2224508f023b23c6842c5a.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2025-09
+
+  # ── Housing / energy / banking ─────────────────────────────────────────────
+  - id: pm_awas_gramin
+    name: PM Awas Yojana - Gramin
+    landing: https://pmayg.dord.gov.in/
+    note: The old pmayg.nic.in domain no longer resolves; the scheme moved to pmayg.dord.gov.in.
+    docs:
+      - id: pmay-g-framework-for-implementation
+        url: https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: "server date 2026-07-13"
+      - id: pmay-g-pib-backgrounder-2025
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025924644801.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2025-09-24
+
+  - id: ujjwala
+    name: PM Ujjwala Yojana
+    landing: https://pmuy.gov.in/
+    docs:
+      - id: pmuy-about
+        url: https://pmuy.gov.in/about.html
+        format: html
+        kind: portal_page
+        official: true
+      - id: pmuy-sop-75-lakh-connections-2023
+        url: https://mopng.gov.in/files/marketing/lpg/75L-PMUY-SoP-10102023-(1).pdf
+        format: pdf
+        kind: guidelines
+        official: true
+        edition: 2023-10-10
+
+  - id: jan_dhan
+    name: PM Jan Dhan Yojana
+    landing: https://pmjdy.gov.in/
+    docs:
+      - id: pmjdy-scheme-details
+        url: https://pmjdy.gov.in/scheme
+        format: html
+        kind: portal_page
+        official: true
+      - id: pmjdy-brochure
+        url: https://pmjdy.gov.in/files/E-Documents/PMJDY_BROCHURE_ENG.pdf
+        format: pdf
+        kind: brochure
+        official: true
+
+  - id: atal_pension
+    name: Atal Pension Yojana
+    landing: https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy
+    docs:
+      - id: apy-faq
+        url: https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana
+        format: html
+        kind: faq
+        official: true
+      - id: apy-subscriber-brochure
+        url: https://www.pfrda.org.in/documents/33652/307349/APY Subscriber Information Brochure English
+        format: pdf
+        kind: brochure
+        official: true
+
+  # ── Education / skills ─────────────────────────────────────────────────────
+  - id: nsp
+    name: National Scholarship Portal
+    landing: https://scholarships.gov.in/
+    note: >
+      NSP is a portal for many scholarships rather than a single scheme; its
+      home page is the only general source. Per-scheme guidelines live under
+      scholarships.gov.in/public/schemeGuidelines/.
+    docs:
+      - id: nsp-portal-home
+        url: https://scholarships.gov.in/
+        format: html
+        kind: portal_page
+        official: true
+
+  - id: post_matric
+    name: Post-Matric Scholarship (SC)
+    landing: https://socialjustice.gov.in/schemes/25
+    note: >
+      socialjustice.gov.in timed out from here. Uses the Goa government's copy
+      of the Ministry guidelines (March 2021, covering 2020-21 to 2025-26).
+      Check whether a post-2025-26 revision has been issued.
+    docs:
+      - id: pms-sc-guidelines-2021
+        url: https://socialwelfare.goa.gov.in/wp-content/uploads/2024/07/Guidelines-to-post-matric-scholaships-to-the-students-belonging-to-scheduled-castes-for-students-in-India-2020-2021-to-2025-26_0001.pdf
+        format: pdf
+        kind: guidelines
+        official: false
+        mirror_of: MoSJE PMS-SC guidelines, March 2021
+        edition: 2021-03
+
+  - id: pmkvy
+    name: PM Kaushal Vikas Yojana 4.0
+    landing: https://msde.gov.in/
+    note: >
+      MSDE's PMKVY 4.0 page returned 404 and pmkvy.nsdcindia.org does not
+      resolve. Uses a copy of the MSDE OM dated 2023-11-22 with the full
+      PMKVY 4.0 guidelines, hosted by PSSCIVE (an NCERT unit).
+    docs:
+      - id: pmkvy-4-guidelines
+        url: https://www.psscive.ac.in/storage/uploads/documents/1700810327_OM dated 22.11.2023 + PMKVY 4.0 guidelines.pdf
+        format: pdf
+        kind: guidelines
+        official: false
+        mirror_of: MSDE PMKVY 4.0 guidelines (OM 2023-11-22)
+        edition: 2023-11-22
+
+  # ── Employment ─────────────────────────────────────────────────────────────
+  - id: nrega
+    name: Rural employment guarantee (MGNREGA -> VB-G RAM G)
+    status: superseded
+    note: >
+      MGNREGA was repealed on 2026-07-01 and replaced by the Viksit Bharat -
+      Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025 (VB-G RAM G):
+      125 days of guaranteed work instead of 100. Existing e-KYC'd job cards stay
+      valid until new cards are issued. The recommender entry must be updated.
+    docs:
+      - id: vb-g-ram-g-pib-explainer-2025-12
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc20251222741501.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2025-12-22
+      - id: vb-g-ram-g-pib-2026-05-a
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026511867601.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2026-05-11
+      - id: vb-g-ram-g-pib-2026-05-b
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026511867701.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2026-05-11
+
+  # ── Business ───────────────────────────────────────────────────────────────
+  - id: mudra
+    name: PM MUDRA Yojana
+    landing: https://www.mudra.org.in/
+    note: mudra.org.in only links annual and quarterly reports, not scheme guidelines.
+    docs:
+      - id: pmmy-dfs-scheme-page
+        url: https://financialservices.gov.in/index.php/pradhan-mantri-mudra-yojana-pmmy
+        format: html
+        kind: portal_page
+        official: true
+      - id: pmmy-pib-factsheet-2026-04
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2026-04
+
+  - id: startup_india
+    name: Startup India Seed Fund Scheme
+    landing: https://seedfund.startupindia.gov.in/
+    docs:
+      - id: sisfs-guidelines
+        url: https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Guidelines%20for%20Startup%20India%20Seed%20Fund%20Scheme.pdf
+        format: pdf
+        kind: guidelines
+        official: true
+
+  - id: stand_up_india
+    name: Stand-Up India
+    landing: https://www.standupmitra.in/
+    note: Ministry of Finance FAQs say the scheme was extended up to 2025; current status needs checking.
+    docs:
+      - id: stand-up-india-scheme-page
+        url: https://www.standupmitra.in/Home/SUISchemes
+        format: html
+        kind: portal_page
+        official: true
+      - id: stand-up-india-pib-factsheet-2023
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc202345178201.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2023-04
+
+  # ── Social security ────────────────────────────────────────────────────────
+  - id: nsap
+    name: National Social Assistance Programme (old age & widow pensions)
+    recommender_ids: [ignoaps, widow_pension]
+    landing: https://nsap.dord.gov.in/
+    note: >
+      The old nsap.nic.in domain no longer resolves; the programme moved to
+      nsap.dord.gov.in (its home page has too little text to index). Benefit
+      amounts differ between sources; the PIB backgrounder is the newest.
+    docs:
+      - id: nsap-pib-backgrounder-2025-11
+        url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025117686801.pdf
+        format: pdf
+        kind: factsheet
+        official: true
+        edition: 2025-11-07
+      - id: nsap-guidelines
+        url: https://ssepd.odisha.gov.in/sites/default/files/2024-04/Guideline%20on%20National%20Social%20Assistance%20Programme%20-%20NSAP.pdf
+        format: pdf
+        kind: guidelines
+        official: false
+        mirror_of: MoRD NSAP guidelines (copy hosted by Odisha SSEPD)
+        edition: "2014-10 (old; 33 of 56 pages have fonts pypdf cannot read, so only partial text is indexed)"
+
+  - id: bima_sakhi
+    name: LIC Bima Sakhi Yojana
+    landing: https://licindia.in/
+    docs:
+      - id: bima-sakhi-lic-press-release-2024
+        url: https://licindia.in/documents/d/guest/final-press-release-bima-sakhi-09-12-2024
+        format: pdf
+        kind: press_release
+        official: true
+        edition: 2024-12-09
+      - id: bima-sakhi-pib-launch-2024
+        url: https://pib.gov.in/PressReleasePage.aspx?PRID=2082406
+        format: html
+        kind: press_release
+        official: true
+        edition: 2024-12-09
+
+# Leads that could not be fetched on 2026-12-10. Retry by hand; move into
+# `schemes` once a URL downloads and validates.
+unreachable:
+  - scheme: pm_kusum
+    url: "https://www.mprenewable.nic.in/uploads/2024/MNRE Guideline PM KUSUM dated 17.01.2024.pdf"
+    reason: connection refused
+  - scheme: pmfby
+    url: https://pmfby.gov.in/
+    reason: JavaScript app, no document links in HTML
+  - scheme: ayushman
+    url: https://nha.gov.in/img/resources/Operation%20Manual%20for%20AB%20PM-JAY.pdf
+    reason: returns the site's HTML shell instead of the PDF
+  - scheme: kcc
+    url: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/402MD09973277BFE449CC8E21A0C9634191F2.PDF
+    reason: bot challenge page instead of PDF
+  - scheme: post_matric
+    url: https://socialjustice.gov.in/schemes/25
+    reason: connection timeout
+  - scheme: pmkvy
+    url: https://pmkvy.nsdcindia.org/photos/General_document/PMKVY 4.0 Guidelines.pdf
+    reason: DNS does not resolve
+  - scheme: bima_sakhi
+    url: https://www.india.gov.in/bima-sakhi-yojana
+    reason: connection timeout

@@ -1,25 +1,16 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import './index.css'
 import LanguageSelect from './components/LanguageSelect'
 import ChatInterface from './components/ChatInterface'
 import LandingPage from './components/LandingPage'
 import SchemeRecommender from './components/SchemeRecommender'
-import ScamDetector from './components/ScamDetector'
 import { Button } from '@/components/ui/button'
-import { Home, Globe, Target, ShieldAlert } from 'lucide-react'
+import { Home, Globe, Target, MessageSquare } from 'lucide-react'
 
 function App() {
   const [view, setView] = useState('landing') // landing, language, chat, recommend
   const [language, setLanguage] = useState(null)
   const [preFillMessage, setPreFillMessage] = useState(null)
-  const [aiModel, setAiModel] = useState('Loading Model...')
-
-  useEffect(() => {
-    fetch('http://localhost:8000/config')
-      .then(res => res.json())
-      .then(data => setAiModel(data.model.toUpperCase()))
-      .catch(() => setAiModel('LOCAL AI'))
-  }, [])
 
   const handleStart = () => setView('language')
 
@@ -46,11 +37,9 @@ function App() {
   const handleFindSchemes = () => setView('recommend')
 
   // Called from SchemeCard "Learn More" button — navigates to chat with pre-filled question
+  // The answer comes back in the selected language, so the question can stay in English.
   const handleLearnMore = (scheme) => {
-    const question = language === 'English'
-      ? `Tell me everything about ${scheme.name} — how to apply, eligibility, and benefits.`
-      : `${scheme.name} के बारे में सब कुछ बताएं।`
-    setPreFillMessage(question)
+    setPreFillMessage(`Tell me everything about ${scheme.name} — how to apply, eligibility, and benefits.`)
     setView('chat')
   }
 
@@ -59,7 +48,7 @@ function App() {
       {view === 'landing' ? (
         // Landing page: full width, scrollable
         <div className="flex-1 overflow-y-auto">
-          <LandingPage onStart={handleStart} aiModel={aiModel} />
+          <LandingPage onStart={handleStart} />
         </div>
       ) : (
         <>
@@ -100,6 +89,15 @@ function App() {
                 Change Language
               </Button>
               <Button
+                variant={view === 'chat' ? 'secondary' : 'ghost'}
+                size="sm"
+                className="justify-start gap-2 text-muted-foreground hover:text-foreground"
+                onClick={() => setView(language ? 'chat' : 'language')}
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                Ask Saarthi
+              </Button>
+              <Button
                 variant={view === 'recommend' ? 'secondary' : 'ghost'}
                 size="sm"
                 className="justify-start gap-2 text-muted-foreground hover:text-foreground"
@@ -107,15 +105,6 @@ function App() {
               >
                 <Target className="h-3.5 w-3.5" />
                 Find My Schemes
-              </Button>
-              <Button
-                variant={view === 'verify' ? 'secondary' : 'ghost'}
-                size="sm"
-                className="justify-start gap-2 text-muted-foreground hover:text-foreground"
-                onClick={() => setView('verify')}
-              >
-                <ShieldAlert className="h-3.5 w-3.5 text-red-500/80" />
-                Scam Detector
               </Button>
             </nav>
 
@@ -129,7 +118,7 @@ function App() {
                   <p className="text-xs text-muted-foreground">{language}</p>
                 </div>
               )}
-              <p className="text-[10px] text-muted-foreground px-1">v1.0.0 · {aiModel}</p>
+              <p className="text-[10px] text-muted-foreground px-1">v2.0.0</p>
             </div>
           </aside>
 
@@ -143,18 +132,12 @@ function App() {
                 onFindSchemes={handleFindSchemes}
                 preFillMessage={preFillMessage}
                 onPreFillConsumed={() => setPreFillMessage(null)}
-                aiModel={aiModel}
               />
             )}
             {view === 'recommend' && (
               <SchemeRecommender
                 language={language}
                 onLearnMore={handleLearnMore}
-              />
-            )}
-            {view === 'verify' && (
-              <ScamDetector
-                language={language}
               />
             )}
           </main>

@@ -1,0 +1,100 @@
+{
+  "id": "soil_health",
+  "name": "Soil Health Card",
+  "full_name": "Soil Health Card Scheme",
+  "category": "Agriculture",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "Soil Health Cards continue under the Soil Health and Fertility component of Rashtriya Krishi Vikas Yojana.",
+      "quote": "From the year 2022–23, the scheme has been included as a component \nunder the Rashtriya Krishi Vikas Yojana, and is now known as ‘Soil Health and Fertility’.",
+      "doc": "soil-health-card-pib-factsheet-2025.pdf",
+      "page": 2
+    },
+    "benefit": {
+      "value": "Farmers receive a report on soil nutrients with recommendations on fertilisers, organic inputs and soil treatment.",
+      "quote": "Each card gives \nfarmers a clear picture of the nutrient status of their land. It also suggests the right amount of \nfertilisers, bio-fertilisers, organic inputs, and soil treatments to help them take better care of their soil \nover time.",
+      "doc": "soil-health-card-pib-factsheet-2025.pdf",
+      "page": 3
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Farmers in India are covered.",
+      "quote": "Soil Health Card Scheme is applicable for all farmers in India.",
+      "doc": "soil-health-card-pib-factsheet-2025.pdf",
+      "page": 8
+    },
+    "how_to_apply": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "documents_required": [],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "Soil Health Card portal at soilhealth.dac.gov.in.",
+      "quote": "National Informatics Center (NIC) has developed a web portal \n(www.soilhealth.dac.gov.in)",
+      "doc": "soil-health-card-faq.pdf",
+      "page": 1
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "states"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Soil Health Card Scheme is applicable for all farmers in India.",
+        "doc": "soil-health-card-pib-factsheet-2025.pdf",
+        "page": 8
+      },
+      "states": {
+        "quote": "Soil Health Card Scheme is applicable for all farmers in India.",
+        "doc": "soil-health-card-pib-factsheet-2025.pdf",
+        "page": 8
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "how_to_apply",
+    "documents_required",
+    "exclusions"
+  ],
+  "notes": "The older FAQ gives a three-year card cycle and the 2025 PIB factsheet describes guidance every two years. The cited testing and advisory service has no stated citizen payment schedule. Sampling-grid area is unrelated to a minimum holding size."
+}

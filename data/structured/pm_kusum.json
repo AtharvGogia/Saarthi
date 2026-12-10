@@ -1,0 +1,148 @@
+{
+  "id": "pm_kusum",
+  "name": "PM-KUSUM",
+  "full_name": "PM Kisan Urja Suraksha evam Utthan Mahabhiyan",
+  "category": "Agriculture",
+  "status": "current_status_unverified",
+  "fields": {
+    "summary": {
+      "value": "PM-KUSUM supports decentralised renewable power, standalone solar irrigation pumps and solarisation of existing grid-connected agricultural pumps.",
+      "quote": "PM-KUSUM scheme supports three different kinds of installations, known as three \ncomponents of the scheme as given below: \n• Component-A: 10,000 MW of decentralized ground mounted grid connected renewable \npower plants of individual plant size up to 2 MW. \n• Component-B: Installation of 20 lakh standalone solar powered agricultural pumps \n• Component C: Solarisation of 15 lakh existing grid-connected Agriculture pumps.",
+      "doc": "pm-kusum-pib-factsheet-2022.pdf",
+      "page": 1
+    },
+    "benefit": {
+      "value": "Component A supports 500 kW to 2 MW renewable power plants, with the DISCOM buying power at a fixed tariff under a 25-year agreement. Component B supports standalone solar agricultural pumps in off-grid areas, with the central subsidy capped at the 7.5 HP rate. Component C supports solarising existing grid-connected pumps. Farmers can use the power for irrigation and sell excess to the DISCOM. The 2022 factsheet gives Component C subsidies of 30% each from the central and state governments in most states, with a 40% farmer share. In the specified northeastern, hill, and island areas, it gives a 50% central subsidy and at least 30% from the state.",
+      "quote": "Under this component, solar or other renewable energy -based power plants of capacity 500 kW to 2 MW can be installed on barren or uncultivable agriculture land.",
+      "doc": "pm-kusum-pib-factsheet-2022.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "The renewable power generated will be purchased by DISCOMs at a pre-fixed levelised tariff. The duration of PPA will be 25 years from Commercial Operation Date (COD) of the project.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Under this Component, farmers can replace their existing diesel -powered agriculture pumps with standalone solar pumps of capacity up to 7.5 HP in off -grid areas. Pumps of capacity higher than 7.5 HP may be allowed. However, the central subsidy will be limited to the subsidy applicable for pump of 7.5 HP.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Under this Component, farmers can solarize their existing grid connected agriculture pumps of capacity up to 7.5 HP.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "The farmer will be able to use the generated solar power to meet the irrigation needs and the excess solar power will be sold to DISCOMs.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "For all states except for North-eastern States, Hill States/UTs and Island UTs, subsidy of 30%, each by Central and State Governments will be provided, and the remaining 40% will be invested by the farmer for solarization of existing pumps. Subsi dy in percentage mentioned above is applicable on benchmark cost or tender cost, whichever is lower.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "For North -eastern States, Himachal Pradesh, Uttarakhand, Jammu and Kashmir/Ladakh and Island UTs, subsidy of 50% will be provided by Central Government and at least 30% will be provided by the State Government for solarization of existing pumps.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Component A includes individual farmers, farmer groups, cooperatives, panchayats, FPOs, and water user associations. Its installation site should be within 5 km of the nearest substation. Components B and C cover individual farmers, water user associations, and community or cluster irrigation systems. B is for standalone pumps in off-grid areas and C is for existing grid-connected agricultural pumps.",
+      "quote": "Individual farmers / group of farmers / cooperatives / panchayats / Farmer Producer Organisations (FPO) / Water User associations (WUA) will be covered under this component. The land on which the project is proposed to be installed should be within 5 km from the nearest electricity sub-station.",
+      "doc": "pm-kusum-pib-factsheet-2022.pdf",
+      "page": 1,
+      "extra_quotes": [
+        {
+          "quote": "Individual farmers, water user associations and community / cluster-based irrigation system will be covered under this component.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Individual farmers, water user associations and community / cluster-based irrigation system will also be covered under this component.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Under this Component, farmers can replace their existing diesel -powered agriculture pumps with standalone solar pumps of capacity up to 7.5 HP in off -grid areas. Pumps of capacity higher than 7.5 HP may be allowed.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        },
+        {
+          "quote": "Under this Component, farmers can solarize their existing grid connected agriculture pumps of capacity up to 7.5 HP.",
+          "doc": "pm-kusum-pib-factsheet-2022.pdf",
+          "page": 2
+        }
+      ]
+    },
+    "how_to_apply": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "documents_required": [],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "MNRE PM-KUSUM information portal at pmkusum.mnre.gov.in.",
+      "quote": "https://pmkusum.mnre.gov.in/landing-faq.html",
+      "doc": "pm-kusum-pib-factsheet-2022.pdf",
+      "page": 3
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "farmer"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Individual farmers / group of farmers / cooperatives / panchayats / Farmer Producer Organisations (FPO) / Water User associations (WUA) will be covered under this component.",
+        "doc": "pm-kusum-pib-factsheet-2022.pdf",
+        "page": 1
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "how_to_apply",
+    "documents_required",
+    "exclusions"
+  ],
+  "notes": "The farmer occupation tag is for individual applicants. The 2022 factsheet also covers eligible organisations and irrigation systems. The 5 km siting condition applies to Component A. The 2019 guidelines were superseded by an unavailable January 2024 edition. The supplied documents do not establish current application windows."
+}

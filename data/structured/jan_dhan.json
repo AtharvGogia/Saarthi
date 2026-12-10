@@ -1,0 +1,106 @@
+{
+  "id": "jan_dhan",
+  "name": "Jan Dhan Yojana",
+  "full_name": "Pradhan Mantri Jan Dhan Yojana",
+  "category": "Banking",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "National financial inclusion mission providing access to basic banking, remittances, credit, insurance and pensions.",
+      "quote": "Pradhan Mantri Jan-Dhan Yojana (PMJDY) is National Mission for Financial Inclusion to ensure access to financial services, namely, a basic savings & deposit accounts, remittance, credit, insurance, pension in an affordable manner.",
+      "doc": "pmjdy-scheme-details.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "A basic savings account with no minimum balance, interest on deposits, and a RuPay debit card. The card carries ₹1 lakh in accident cover, rising to ₹2 lakh for new PMJDY accounts opened after 28 August 2018. Eligible account holders can get an overdraft of up to ₹10,000.",
+      "quote": "There is no requirement to maintain any minimum balance in PMJDY accounts. Interest is earned on the deposit in PMJDY accounts. Rupay Debit card is provided to PMJDY account holder.",
+      "doc": "pmjdy-scheme-details.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Accident Insurance Cover of Rs.1 lakh (enhanced to Rs. 2 lakh to new PMJDY accounts opened after 28.8.2018) is available with RuPay card issued to the PMJDY account holders. An overdraft (OD) facility up to Rs. 10,000 to eligible account holders is available.",
+          "doc": "pmjdy-scheme-details.txt",
+          "page": null
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "People who do not already have a bank account.",
+      "quote": "Under the scheme, a basic savings bank deposit (BSBD) account can be opened in any bank branch or Business Correspondent (Bank Mitra) outlet, by persons not having any other account.",
+      "doc": "pmjdy-scheme-details.txt",
+      "page": null
+    },
+    "how_to_apply": {
+      "value": "Open a basic savings account at a bank branch or Bank Mitra outlet.",
+      "quote": "Under the scheme, a basic savings bank deposit (BSBD) account can be opened in any bank branch or Business Correspondent (Bank Mitra) outlet, by persons not having any other account.",
+      "doc": "pmjdy-scheme-details.txt",
+      "page": null
+    },
+    "documents_required": [],
+    "exclusions": [
+      {
+        "value": "People who already have a bank account.",
+        "quote": "Under the scheme, a basic savings bank deposit (BSBD) account can be opened in any bank branch or Business Correspondent (Bank Mitra) outlet, by persons not having any other account.",
+        "doc": "pmjdy-scheme-details.txt",
+        "page": null
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "Official PMJDY scheme page at pmjdy.gov.in/scheme.",
+      "quote": "https://pmjdy.gov.in/scheme",
+      "doc": "pmjdy-scheme-details.txt",
+      "page": null
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "states"
+    ],
+    "unknown": [
+      "occupations",
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "states": {
+        "quote": "The Mission seeks to provide all households in the country, both rural and urban, with access to the financial services, like bank account with RuPay Debit card",
+        "doc": "pmjdy-brochure.pdf",
+        "page": 3
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "documents_required"
+  ],
+  "notes": "The launch brochure describes a rollout target of adult citizens. The supplied DFS scheme page describes basic accounts for unbanked persons and gives no operative minimum age. Insurance and overdraft have separate conditions."
+}

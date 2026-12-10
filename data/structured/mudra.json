@@ -1,0 +1,125 @@
+{
+  "id": "mudra",
+  "name": "PM Mudra Yojana",
+  "full_name": "Pradhan Mantri MUDRA Yojana",
+  "category": "Business",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "PM MUDRA Yojana provides institutional collateral-free credit to micro enterprises.",
+      "quote": "Pradhan Mantri MUDRA Yojana (PMMY) was launched on 08.04.2015 with the objective of providing access to institutional collateral free credit to micro enterprises.",
+      "doc": "pmmy-dfs-scheme-page.txt",
+      "page": null
+    },
+    "benefit": {
+      "value": "Collateral-free loans in four tiers: Shishu up to ₹50,000, Kishore above ₹50,000 and up to ₹5 lakh, Tarun above ₹5 lakh and up to ₹10 lakh, and Tarun Plus above ₹10 lakh and up to ₹20 lakh for entrepreneurs who successfully repaid a previous Tarun loan. The 2026 PIB factsheet also describes Tarun Plus borrowers as having demonstrated a stable business track record.",
+      "quote": "Shishu – upto Rs.50,000; Kishore– Above Rs.50,000 and upto Rs.5 lakh; Tarun- Above Rs.5 lakh and upto Rs.10 lakh; and< Tarun Plus- Above Rs.10 lakh and upto Rs.20 lakh (for those entrepreneurs who have availed and successfully repaid previous loans under the ‘Tarun’ Category w.e.f 24.10.2024).",
+      "doc": "pmmy-dfs-scheme-page.txt",
+      "page": null,
+      "extra_quotes": [
+        {
+          "quote": "Collateral not required.",
+          "doc": "pmmy-dfs-scheme-page.txt",
+          "page": null
+        },
+        {
+          "quote": "The newest category of PMMY- Tarun Plus category, started in 2024, extends loans above ₹10 lakh and up to ₹20 lakh to borrowers who have successfully repaid previous loans under the Tarun category and demonstrated a stable business track record.",
+          "doc": "pmmy-pib-factsheet-2026-04.pdf",
+          "page": 4
+        }
+      ]
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Non-corporate, non-farm micro and small enterprises in manufacturing, trading, services or allied agricultural activities.",
+      "quote": "Borrowers \ninclude non-corporate, non -farm micro and small \nenterprises across manufacturing, trading, services, and \nallied agricultural activities.",
+      "doc": "pmmy-pib-factsheet-2026-04.pdf",
+      "page": 2
+    },
+    "how_to_apply": {
+      "value": "Apply through a participating scheduled commercial bank, regional rural bank, small finance bank, non-banking financial company, or microfinance institution. JanSamarth also offers digital access to PM MUDRA business loans.",
+      "quote": "Loans under PMMY are extended through MLIs, including Scheduled Commercial Banks (SCBs), Regional Rural Banks (RRBs), Small Finance Banks (SFBs), Non-Banking Financial Companies (NBFCs), and Micro Finance Institutions (MFIs).",
+      "doc": "pmmy-pib-factsheet-2026-04.pdf",
+      "page": 3,
+      "extra_quotes": [
+        {
+          "quote": "For instance, JanSamarth portal enables multiple integrations including Mudra loans, to provide digital access to authenticate date and reduce hassles for MLIs. JanSamarth is a national portal that covers 14 credit -linked government scheme s, 7 loan categor ies (including PMMY for business activities) and 200+ lenders.",
+          "doc": "pmmy-pib-factsheet-2026-04.pdf",
+          "page": 6
+        }
+      ]
+    },
+    "documents_required": [],
+    "exclusions": [
+      {
+        "value": "Primary farming is outside the covered purposes. Allied activities such as dairy, poultry and beekeeping are covered.",
+        "quote": "Purposes: Non-agricultural, including activities allied to agriculture such as poultry, dairy, beekeeping etc.",
+        "doc": "pmmy-dfs-scheme-page.txt",
+        "page": null
+      },
+      {
+        "value": "Tarun Plus excludes borrowers who have not successfully repaid an earlier Tarun loan.",
+        "quote": "Tarun Plus- Above Rs.10 lakh and upto Rs.20 lakh (for those entrepreneurs who have availed and successfully repaid previous loans under the ‘Tarun’ Category w.e.f 24.10.2024).",
+        "doc": "pmmy-dfs-scheme-page.txt",
+        "page": null
+      }
+    ],
+    "helpline_or_portal": {
+      "value": "JanSamarth’s PM MUDRA business loan portal.",
+      "quote": "https://www.jansamarth.in/business-loan-pradhan-mantri-mudra-yojana-scheme",
+      "doc": "pmmy-pib-factsheet-2026-04.pdf",
+      "page": 8
+    }
+  },
+  "eligibility": {
+    "occupations": [
+      "msme",
+      "allied"
+    ],
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": null,
+    "max_age": null,
+    "genders": null,
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "min_age",
+      "max_age",
+      "genders",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Borrowers include non-corporate, non -farm micro and small enterprises across manufacturing, trading, services, and allied agricultural activities.",
+        "doc": "pmmy-pib-factsheet-2026-04.pdf",
+        "page": 2
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "documents_required"
+  ],
+  "notes": "Loan amounts vary across four tiers. The repayment condition applies to Tarun Plus. The occupation tags describe the proposed microenterprise and eligible allied activity. The factsheet describes both first-time entrepreneurs in the scheme and a stable business track record for Tarun Plus."
+}

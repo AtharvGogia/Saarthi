@@ -1,20 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react'
 import AnswerCard from './AnswerCard'
 import { Button } from '@/components/ui/button'
-import { Paperclip, Mic, MicOff, Send, MessageSquare } from 'lucide-react'
+import { Mic, MicOff, Send, MessageSquare } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { API_BASE_URL, getSessionId } from '@/lib/api'
 
-const API_BASE_URL = 'http://localhost:8000'
-
-function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreFillConsumed, aiModel }) {
+function ChatInterface({ language, onFindSchemes, preFillMessage, onPreFillConsumed }) {
   const [messages, setMessages] = useState([])
   const [inputText, setInputText] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const [isRecording, setIsRecording] = useState(false)
   const chatEndRef = useRef(null)
-  const fileInputRef = useRef(null)
-
-
 
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -37,6 +33,7 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
       const formData = new FormData()
       formData.append('message', text)
       formData.append('language', language)
+      formData.append('session_id', getSessionId())
 
       const response = await fetch(`${API_BASE_URL}/chat`, {
         method: 'POST',
@@ -52,14 +49,14 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
           sources: data.sources || [],
         }])
       } else {
-        throw new Error('Empty response from AI')
+        throw new Error('Empty response from server')
       }
     } catch (error) {
       console.error('Error:', error)
       setMessages(prev => [...prev, {
         id: Date.now() + 1,
         type: 'saarthi',
-        text: "I'm having trouble connecting to my brain right now. Please make sure the backend is running!",
+        text: "Sorry, I can't reach the Saarthi server right now. Please try again in a little while.",
       }])
     } finally {
       setIsTyping(false)
@@ -74,26 +71,6 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preFillMessage])
-
-  const handleFileUpload = async (event) => {
-    const file = event.target.files[0]
-    if (!file) return
-
-    setIsTyping(true)
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('language', language)
-
-    try {
-      const response = await fetch(`${API_BASE_URL}/upload`, { method: 'POST', body: formData })
-      const data = await response.json()
-      setMessages(prev => [...prev, { id: Date.now() + 1, type: 'saarthi', text: data.summary }])
-    } catch (error) {
-      console.error('Upload Error:', error)
-    } finally {
-      setIsTyping(false)
-    }
-  }
 
   const toggleRecording = () => {
     if (!('webkitSpeechRecognition' in window)) {
@@ -149,7 +126,7 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
             </div>
             <div>
               <p className="text-sm font-semibold leading-none">{language} Assistant</p>
-              <p className="text-[10px] text-muted-foreground mt-0.5">Powered by {aiModel || 'Local AI'} + RAG</p>
+              <p className="text-[10px] text-muted-foreground mt-0.5">Answers from official scheme documents</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -171,7 +148,7 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
               </div>
               <h2 className="text-xl font-semibold text-foreground mb-2">How can I help you?</h2>
               <p className="text-sm text-muted-foreground mb-8 max-w-sm">
-                Ask me anything about government schemes, policies, or upload a document to analyze — in {language}.
+                Ask me anything about government schemes — in {language}.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-lg">
                 {suggestions.map((s) => (
@@ -225,21 +202,6 @@ function ChatInterface({ language, onBack, onFindSchemes, preFillMessage, onPreF
       <div className="border-t border-border/60 bg-background/95 backdrop-blur-sm px-4 sm:px-6 py-3">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-background shadow-sm px-3 py-2 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/20 transition-all">
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
-              title="Upload document or image"
-            >
-              <Paperclip className="h-4 w-4" />
-            </button>
-            <input
-              type="file"
-              ref={fileInputRef}
-              className="hidden"
-              onChange={handleFileUpload}
-              accept="image/*, application/pdf"
-            />
-
             <input
               type="text"
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground text-foreground"

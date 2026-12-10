@@ -1,0 +1,107 @@
+{
+  "id": "bima_sakhi",
+  "name": "Bima Sakhi Yojana",
+  "full_name": "Bima Sakhi (LIC)",
+  "category": "Social Security",
+  "status": "active",
+  "fields": {
+    "summary": {
+      "value": "LIC’s career-agent initiative for women.",
+      "quote": "LIC’s \nBima Sakhi, a Mahila Career Agent scheme will not only contribute to making women self \nreliant and financially independent but will also enable Sabki Suraksha, Sabka Vikas.",
+      "doc": "bima-sakhi-lic-press-release-2024.pdf",
+      "page": 2
+    },
+    "benefit": {
+      "value": "Specialised training and a stipend for the first three years. Participants can then serve as LIC agents.",
+      "quote": "They will receive specialized training and a stipend for the first three years to promote financial literacy and insurance awareness. After training, they can serve as LIC agents and the graduate Bima Sakhis would have the opportunity to qualify for being considered for Development Officer roles in LIC.",
+      "doc": "bima-sakhi-pib-launch-2024.txt",
+      "page": null
+    },
+    "benefit_amount_inr": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "payment_schedule": {
+      "value": null,
+      "quote": null,
+      "doc": null,
+      "page": null
+    },
+    "who_is_eligible": {
+      "value": "Women aged 18 to 70 who have passed Class 10 or higher.",
+      "quote": "Any woman whose age is between 18 years to 70 years and is 10th pass or above shall be \neligible to apply for BIMA SAKHI.",
+      "doc": "bima-sakhi-lic-press-release-2024.pdf",
+      "page": 2
+    },
+    "how_to_apply": {
+      "value": "Visit the nearest LIC branch or the LIC website to enrol.",
+      "quote": "Those who wish to enroll for BIMA SAKHI may visit the nearest LIC Branch or visit our website \nwww.licindia.in",
+      "doc": "bima-sakhi-lic-press-release-2024.pdf",
+      "page": 2
+    },
+    "documents_required": [],
+    "exclusions": [],
+    "helpline_or_portal": {
+      "value": "LIC website at www.licindia.in.",
+      "quote": "visit our website \nwww.licindia.in",
+      "doc": "bima-sakhi-lic-press-release-2024.pdf",
+      "page": 2
+    }
+  },
+  "eligibility": {
+    "occupations": null,
+    "max_income": null,
+    "min_land_acres": null,
+    "max_land_acres": null,
+    "requires_land": null,
+    "min_age": 18,
+    "max_age": 70,
+    "genders": [
+      "female"
+    ],
+    "states": null,
+    "bpl_or_secc_required": null,
+    "no_restriction": [
+      "occupations"
+    ],
+    "unknown": [
+      "max_income",
+      "min_land_acres",
+      "max_land_acres",
+      "requires_land",
+      "states",
+      "bpl_or_secc_required"
+    ],
+    "evidence": {
+      "occupations": {
+        "quote": "Any woman whose age is between 18 years to 70 years and is 10th pass or above shall be eligible to apply for BIMA SAKHI.",
+        "doc": "bima-sakhi-lic-press-release-2024.pdf",
+        "page": 2
+      },
+      "min_age": {
+        "quote": "Any woman whose age is between 18 years to 70 years and is 10th pass or above shall be \neligible to apply for BIMA SAKHI.",
+        "doc": "bima-sakhi-lic-press-release-2024.pdf",
+        "page": 2
+      },
+      "max_age": {
+        "quote": "Any woman whose age is between 18 years to 70 years and is 10th pass or above shall be \neligible to apply for BIMA SAKHI.",
+        "doc": "bima-sakhi-lic-press-release-2024.pdf",
+        "page": 2
+      },
+      "genders": {
+        "quote": "Any woman whose age is between 18 years to 70 years and is 10th pass or above shall be eligible to apply for BIMA SAKHI.",
+        "doc": "bima-sakhi-lic-press-release-2024.pdf",
+        "page": 2
+      }
+    }
+  },
+  "not_found": [
+    "benefit_amount_inr",
+    "payment_schedule",
+    "documents_required",
+    "exclusions"
+  ],
+  "notes": "The PIB launch states the stipend duration. The supplied launch releases give no stipend rate or instalment frequency."
+}
