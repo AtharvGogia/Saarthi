@@ -8,6 +8,7 @@ import CaseStudy from './CaseStudy'
 import HowItWorks from './HowItWorks'
 import MagneticButton from './MagneticButton'
 import AnimatedFooter from '@/components/ui/animated-footer'
+import AuthorFooter from '@/components/author-footer/AuthorFooter'
 import { ContainerScroll } from '@/components/ui/container-scroll-animation'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
@@ -157,6 +158,7 @@ export default function LandingPage({ onStart, onFindSchemes, onSelectLanguage }
           onFindSchemes={onFindSchemes}
           onSelectLanguage={onSelectLanguage}
         />
+        <AuthorFooter />
       </div>
     </MotionConfig>
   )
